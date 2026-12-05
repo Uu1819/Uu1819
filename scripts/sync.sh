@@ -16,9 +16,14 @@ convert_xptv() {
         -e '/^\[Rule\]$/d' \
         -e '/hhplayer\.comundefined/d' \
         -e '/^#/!s/, *DIRECT, *no-resolve/,no-resolve/' \
-        -e '/^#/!s/, *DIRECT$//' "$1" \
-      | awk '/^#/ {print; next} NF==0 {print; next} !seen[$0]++ {print}'
-  }
+        -e '/^#/!s/, *DIRECT$//' "$1"
+    # 合并本地补充规则 (scripts/xptv_extra.list), 与上游规则统一去重
+    if [ -f scripts/xptv_extra.list ]; then
+      echo ""
+      echo "# ===== 本地补充 (scripts/xptv_extra.list) ====="
+      cat scripts/xptv_extra.list
+    fi
+  } | awk '/^#/ {print; next} NF==0 {print; next} !seen[$0]++ {print}'
 }
 
 fail=0

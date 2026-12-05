@@ -520,3 +520,31 @@ DOMAIN, img.jisuimage.com
 DOMAIN, pic.wujinpp.com
 DOMAIN, suboimage.com
 DOMAIN, img.ffzy888.com
+
+# ===== 本地补充 (scripts/xptv_extra.list) =====
+# 瓜子影视 (本地补充, 由 QX 的 host 规则转换: host->DOMAIN, host-KEYWORD 通配->DOMAIN-WILDCARD)
+DOMAIN, images.jjawa.com
+DOMAIN, www.emw5es6.com
+DOMAIN, sdapi.u4gdp3.com
+DOMAIN, sdapi.s3432pr.com
+DOMAIN, apinew.8hpt2duq.com
+DOMAIN, api.8b42w67.com
+DOMAIN, api.4pmyvfz.com
+DOMAIN, api.1000gxf.com
+DOMAIN, api.ainitpz.com
+DOMAIN, api.5fcgcnn.com
+DOMAIN, api.hpdgjnf.com
+DOMAIN, api.wyw68fg.com
+DOMAIN, api.hpfcqfh.com
+DOMAIN, api.dzjxekd.com
+DOMAIN, api.qxutcee.com
+DOMAIN, api.fkkejucm.com
+DOMAIN, api.sh75d6qk.com
+DOMAIN, api.gq89em.com
+DOMAIN, api.chgjaq4.com
+DOMAIN, api.cbvbqtz.com
+DOMAIN, api.gdj2a3qy.com
+DOMAIN, api.7gmsut2m.com
+DOMAIN, api.4hnovel.com
+DOMAIN-WILDCARD, gzapi.*.com
+DOMAIN-WILDCARD, jk.*.com
