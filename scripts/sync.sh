@@ -11,12 +11,14 @@ mkdir -p rules
 convert_xptv() {
   {
     echo "# XPTV 影视源直连规则 (由 fangkuia/XPTV 的 xptv.sgmodule 自动转换)"
-    echo "# 全部规则均为 DIRECT, 策略在配置的 RULE-SET 引用处指定"
+    echo "# 策略由配置中的 RULE-SET 引用处指定 (此表应引用为直连)"
     sed -e '/^#!/d' \
         -e '/^\[Rule\]$/d' \
         -e '/hhplayer\.comundefined/d' \
         -e '/^#/!s/, *DIRECT, *no-resolve/,no-resolve/' \
-        -e '/^#/!s/, *DIRECT$//' "$1"
+        -e '/^#/!s/, *DIRECT$//' \
+        -e '/^#\(DOMAIN\|IP-CIDR\|IP-CIDR6\)/s/, *DIRECT, *no-resolve/,no-resolve/' \
+        -e '/^#\(DOMAIN\|IP-CIDR\|IP-CIDR6\)/s/, *DIRECT$//' "$1"
     # 合并本地补充规则 (scripts/xptv_extra.list), 与上游规则统一去重
     if [ -f scripts/xptv_extra.list ]; then
       echo ""

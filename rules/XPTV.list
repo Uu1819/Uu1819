@@ -1,9 +1,9 @@
 # XPTV 影视源直连规则 (由 fangkuia/XPTV 的 xptv.sgmodule 自动转换)
-# 全部规则均为 DIRECT, 策略在配置的 RULE-SET 引用处指定
+# 策略由配置中的 RULE-SET 引用处指定 (此表应引用为直连)
 DOMAIN-SUFFIX, xptvhelper.link
 #已标注了大部分可直连的地址,遇到无法直连的情况自行调整
 #XPTV主站-部分地区可以直连自行尝试
-#DOMAIN, infuseku.xyz, DIRECT
+#DOMAIN, infuseku.xyz
 #iCloud同步
 DOMAIN, gateway.icloud.com
 DOMAIN, metrics.icloud.com
