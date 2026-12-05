@@ -1,13 +1,37 @@
 #!/usr/bin/env bash
 # 从上游拉取最新规则文件到 rules/; 某个源失败时保留本地旧文件, 不中断其余同步。
+# sources.tsv 第三列为 convert 标记时, 下载后先做格式转换再比对保存。
 set -u
 cd "$(dirname "$0")/.."
 mkdir -p rules
+
+# 把 xptv.sgmodule (Surge 模块) 转成 RULE-SET 列表:
+# 去掉 #! 模块头与 [Rule] 段头, 去掉行尾策略 DIRECT (策略由引用处指定),
+# IP-CIDR 的 no-resolve 保留, 注释原样保留, 删除上游写坏的域名行, 规则行去重。
+convert_xptv() {
+  {
+    echo "# XPTV 影视源直连规则 (由 fangkuia/XPTV 的 xptv.sgmodule 自动转换)"
+    echo "# 全部规则均为 DIRECT, 策略在配置的 RULE-SET 引用处指定"
+    sed -e '/^#!/d' \
+        -e '/^\[Rule\]$/d' \
+        -e '/hhplayer\.comundefined/d' \
+        -e '/^#/!s/, *DIRECT, *no-resolve/,no-resolve/' \
+        -e '/^#/!s/, *DIRECT$//' "$1" \
+      | awk '/^#/ {print; next} NF==0 {print; next} !seen[$0]++ {print}'
+  }
+}
+
 fail=0
-while IFS=$'\t' read -r name url; do
+while IFS=$'\t' read -r name url mode; do
   [ -z "$name" ] && continue
   tmp="$(mktemp)"
   if curl -fsSL --max-time 120 "$url" -o "$tmp" && [ -s "$tmp" ]; then
+    if [ "${mode:-}" = "xptv" ]; then
+      conv="$(mktemp)"
+      convert_xptv "$tmp" > "$conv"
+      rm -f "$tmp"
+      tmp="$conv"
+    fi
     if ! cmp -s "$tmp" "rules/$name" 2>/dev/null; then
       mv "$tmp" "rules/$name"
       echo "updated: $name"

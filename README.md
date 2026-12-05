@@ -8,6 +8,8 @@
 - [Valiumlove/MultiClientProxyCore](https://github.com/Valiumlove/MultiClientProxyCore) — 20 个 `.list`
 - [NobyDa/Script](https://github.com/NobyDa/Script) — `WeChat.list`
 - [adrules](https://gp.adrules.top/) — `adrules-surge.conf` (广告拦截)
+- [mieqq/mieqq](https://github.com/mieqq/mieqq) — `In-AppTracker.txt` (App 内追踪拦截)
+- [fangkuia/XPTV](https://github.com/fangkuia/XPTV) — `XPTV.list` (由 `xptv.sgmodule` 模块自动转换: 去策略后缀、保留注释、去重)
 
 Surge 引用格式:
 
