@@ -19,23 +19,25 @@ if (isGetCookie) {
     const headers = {}
     Object.keys(rawHeaders).forEach(k => headers[k.toLowerCase()] = rawHeaders[k])
 
+    const token = headers['authorization'] || ''
+    if (!token) return // 不是带凭证的请求, 静默跳过
+
     const session = {
       url: $request.url,
       body: $request.body || '',
-      token: headers['authorization'] || '',
+      token: token,
       blackbox: headers['blackbox'] || '',
     }
 
+    const old = safeJSONParse($.getdata($.signKeyTU) || '') || {}
+    if (old.token === session.token && (old.blackbox || '') === session.blackbox) return // 凭证未变化, 不重复提醒
+
     if ($.setdata(JSON.stringify(session), $.signKeyTU)) {
-      $.subt = `获取会话: 成功!`
-      console.log(`${$.name}, ${$.subt}`)
-      session.token && console.log(`authorization: ${session.token}`)
-      session.blackbox && console.log(`blackbox: ${session.blackbox}`)
+      console.log(`${$.name}, 获取会话: 成功!`)
+      $.msg($.name, '获取会话: 成功!', '')
     } else {
-      $.subt = `获取会话: 失败！`
-      console.log(`${$.name}, ${$.subt}`)
+      console.log(`${$.name}, 获取会话: 失败!`)
     }
-    $.msg($.name, $.subt, '')
   })()
     .catch((e) => $.logErr(e))
     .finally(() => $.done())

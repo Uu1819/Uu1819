@@ -1,11 +1,11 @@
 #!name=途虎养车积分签到
-#!desc=自动抓取途虎养车会话, 每天 08:40 自动签到 (小程序 + App 双渠道) 并推送积分结果。安装后先打开途虎养车 App 或微信途虎小程序, 进入积分页面完成一次会话抓取 (会弹「获取会话: 成功」通知), 之后即可自动签到。脚本由 Crazy-Z7/Task 的 Tuhyche.js 转换, 修复了原文件重复定义与抓取时误触发签到的问题。
+#!desc=自动抓取途虎养车会话, 每天 08:40 自动签到 (小程序 + App 双渠道) 并推送积分结果。安装后打开途虎养车 App 或微信途虎小程序, 随便进入「我的」或积分页面, 任意带登录态的请求都会触发抓取, 弹出「获取会话: 成功」即完成。脚本由 Crazy-Z7/Task 的 Tuhyche.js 转换; 抓取已改为通配 tuhu.cn 全部子域名 (原版蹲的单个接口在新版 App 中已不出现), 无凭证的请求会静默跳过, 凭证未变化时不重复提醒。
 #!category=签到
 #!homepage=https://github.com/Uu1819/Uu1819
 
 [Script]
-途虎养车抓取会话 = type=http-request, pattern=^https:\/\/api\.tuhu\.cn\/User\/GetUserCurrentAndNextGradeInfo, script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/tuhu_checkin.js
+途虎养车抓取会话 = type=http-request, pattern=^https:\/\/[^\/]*\.tuhu\.cn\/, script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/tuhu_checkin.js
 途虎养车签到 = type=cron, cronexp=40 8 * * *, script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/tuhu_checkin.js, timeout=60, wake-system=1
 
 [MITM]
-hostname = %APPEND% api.tuhu.cn
+hostname = %APPEND% *.tuhu.cn
