@@ -4,7 +4,8 @@ ByteDance.list	https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore
 Tencent.list	https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/main/rules/Surge/Tencent.list
 Alibaba.list	https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/main/rules/Surge/Alibaba.list
 AliPay.list	https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/main/rules/Surge/AliPay.list
-OpenAI.list	https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/main/rules/Surge/OpenAI.list
+OpenAI.source.list	https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/main/rules/Surge/OpenAI.list
+OverseasAI.list	https://raw.githubusercontent.com/viewer12/OverseasAI.list/main/rule/Surge/OverseasAI/OverseasAI.list
 Apple.list	https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/main/rules/Surge/Apple.list
 YouTube.list	https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/main/rules/Surge/YouTube.list
 Google.list	https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/main/rules/Surge/Google.list

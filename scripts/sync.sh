@@ -61,4 +61,12 @@ else
   echo "FAILED (kept local copy): adblock-merged.list" >&2
   fail=1
 fi
+
+# 把 OverseasAI 合并进 OpenAI.list (原料: OpenAI.source.list + OverseasAI.list)
+if python3 scripts/merge_openai.py; then
+  echo "merged: OpenAI.list"
+else
+  echo "FAILED (kept local copy): OpenAI.list" >&2
+  fail=1
+fi
 exit $fail
