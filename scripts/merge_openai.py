@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# 把 OverseasAI.list 合并进 OpenAI.list, 生成 rules/OpenAI.list:
+# 把 OverseasAI.list 与 Gemini.list 合并进 OpenAI 名单, 生成 rules/AI.list:
 #   OpenAI.source.list  -> Valiumlove/MultiClientProxyCore 的 OpenAI.list 原样下载件
 #   OverseasAI.list     -> viewer12 聚合的海外 AI 名单 (OpenAI/Claude/Gemini/Copilot 等)
 #   Gemini.list         -> Valiumlove 的 Gemini 名单 (原 Gemini 分流已并入本名单)
@@ -10,7 +10,7 @@ import sys
 from collections import OrderedDict
 
 BASE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "rules")
-OUT = os.path.join(BASE, "OpenAI.list")
+OUT = os.path.join(BASE, "AI.list")
 TYPE_ORDER = [
     "DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD", "DOMAIN-WILDCARD",
     "IP-CIDR", "IP-CIDR6", "IP-ASN", "PROCESS-NAME",
@@ -54,7 +54,7 @@ def main():
 
     counts = ", ".join(f"{k}: {len(v)}" for k, v in list(groups.items()) + list(other.items()) if v)
     out = [
-        "# NAME: OpenAI (merged)",
+        "# NAME: AI (merged)",
         "# SOURCES: Valiumlove OpenAI.list + viewer12/OverseasAI.list + Valiumlove Gemini.list",
         "# 由 scripts/merge_openai.py 在每次同步时自动生成, 请勿手动编辑",
         f"# {counts}",

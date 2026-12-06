@@ -1,4 +1,4 @@
-# NAME: OpenAI (merged)
+# NAME: AI (merged)
 # SOURCES: Valiumlove OpenAI.list + viewer12/OverseasAI.list + Valiumlove Gemini.list
 # 由 scripts/merge_openai.py 在每次同步时自动生成, 请勿手动编辑
 # DOMAIN: 90, DOMAIN-SUFFIX: 414, DOMAIN-KEYWORD: 14, IP-CIDR: 3, IP-CIDR6: 1, IP-ASN: 3, PROCESS-NAME: 7
