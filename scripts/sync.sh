@@ -64,9 +64,17 @@ fi
 
 # 把 OverseasAI 合并进 OpenAI.list (原料: OpenAI.source.list + OverseasAI.list)
 if python3 scripts/merge_openai.py; then
-  echo "merged: OpenAI.list"
+  echo "merged: AI.list"
 else
-  echo "FAILED (kept local copy): OpenAI.list" >&2
+  echo "FAILED (kept local copy): AI.list" >&2
+  fail=1
+fi
+
+# 把 GitHub.list 合并进 Microsoft.list (原料: Microsoft.source.list + GitHub.list)
+if python3 scripts/merge_microsoft.py; then
+  echo "merged: Microsoft.list"
+else
+  echo "FAILED (kept local copy): Microsoft.list" >&2
   fail=1
 fi
 exit $fail

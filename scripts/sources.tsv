@@ -10,7 +10,7 @@ Apple.list	https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/mai
 YouTube.list	https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/main/rules/Surge/YouTube.list
 Google.list	https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/main/rules/Surge/Google.list
 Gemini.list	https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/main/rules/Surge/Gemini.list
-Microsoft.list	https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/main/rules/Surge/Microsoft.list
+Microsoft.source.list	https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/main/rules/Surge/Microsoft.list
 GitHub.list	https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/main/rules/Surge/GitHub.list
 TikTok.list	https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/main/rules/Surge/TikTok.list
 Telegram.list	https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/main/rules/Surge/Telegram.list
