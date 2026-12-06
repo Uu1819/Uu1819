@@ -2,6 +2,7 @@
 # 把 OverseasAI.list 合并进 OpenAI.list, 生成 rules/OpenAI.list:
 #   OpenAI.source.list  -> Valiumlove/MultiClientProxyCore 的 OpenAI.list 原样下载件
 #   OverseasAI.list     -> viewer12 聚合的海外 AI 名单 (OpenAI/Claude/Gemini/Copilot 等)
+#   Gemini.list         -> Valiumlove 的 Gemini 名单 (原 Gemini 分流已并入本名单)
 # 两边规则行按完整行精确去重, 按类型分组排序输出, 保证 diff 稳定。
 # 输入缺失或条目数异常时不覆盖旧文件, 退出码非 0。
 import os
@@ -35,7 +36,7 @@ def read_rules(name):
 
 def main():
     base_rules = read_rules("OpenAI.source.list")
-    extra_rules = read_rules("OverseasAI.list")
+    extra_rules = read_rules("OverseasAI.list") + read_rules("Gemini.list")
 
     groups = OrderedDict((t, set()) for t in TYPE_ORDER)
     other = {}
@@ -54,7 +55,7 @@ def main():
     counts = ", ".join(f"{k}: {len(v)}" for k, v in list(groups.items()) + list(other.items()) if v)
     out = [
         "# NAME: OpenAI (merged)",
-        "# SOURCES: Valiumlove/MultiClientProxyCore OpenAI.list + viewer12/OverseasAI.list",
+        "# SOURCES: Valiumlove OpenAI.list + viewer12/OverseasAI.list + Valiumlove Gemini.list",
         "# 由 scripts/merge_openai.py 在每次同步时自动生成, 请勿手动编辑",
         f"# {counts}",
         f"# TOTAL: {total}",

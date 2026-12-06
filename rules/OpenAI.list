@@ -1,8 +1,8 @@
 # NAME: OpenAI (merged)
-# SOURCES: Valiumlove/MultiClientProxyCore OpenAI.list + viewer12/OverseasAI.list
+# SOURCES: Valiumlove OpenAI.list + viewer12/OverseasAI.list + Valiumlove Gemini.list
 # 由 scripts/merge_openai.py 在每次同步时自动生成, 请勿手动编辑
-# DOMAIN: 87, DOMAIN-SUFFIX: 404, DOMAIN-KEYWORD: 14, IP-CIDR: 3, IP-CIDR6: 1, IP-ASN: 3, PROCESS-NAME: 7
-# TOTAL: 519
+# DOMAIN: 90, DOMAIN-SUFFIX: 414, DOMAIN-KEYWORD: 14, IP-CIDR: 3, IP-CIDR6: 1, IP-ASN: 3, PROCESS-NAME: 7
+# TOTAL: 532
 DOMAIN,ai-gateway.vercel.sh
 DOMAIN,ai.google.dev
 DOMAIN,aicode.googleapis.com
@@ -19,6 +19,9 @@ DOMAIN,api.msn.com
 DOMAIN,api.ngc.nvidia.com
 DOMAIN,api.nvidia.com
 DOMAIN,api.statsig.com
+DOMAIN,appsgenaiserver-pa.clients.google.com
+DOMAIN,appsgenaiserver-pa.clients6.google.com
+DOMAIN,appsgenaiserver-pa.googleapis.com
 DOMAIN,assets.msn.com
 DOMAIN,auth.grazie.ai
 DOMAIN,auth.meta.com
@@ -97,7 +100,10 @@ DOMAIN-SUFFIX,ai.com
 DOMAIN-SUFFIX,ai.studio
 DOMAIN-SUFFIX,ai21.com
 DOMAIN-SUFFIX,ai21labs.com
+DOMAIN-SUFFIX,aicode.googleapis.com
+DOMAIN-SUFFIX,aida.googleapis.com
 DOMAIN-SUFFIX,aiplatform.googleapis.com
+DOMAIN-SUFFIX,aisandbox-pa.googleapis.com
 DOMAIN-SUFFIX,aistudio.google.com
 DOMAIN-SUFFIX,aleph-alpha.com
 DOMAIN-SUFFIX,algolia.net
@@ -241,9 +247,13 @@ DOMAIN-SUFFIX,flow.google
 DOMAIN-SUFFIX,flow.google.com
 DOMAIN-SUFFIX,gamma.app
 DOMAIN-SUFFIX,gcp.databricks.com
+DOMAIN-SUFFIX,geller-pa.googleapis.com
 DOMAIN-SUFFIX,gemini.google
 DOMAIN-SUFFIX,gemini.google.com
+DOMAIN-SUFFIX,gemini.gstatic.com
+DOMAIN-SUFFIX,gemma.ai
 DOMAIN-SUFFIX,generativeai.google
+DOMAIN-SUFFIX,generativelanguage.googleapis.com
 DOMAIN-SUFFIX,genmo.ai
 DOMAIN-SUFFIX,genspark.ai
 DOMAIN-SUFFIX,getbraintree.com
@@ -297,6 +307,7 @@ DOMAIN-SUFFIX,kiro.dev
 DOMAIN-SUFFIX,krea.ai
 DOMAIN-SUFFIX,labs.google
 DOMAIN-SUFFIX,labs.google.com
+DOMAIN-SUFFIX,labstailwind.pa.googleapis.com
 DOMAIN-SUFFIX,lambda.ai
 DOMAIN-SUFFIX,langchain.com
 DOMAIN-SUFFIX,langfuse.com
@@ -316,6 +327,7 @@ DOMAIN-SUFFIX,lovart.ai
 DOMAIN-SUFFIX,luma.ai
 DOMAIN-SUFFIX,lumalabs.ai
 DOMAIN-SUFFIX,magnific.com
+DOMAIN-SUFFIX,makersuite.google.com
 DOMAIN-SUFFIX,manus.ai
 DOMAIN-SUFFIX,manus.im
 DOMAIN-SUFFIX,manuscdn.com
@@ -412,6 +424,7 @@ DOMAIN-SUFFIX,replicate.delivery
 DOMAIN-SUFFIX,replit.com
 DOMAIN-SUFFIX,resemble.ai
 DOMAIN-SUFFIX,respeecher.com
+DOMAIN-SUFFIX,robinfrontend-pa.googleapis.com
 DOMAIN-SUFFIX,roocode.com
 DOMAIN-SUFFIX,runpod.io
 DOMAIN-SUFFIX,runway.com
