@@ -52,4 +52,13 @@ while IFS=$'\t' read -r name url mode; do
     fail=1
   fi
 done < scripts/sources.tsv
+
+# 合并去广告三件套 (adrules + anti-AD + In-AppTracker) 为单一规则集;
+# 合并失败时保留旧合并文件, 并让本次同步以失败退出 (下一轮重试)。
+if python3 scripts/merge_adblock.py; then
+  echo "merged: adblock-merged.list"
+else
+  echo "FAILED (kept local copy): adblock-merged.list" >&2
+  fail=1
+fi
 exit $fail
