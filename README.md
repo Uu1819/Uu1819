@@ -12,6 +12,7 @@
 - [privacy-protection-tools/anti-AD](https://github.com/privacy-protection-tools/anti-AD) — `anti-ad-surge.txt` (追踪/广告补充)
 - [viewer12/OverseasAI.list](https://github.com/viewer12/OverseasAI.list) — `OverseasAI.list` (海外 AI 聚合名单, 同步时由 `scripts/merge_openai.py` 合并进 `AI.list`; 上游原版下载件存为 `OpenAI.source.list`)
 - `Microsoft.list` 为合并版: 同步时由 `scripts/merge_microsoft.py` 把上游 Microsoft.list (下载件存为 `Microsoft.source.list`) 与 `GitHub.list` 去重合并生成
+- `adblock-merged-qx.list` 为上面合并名单的 Quantumult X 格式版: 同步时由 `scripts/convert_adblock_qx.py` 从 `adblock-merged.list` 转换生成 (host-suffix/host-wildcard/host-keyword, 策略 reject)
 - `adblock-merged.list` — 同步时由 `scripts/merge_adblock.py` 把 adrules + anti-AD + In-AppTracker 去重合并生成的单一去广告规则集, 配置只需引用这一份
 - [fangkuia/XPTV](https://github.com/fangkuia/XPTV) — `XPTV.list` (由 `xptv.sgmodule` 模块自动转换: 去策略后缀、保留注释、去重)
 

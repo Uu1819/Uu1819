@@ -62,6 +62,14 @@ else
   fail=1
 fi
 
+# 把合并版去广告名单转成 Quantumult X 格式
+if python3 scripts/convert_adblock_qx.py; then
+  echo "converted: adblock-merged-qx.list"
+else
+  echo "FAILED (kept local copy): adblock-merged-qx.list" >&2
+  fail=1
+fi
+
 # 把 OverseasAI 合并进 OpenAI.list (原料: OpenAI.source.list + OverseasAI.list)
 if python3 scripts/merge_openai.py; then
   echo "merged: AI.list"
