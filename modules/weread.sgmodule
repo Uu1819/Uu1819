@@ -1,0 +1,11 @@
+#!name=微信读书合集
+#!desc=无限卡解锁 + 界面精简，合并自 wxds.module（89996462）与 WeRead.sgmodule（Maasea），两个脚本拦截的接口不重叠
+#!author=89996462, Maasea
+#!icon=https://raw.githubusercontent.com/deezertidal/private/main/icons/wxds.png
+
+[Script]
+微信读书无限卡解锁 = type=http-response,pattern=^https:\/\/i\.weread\.qq\.com\/pay\/memberCardSummary,requires-body=1,script-path=https://raw.githubusercontent.com/89996462/Quantumult-X/main/ycdz/txwxds.js
+微信阅读精简 = type=http-response,pattern=https:\/\/i\.weread\.qq\.com\/(book\/(reading[sS]tat|chapterReview)|user\/profile|groups\/readerEntrance|review\/list|mobileSync),requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/Maasea/sgmodule/master/Script/WeRead/weread.js
+
+[MITM]
+hostname = %APPEND% i.weread.qq.com
