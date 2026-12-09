@@ -26,3 +26,4 @@ XPTV.list	https://raw.githubusercontent.com/fangkuia/XPTV/main/X/xptv.sgmodule	x
 Country.mmdb	https://raw.githubusercontent.com/Loyalsoldier/geoip/release/Country.mmdb
 anti-ad-surge.txt	https://raw.githubusercontent.com/privacy-protection-tools/anti-AD/master/anti-ad-surge.txt
 AIGC.source.list	https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Rules/AIGC.list
+PCDN.source.list	https://raw.githubusercontent.com/xxzhil/loon/refs/heads/main/PCDN-Block.plugin

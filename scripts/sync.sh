@@ -70,6 +70,14 @@ else
   fail=1
 fi
 
+# 生成精简版 PCDN 拦截名单 (原料: PCDN.source.list, 减去去广告名单已覆盖部分)
+if python3 scripts/filter_pcdn.py; then
+  echo "filtered: PCDN.list"
+else
+  echo "FAILED (kept local copy): PCDN.list" >&2
+  fail=1
+fi
+
 # 把 OverseasAI 合并进 OpenAI.list (原料: OpenAI.source.list + OverseasAI.list)
 if python3 scripts/merge_openai.py; then
   echo "merged: AI.list"
