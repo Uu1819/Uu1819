@@ -2,15 +2,15 @@
 # AUTHOR: MultiClientProxyCore
 # REPO: https://github.com/Valiumlove/MultiClientProxyCore
 # SITE: https://lanxu-space.pages.dev
-# UPDATED: 2026-12-08 11:00:05
+# UPDATED: 2026-12-09 11:37:18
 # SOURCES: https://github.com/v2fly/domain-list-community https://raw.githubusercontent.com/GeQ1an/Rules/master/QuantumultX/Filter/Mainland.list https://raw.githubusercontent.com/Hackl0us/SS-Rule-Snippet/master/Rulesets/Surge/Basic/CN.list https://raw.githubusercontent.com/dler-io/Rules/main/Clash/Provider/Domestic.yaml https://raw.githubusercontent.com/sve1r/Rules-For-Quantumult-X/develop/Rules/Region/China.list https://ruleset.skk.moe/List/ip/china_ip.conf https://ruleset.skk.moe/List/ip/domestic.conf https://ruleset.skk.moe/List/non_ip/domestic.conf
 # LICENSE: MIT; 未声明许可证; AGPL-3.0 / CC BY-NC-SA 4.0（声明冲突）; AGPL-3.0
 # DOMAIN: 21
-# DOMAIN-SUFFIX: 6561
+# DOMAIN-SUFFIX: 6559
 # DOMAIN-KEYWORD: 10
 # DOMAIN-WILDCARD: 2
 # USER-AGENT: 31
-# IP-CIDR: 3886
+# IP-CIDR: 3883
 # IP-CIDR6: 4
 
 DOMAIN,7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe
@@ -4634,8 +4634,6 @@ DOMAIN-SUFFIX,qwdjapp.com
 DOMAIN-SUFFIX,qweather.com
 DOMAIN-SUFFIX,qweather.net
 DOMAIN-SUFFIX,qweatherapi.com
-DOMAIN-SUFFIX,qwen.ai
-DOMAIN-SUFFIX,qwenlm.ai
 DOMAIN-SUFFIX,qy.net
 DOMAIN-SUFFIX,qyer.com
 DOMAIN-SUFFIX,qyerstatic.com
@@ -8109,7 +8107,6 @@ IP-CIDR,119.48.0.0/13,no-resolve
 IP-CIDR,119.57.0.0/21,no-resolve
 IP-CIDR,119.57.100.0/23,no-resolve
 IP-CIDR,119.57.102.0/24,no-resolve
-IP-CIDR,119.57.112.0/20,no-resolve
 IP-CIDR,119.57.12.0/24,no-resolve
 IP-CIDR,119.57.132.0/22,no-resolve
 IP-CIDR,119.57.136.0/21,no-resolve
@@ -8684,7 +8681,6 @@ IP-CIDR,160.187.128.0/23,no-resolve
 IP-CIDR,160.19.208.0/23,no-resolve
 IP-CIDR,160.19.210.0/24,no-resolve
 IP-CIDR,160.19.76.0/23,no-resolve
-IP-CIDR,160.191.0.0/24,no-resolve
 IP-CIDR,160.191.195.0/24,no-resolve
 IP-CIDR,160.20.18.0/23,no-resolve
 IP-CIDR,160.202.152.0/22,no-resolve
@@ -8715,7 +8711,6 @@ IP-CIDR,163.227.40.0/23,no-resolve
 IP-CIDR,163.228.0.0/16,no-resolve
 IP-CIDR,163.244.246.0/24,no-resolve
 IP-CIDR,163.47.4.0/22,no-resolve
-IP-CIDR,163.52.28.0/23,no-resolve
 IP-CIDR,163.53.168.0/22,no-resolve
 IP-CIDR,163.53.44.0/23,no-resolve
 IP-CIDR,163.53.60.0/22,no-resolve
@@ -9448,7 +9443,7 @@ IP-CIDR,211.154.128.0/17,no-resolve
 IP-CIDR,211.154.64.0/19,no-resolve
 IP-CIDR,211.155.128.0/19,no-resolve
 IP-CIDR,211.155.16.0/20,no-resolve
-IP-CIDR,211.155.160.0/20,no-resolve
+IP-CIDR,211.155.168.0/21,no-resolve
 IP-CIDR,211.155.176.0/22,no-resolve
 IP-CIDR,211.155.184.0/21,no-resolve
 IP-CIDR,211.155.224.0/21,no-resolve
@@ -9587,8 +9582,7 @@ IP-CIDR,218.240.128.0/19,no-resolve
 IP-CIDR,218.240.160.0/21,no-resolve
 IP-CIDR,218.240.168.0/24,no-resolve
 IP-CIDR,218.240.176.0/20,no-resolve
-IP-CIDR,218.241.113.0/24,no-resolve
-IP-CIDR,218.241.114.0/23,no-resolve
+IP-CIDR,218.241.112.0/22,no-resolve
 IP-CIDR,218.241.116.0/23,no-resolve
 IP-CIDR,218.241.118.0/24,no-resolve
 IP-CIDR,218.241.121.0/24,no-resolve
@@ -9716,6 +9710,7 @@ IP-CIDR,220.154.147.0/24,no-resolve
 IP-CIDR,220.154.16.0/22,no-resolve
 IP-CIDR,220.154.64.0/20,no-resolve
 IP-CIDR,220.154.80.0/22,no-resolve
+IP-CIDR,220.154.84.0/23,no-resolve
 IP-CIDR,220.160.0.0/12,no-resolve
 IP-CIDR,220.176.0.0/14,no-resolve
 IP-CIDR,220.180.0.0/16,no-resolve
