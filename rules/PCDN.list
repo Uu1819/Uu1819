@@ -1,8 +1,8 @@
 # NAME: PCDN Block (filtered)
-# SOURCES: xxzhil/loon PCDN-Block.plugin, 减去 adblock-merged.list 已覆盖部分
+# SOURCES: xxzhil/loon PCDN-Block.plugin + scripts/pcdn_extra.list 本地补充, 减去 adblock-merged.list 已覆盖部分
 # 由 scripts/filter_pcdn.py 在每次同步时自动生成, 请勿手动编辑
-# DOMAIN: 3, DOMAIN-SUFFIX: 70, DOMAIN-KEYWORD: 3
-# TOTAL: 76
+# DOMAIN: 3, DOMAIN-SUFFIX: 72, DOMAIN-KEYWORD: 3
+# TOTAL: 78
 DOMAIN,cm.bilibili.com
 DOMAIN,p2p.tracker.tv.sohu.com
 DOMAIN,stun.qqlive.qq.com
@@ -28,6 +28,8 @@ DOMAIN-SUFFIX,lmnopqrstuvw.com
 DOMAIN-SUFFIX,netvisorhub.com
 DOMAIN-SUFFIX,opqrsduvwxyz.com
 DOMAIN-SUFFIX,ourdvsss.com
+DOMAIN-SUFFIX,p2p-v.byteoversea.com
+DOMAIN-SUFFIX,p2p.douyucdn.cn
 DOMAIN-SUFFIX,pai-net.work
 DOMAIN-SUFFIX,paicosine.com
 DOMAIN-SUFFIX,paigod.work

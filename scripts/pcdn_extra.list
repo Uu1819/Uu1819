@@ -1,0 +1,4 @@
+# PCDN 本地补充: 插件与去广告名单都没有、经核对为纯 PCDN 的域名
+# 来源: ucxn/Ban-PCDN_Anti-P2P (2026-12-09 核对, 其余新增项多为真播放域名, 未收录)
+DOMAIN-SUFFIX,p2p.douyucdn.cn
+DOMAIN-SUFFIX,p2p-v.byteoversea.com

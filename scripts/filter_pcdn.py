@@ -56,6 +56,16 @@ def main():
                 continue  # URL-REGEX 等名单不支持的类型跳过
             groups[parts[0]].add(parts[1].lower().rstrip("."))
             total_src += 1
+    extra = os.path.join(os.path.dirname(os.path.abspath(__file__)), "pcdn_extra.list")
+    if os.path.isfile(extra):
+        with open(extra, encoding="utf-8", errors="ignore") as f:
+            for line in f:
+                line = line.strip()
+                if not line or line.startswith("#"):
+                    continue
+                parts = [x.strip() for x in line.split(",")]
+                if len(parts) >= 2 and parts[0] in groups:
+                    groups[parts[0]].add(parts[1].lower().rstrip("."))
     if total_src < 80:
         print(f"filter_pcdn: suspicious source rule count {total_src}, aborting", file=sys.stderr)
         sys.exit(1)
@@ -74,7 +84,7 @@ def main():
     counts = ", ".join(f"{k}: {len(v)}" for k, v in kept.items() if v)
     out = [
         "# NAME: PCDN Block (filtered)",
-        "# SOURCES: xxzhil/loon PCDN-Block.plugin, 减去 adblock-merged.list 已覆盖部分",
+        "# SOURCES: xxzhil/loon PCDN-Block.plugin + scripts/pcdn_extra.list 本地补充, 减去 adblock-merged.list 已覆盖部分",
         "# 由 scripts/filter_pcdn.py 在每次同步时自动生成, 请勿手动编辑",
         f"# {counts}",
         f"# TOTAL: {total}",
