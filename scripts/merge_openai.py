@@ -48,10 +48,9 @@ EXCLUDED = {
         "starling.zijieapi.com", "tron-sg.bytelemon.com",
     },
     "DOMAIN-WILDCARD": {"scontent-*.xx.fbcdn.net"},
-    "IP-CIDR": {"129.146.3.78/32", "24.199.123.28/32", "64.23.132.171/32",
-                "199.47.142.0/23"},
-    "IP-CIDR6": {"2604:F20::/32", "2607:6BC0::/32"},
-    "IP-ASN": {"14061", "20473", "399358", "401518"},
+    # IP 规则不剔除: AIGC 的 IP-ASN/IP-CIDR 与 OpenAI 原名单同源 (401518 是
+    # OpenAI 自有 ASN, 399358 是 Anthropic 的, 余为两家在用的云厂商段),
+    # 2026-12-09 曾误判为云厂商垃圾段剔除, 核对旧版名单后恢复。
 }
 
 
@@ -59,7 +58,7 @@ def excluded(line):
     parts = [x.strip() for x in line.split(",")]
     if len(parts) < 2:
         return False
-    return parts[1] in EXCLUDED.get(parts[0].strip().upper(), set())
+    return parts[1].lower() in EXCLUDED.get(parts[0].strip().upper(), set())
 
 
 def read_rules(name):

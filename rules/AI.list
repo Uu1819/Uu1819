@@ -1,8 +1,8 @@
 # NAME: AI (merged)
 # SOURCES: Valiumlove OpenAI.list + viewer12/OverseasAI.list + Valiumlove Gemini.list + Rabbit-Spec AIGC.list (filtered)
 # 由 scripts/merge_openai.py 在每次同步时自动生成, 请勿手动编辑
-# DOMAIN: 122, DOMAIN-SUFFIX: 476, DOMAIN-KEYWORD: 14, IP-CIDR: 1, IP-CIDR6: 1, PROCESS-NAME: 7
-# TOTAL: 621
+# DOMAIN: 122, DOMAIN-SUFFIX: 476, DOMAIN-KEYWORD: 14, IP-CIDR: 5, IP-CIDR6: 3, IP-ASN: 4, PROCESS-NAME: 7
+# TOTAL: 631
 DOMAIN,ai-gateway.vercel.sh
 DOMAIN,ai.developer.meta.com
 DOMAIN,ai.google.dev
@@ -615,8 +615,18 @@ DOMAIN-KEYWORD,openai
 DOMAIN-KEYWORD,openaicom-api
 DOMAIN-KEYWORD,paypal
 DOMAIN-KEYWORD,stripe
+IP-CIDR,129.146.3.78/32,no-resolve
 IP-CIDR,160.79.104.0/21,no-resolve
+IP-CIDR,199.47.142.0/23,no-resolve
+IP-CIDR,24.199.123.28/32,no-resolve
+IP-CIDR,64.23.132.171/32,no-resolve
+IP-CIDR6,2604:F20::/32,no-resolve
 IP-CIDR6,2604:f20::/32,no-resolve
+IP-CIDR6,2607:6BC0::/32,no-resolve
+IP-ASN,14061,no-resolve
+IP-ASN,20473,no-resolve
+IP-ASN,399358,no-resolve
+IP-ASN,401518,no-resolve
 PROCESS-NAME,ChatGPT
 PROCESS-NAME,ChatGPT.exe
 PROCESS-NAME,Codex
