@@ -27,3 +27,6 @@ Country.mmdb	https://raw.githubusercontent.com/Loyalsoldier/geoip/release/Countr
 anti-ad-surge.txt	https://raw.githubusercontent.com/privacy-protection-tools/anti-AD/master/anti-ad-surge.txt
 AIGC.source.list	https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Rules/AIGC.list
 PCDN.source.list	https://raw.githubusercontent.com/xxzhil/loon/refs/heads/main/PCDN-Block.plugin
+LanBM.source.list	https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Surge/Lan/Lan.list
+LanSukkaNonIP.source.list	https://ruleset.skk.moe/List/non_ip/lan.conf
+LanSukkaIP.source.list	https://ruleset.skk.moe/List/ip/lan.conf
