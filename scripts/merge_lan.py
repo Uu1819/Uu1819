@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-# 把三家 LAN 名单合并成单一规则集 rules/LAN.list:
+# 把四家 LAN 名单合并成单一规则集 rules/LAN.list:
 #   LanBM.source.list        -> blackmatrix7/ios_rule_script 的 Lan.list
 #   LanSukkaNonIP.source.list -> Sukka ruleset non_ip/lan.conf
 #   LanSukkaIP.source.list    -> Sukka ruleset ip/lan.conf
+#   LanValium.source.list     -> Valiumlove/MultiClientProxyCore 的 Lan.list
 # 精确去重后, 再剔除被更广规则覆盖的条目 (DOMAIN 被 DOMAIN-SUFFIX 覆盖,
 # 小 IP 段被大 IP 段包含) 与 Sukka 的标记域名 (skk.moe 署名域, 非路由规则)。
 # IP 段统一补 no-resolve。输入缺失或条目数异常时不覆盖旧文件, 退出码非 0。
@@ -12,7 +13,7 @@ import sys
 
 BASE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "rules")
 OUT = os.path.join(BASE, "LAN.list")
-INPUTS = ["LanBM.source.list", "LanSukkaNonIP.source.list", "LanSukkaIP.source.list"]
+INPUTS = ["LanBM.source.list", "LanSukkaNonIP.source.list", "LanSukkaIP.source.list", "LanValium.source.list"]
 TYPE_ORDER = ["DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD", "IP-CIDR", "IP-CIDR6"]
 KEEP_TYPES = set(TYPE_ORDER)
 MIN_RULES = 150
@@ -106,8 +107,8 @@ def main():
         sys.exit(1)
 
     lines = [
-        "# LAN 局域网合并名单 (三源合并, 由 scripts/merge_lan.py 自动生成, 勿手改)",
-        "# 来源: blackmatrix7 Lan.list + Sukka ruleset (non_ip/lan.conf + ip/lan.conf)",
+        "# LAN 局域网合并名单 (四源合并, 由 scripts/merge_lan.py 自动生成, 勿手改)",
+        "# 来源: blackmatrix7 Lan.list + Sukka ruleset (non_ip/lan.conf + ip/lan.conf) + Valiumlove Lan.list + scripts/lan_extra.list 本地补充",
         "# 已精确去重, 并剔除被更广规则覆盖的条目与 Sukka 标记域名; IP 段统一带 no-resolve",
         f"# 规则数: {total}",
         "",

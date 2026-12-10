@@ -30,3 +30,4 @@ PCDN.source.list	https://raw.githubusercontent.com/xxzhil/loon/refs/heads/main/P
 LanBM.source.list	https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Surge/Lan/Lan.list
 LanSukkaNonIP.source.list	https://ruleset.skk.moe/List/non_ip/lan.conf
 LanSukkaIP.source.list	https://ruleset.skk.moe/List/ip/lan.conf
+LanValium.source.list	https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/release/rules/Surge/Lan.list

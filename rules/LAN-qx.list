@@ -1,5 +1,5 @@
 # LAN 局域网合并名单 (Quantumult X 版, 由 scripts/convert_lan_qx.py 自 LAN.list 转换)
-# 规则数: 163
+# 规则数: 180
 
 host, aterm.me, direct
 host, console.gl-inet.com, direct
@@ -112,16 +112,21 @@ host-suffix, acl4.ssr, direct
 host-suffix, asusrouter.com, direct
 host-suffix, b.e.f.ip6.arpa, direct
 host-suffix, d.f.ip6.arpa, direct
+host-suffix, example, direct
 host-suffix, hiwifi.com, direct
 host-suffix, home, direct
 host-suffix, home.arpa, direct
 host-suffix, huaweimobilewifi.com, direct
 host-suffix, internal, direct
+host-suffix, invalid, direct
+host-suffix, ip6-localhost, direct
+host-suffix, ip6-loopback, direct
 host-suffix, kis.v2.scr.kaspersky-labs.com, direct
 host-suffix, lan, direct
 host-suffix, leike.cc, direct
 host-suffix, local, direct
 host-suffix, localdomain, direct
+host-suffix, localhost, direct
 host-suffix, localhost.ptlogin2.qq.com, direct
 host-suffix, localhost.sec.qq.com, direct
 host-suffix, miwifi.com, direct
@@ -136,6 +141,7 @@ host-suffix, router.ctc, direct
 host-suffix, routerlogin.com, direct
 host-suffix, routerlogin.net, direct
 host-suffix, tendawifi.com, direct
+host-suffix, test, direct
 host-suffix, tplinkap.net, direct
 host-suffix, tplinkmodem.net, direct
 host-suffix, tplinkplclogin.net, direct
@@ -148,12 +154,15 @@ host-suffix, wifi.cmcc, direct
 host-suffix, zte.home, direct
 ip-cidr, 0.0.0.0/8, direct
 ip-cidr, 10.0.0.0/8, direct
+ip-cidr, 17.0.0.0/8, direct
 ip-cidr, 100.64.0.0/10, direct
 ip-cidr, 127.0.0.0/8, direct
 ip-cidr, 169.254.0.0/16, direct
 ip-cidr, 172.16.0.0/12, direct
 ip-cidr, 192.0.0.0/24, direct
 ip-cidr, 192.0.2.0/24, direct
+ip-cidr, 192.31.196.0/24, direct
+ip-cidr, 192.52.193.0/24, direct
 ip-cidr, 192.88.99.0/24, direct
 ip-cidr, 192.168.0.0/16, direct
 ip-cidr, 198.18.0.0/15, direct
@@ -161,6 +170,14 @@ ip-cidr, 198.51.100.0/24, direct
 ip-cidr, 203.0.113.0/24, direct
 ip-cidr, 224.0.0.0/3, direct
 ip6-cidr, ::/127, direct
+ip6-cidr, 64:ff9b::/96, direct
+ip6-cidr, 64:ff9b:1::/48, direct
+ip6-cidr, 100::/64, direct
+ip6-cidr, 2001::/23, direct
+ip6-cidr, 2001:db8::/32, direct
+ip6-cidr, 2620:4f:8000::/48, direct
+ip6-cidr, 3fff::/20, direct
+ip6-cidr, 5f00::/16, direct
 ip6-cidr, fc00::/7, direct
 ip6-cidr, fe80::/10, direct
 ip6-cidr, ff00::/8, direct
