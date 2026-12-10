@@ -1,7 +1,6 @@
-XiaoYuZhou.list	https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/main/rules/Surge/XiaoYuZhou.list
 BiliBili.list	https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/main/rules/Surge/BiliBili.list
 ByteDance.list	https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/main/rules/Surge/ByteDance.list
-Tencent.list	https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/main/rules/Surge/Tencent.list
+Tencent.source.list	https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/main/rules/Surge/Tencent.list
 Alibaba.list	https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/main/rules/Surge/Alibaba.list
 AliPay.list	https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/main/rules/Surge/AliPay.list
 OpenAI.source.list	https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/main/rules/Surge/OpenAI.list

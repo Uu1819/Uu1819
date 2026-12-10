@@ -93,6 +93,14 @@ else
   echo "FAILED (kept local copy): Microsoft.list" >&2
   fail=1
 fi
+
+# 把 WeChat.list 合并进 Tencent.list (原料: Tencent.source.list + WeChat.list)
+if python3 scripts/merge_tencent.py; then
+  echo "merged: Tencent.list"
+else
+  echo "FAILED (kept local copy): Tencent.list" >&2
+  fail=1
+fi
 # 合并三家 LAN 名单 (blackmatrix7 + Sukka non_ip/ip) 为单一规则集
 if python3 scripts/merge_lan.py; then
   echo "merged: LAN.list"
