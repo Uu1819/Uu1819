@@ -2,10 +2,10 @@
 # AUTHOR: MultiClientProxyCore
 # REPO: https://github.com/Valiumlove/MultiClientProxyCore
 # SITE: https://lanxu-space.pages.dev
-# UPDATED: 2026-12-06 07:44:47
+# UPDATED: 2026-12-10 14:34:27
 # SOURCES: https://raw.githubusercontent.com/Hackl0us/SS-Rule-Snippet/master/Rulesets/Surge/Basic/foreign.list https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/proxy.txt https://raw.githubusercontent.com/sve1r/Rules-For-Quantumult-X/develop/Rules/Region/Global.list https://ruleset.skk.moe/List/domainset/cdn.conf https://ruleset.skk.moe/List/non_ip/apple_services.conf https://ruleset.skk.moe/List/non_ip/cdn.conf https://ruleset.skk.moe/List/non_ip/global.conf https://ruleset.skk.moe/List/non_ip/microsoft.conf
 # LICENSE: AGPL-3.0 / CC BY-NC-SA 4.0（声明冲突）; GPL-3.0; MIT; AGPL-3.0
-# DOMAIN: 1824
+# DOMAIN: 1825
 # DOMAIN-SUFFIX: 22480
 # DOMAIN-KEYWORD: 44
 # DOMAIN-WILDCARD: 61
@@ -1732,6 +1732,7 @@ DOMAIN,tiles2.planet.com
 DOMAIN,tiles3.planet.com
 DOMAIN,tileserver.b10s.net
 DOMAIN,time.akamai.com
+DOMAIN,time.smg.gov.mo
 DOMAIN,tn.txxx.tube
 DOMAIN,tomshardware-data.community.forum
 DOMAIN,tools.refokus.com

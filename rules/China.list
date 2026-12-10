@@ -2,15 +2,15 @@
 # AUTHOR: MultiClientProxyCore
 # REPO: https://github.com/Valiumlove/MultiClientProxyCore
 # SITE: https://lanxu-space.pages.dev
-# UPDATED: 2026-12-09 11:37:18
+# UPDATED: 2026-12-10 14:34:27
 # SOURCES: https://github.com/v2fly/domain-list-community https://raw.githubusercontent.com/GeQ1an/Rules/master/QuantumultX/Filter/Mainland.list https://raw.githubusercontent.com/Hackl0us/SS-Rule-Snippet/master/Rulesets/Surge/Basic/CN.list https://raw.githubusercontent.com/dler-io/Rules/main/Clash/Provider/Domestic.yaml https://raw.githubusercontent.com/sve1r/Rules-For-Quantumult-X/develop/Rules/Region/China.list https://ruleset.skk.moe/List/ip/china_ip.conf https://ruleset.skk.moe/List/ip/domestic.conf https://ruleset.skk.moe/List/non_ip/domestic.conf
 # LICENSE: MIT; 未声明许可证; AGPL-3.0 / CC BY-NC-SA 4.0（声明冲突）; AGPL-3.0
 # DOMAIN: 21
-# DOMAIN-SUFFIX: 6559
+# DOMAIN-SUFFIX: 6560
 # DOMAIN-KEYWORD: 10
 # DOMAIN-WILDCARD: 2
 # USER-AGENT: 31
-# IP-CIDR: 3883
+# IP-CIDR: 3872
 # IP-CIDR6: 4
 
 DOMAIN,7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe
@@ -4566,6 +4566,7 @@ DOMAIN-SUFFIX,qingsongchou.com
 DOMAIN-SUFFIX,qingstor.com
 DOMAIN-SUFFIX,qingting.fm
 DOMAIN-SUFFIX,qingtingai.net
+DOMAIN-SUFFIX,qingtingfm.com
 DOMAIN-SUFFIX,qingtingtrip.com
 DOMAIN-SUFFIX,qingzhouip.com
 DOMAIN-SUFFIX,qiniu.com
@@ -7021,7 +7022,6 @@ IP-CIDR,103.227.228.0/22,no-resolve
 IP-CIDR,103.227.76.0/22,no-resolve
 IP-CIDR,103.227.80.0/22,no-resolve
 IP-CIDR,103.228.136.0/22,no-resolve
-IP-CIDR,103.228.160.0/22,no-resolve
 IP-CIDR,103.228.204.0/23,no-resolve
 IP-CIDR,103.228.208.0/22,no-resolve
 IP-CIDR,103.228.228.0/23,no-resolve
@@ -7308,7 +7308,7 @@ IP-CIDR,103.77.28.0/22,no-resolve
 IP-CIDR,103.78.126.0/23,no-resolve
 IP-CIDR,103.78.228.0/22,no-resolve
 IP-CIDR,103.79.200.0/22,no-resolve
-IP-CIDR,103.79.228.0/23,no-resolve
+IP-CIDR,103.79.229.0/24,no-resolve
 IP-CIDR,103.79.24.0/22,no-resolve
 IP-CIDR,103.8.220.0/22,no-resolve
 IP-CIDR,103.8.33.0/24,no-resolve
@@ -8107,6 +8107,7 @@ IP-CIDR,119.48.0.0/13,no-resolve
 IP-CIDR,119.57.0.0/21,no-resolve
 IP-CIDR,119.57.100.0/23,no-resolve
 IP-CIDR,119.57.102.0/24,no-resolve
+IP-CIDR,119.57.112.0/20,no-resolve
 IP-CIDR,119.57.12.0/24,no-resolve
 IP-CIDR,119.57.132.0/22,no-resolve
 IP-CIDR,119.57.136.0/21,no-resolve
@@ -8471,8 +8472,7 @@ IP-CIDR,125.208.32.0/22,no-resolve
 IP-CIDR,125.208.36.0/23,no-resolve
 IP-CIDR,125.208.40.0/24,no-resolve
 IP-CIDR,125.208.42.0/24,no-resolve
-IP-CIDR,125.208.45.0/24,no-resolve
-IP-CIDR,125.208.46.0/23,no-resolve
+IP-CIDR,125.208.46.0/24,no-resolve
 IP-CIDR,125.210.0.0/15,no-resolve
 IP-CIDR,125.213.32.0/20,no-resolve
 IP-CIDR,125.214.96.0/19,no-resolve
@@ -8529,7 +8529,6 @@ IP-CIDR,139.220.192.0/22,no-resolve
 IP-CIDR,139.220.240.0/22,no-resolve
 IP-CIDR,139.224.0.0/16,no-resolve
 IP-CIDR,139.226.0.0/15,no-resolve
-IP-CIDR,139.5.60.0/22,no-resolve
 IP-CIDR,139.9.0.0/18,no-resolve
 IP-CIDR,139.9.100.0/22,no-resolve
 IP-CIDR,139.9.104.0/21,no-resolve
@@ -8550,10 +8549,6 @@ IP-CIDR,14.144.0.0/12,no-resolve
 IP-CIDR,14.16.0.0/12,no-resolve
 IP-CIDR,14.204.0.0/15,no-resolve
 IP-CIDR,14.208.0.0/12,no-resolve
-IP-CIDR,14.226.104.0/21,no-resolve
-IP-CIDR,14.226.168.0/21,no-resolve
-IP-CIDR,14.227.192.0/20,no-resolve
-IP-CIDR,14.227.96.0/20,no-resolve
 IP-CIDR,14.255.16.0/24,no-resolve
 IP-CIDR,14.255.238.0/24,no-resolve
 IP-CIDR,14.255.254.0/24,no-resolve
@@ -8663,13 +8658,10 @@ IP-CIDR,157.119.252.0/22,no-resolve
 IP-CIDR,157.119.28.0/22,no-resolve
 IP-CIDR,157.122.0.0/16,no-resolve
 IP-CIDR,157.148.0.0/16,no-resolve
-IP-CIDR,157.15.104.0/23,no-resolve
 IP-CIDR,157.156.0.0/16,no-resolve
 IP-CIDR,157.18.0.0/16,no-resolve
-IP-CIDR,157.20.246.0/23,no-resolve
 IP-CIDR,157.255.0.0/16,no-resolve
 IP-CIDR,157.61.0.0/16,no-resolve
-IP-CIDR,157.66.164.0/23,no-resolve
 IP-CIDR,158.140.255.0/24,no-resolve
 IP-CIDR,158.26.192.0/24,no-resolve
 IP-CIDR,158.26.194.0/24,no-resolve
@@ -8678,9 +8670,7 @@ IP-CIDR,159.27.0.0/16,no-resolve
 IP-CIDR,159.75.0.0/16,no-resolve
 IP-CIDR,16.2.142.0/23,no-resolve
 IP-CIDR,160.187.128.0/23,no-resolve
-IP-CIDR,160.19.208.0/23,no-resolve
-IP-CIDR,160.19.210.0/24,no-resolve
-IP-CIDR,160.19.76.0/23,no-resolve
+IP-CIDR,160.191.0.0/24,no-resolve
 IP-CIDR,160.191.195.0/24,no-resolve
 IP-CIDR,160.20.18.0/23,no-resolve
 IP-CIDR,160.202.152.0/22,no-resolve
@@ -8711,6 +8701,7 @@ IP-CIDR,163.227.40.0/23,no-resolve
 IP-CIDR,163.228.0.0/16,no-resolve
 IP-CIDR,163.244.246.0/24,no-resolve
 IP-CIDR,163.47.4.0/22,no-resolve
+IP-CIDR,163.52.28.0/23,no-resolve
 IP-CIDR,163.53.168.0/22,no-resolve
 IP-CIDR,163.53.44.0/23,no-resolve
 IP-CIDR,163.53.60.0/22,no-resolve
@@ -9443,7 +9434,7 @@ IP-CIDR,211.154.128.0/17,no-resolve
 IP-CIDR,211.154.64.0/19,no-resolve
 IP-CIDR,211.155.128.0/19,no-resolve
 IP-CIDR,211.155.16.0/20,no-resolve
-IP-CIDR,211.155.168.0/21,no-resolve
+IP-CIDR,211.155.160.0/20,no-resolve
 IP-CIDR,211.155.176.0/22,no-resolve
 IP-CIDR,211.155.184.0/21,no-resolve
 IP-CIDR,211.155.224.0/21,no-resolve
@@ -10183,7 +10174,6 @@ IP-CIDR,43.254.8.0/22,no-resolve
 IP-CIDR,43.254.88.0/22,no-resolve
 IP-CIDR,43.255.184.0/22,no-resolve
 IP-CIDR,43.255.200.0/22,no-resolve
-IP-CIDR,43.255.212.0/22,no-resolve
 IP-CIDR,43.255.224.0/22,no-resolve
 IP-CIDR,43.255.68.0/22,no-resolve
 IP-CIDR,43.255.84.0/22,no-resolve
