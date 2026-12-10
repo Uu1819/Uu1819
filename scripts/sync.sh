@@ -100,4 +100,12 @@ else
   echo "FAILED (kept local copy): LAN.list" >&2
   fail=1
 fi
+
+# 把合并 LAN 名单转成 Quantumult X 格式
+if python3 scripts/convert_lan_qx.py; then
+  echo "converted: LAN-qx.list"
+else
+  echo "FAILED (kept local copy): LAN-qx.list" >&2
+  fail=1
+fi
 exit $fail
