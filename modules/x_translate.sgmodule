@@ -1,0 +1,10 @@
+#!name=X 时间线自动翻译
+#!desc=拦截 X (Twitter) 的 GraphQL 响应, 把非中文推文批量翻译后以「🌐 译文」追加在原文下方 (原文保留, 链接/媒体不受影响)。译文走 Google 翻译免费接口并带本地缓存; 接口限流或超时时原样放行, 不影响刷推。需已安装并信任 Surge 的 MITM 证书。零配置, 安装即用。
+#!category=翻译
+#!homepage=https://github.com/Uu1819/Uu1819
+
+[Script]
+X自动翻译 = type=http-response, pattern=^https:\/\/(api\.x\.com|api\.twitter\.com)\/(i\/api\/)?(graphql\/|1\.1\/(statuses|search)\/), requires-body=true, max-size=0, timeout=20, script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/x_translate.js
+
+[MITM]
+hostname = %APPEND% api.x.com, api.twitter.com
