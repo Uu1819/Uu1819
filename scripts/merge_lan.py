@@ -41,23 +41,43 @@ def read_rules(name):
     return rules
 
 
+def read_extra():
+    # 本地补充 (scripts/lan_extra.list): 上游三家未覆盖的条目, 文件缺失时跳过
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "lan_extra.list")
+    if not os.path.isfile(path):
+        return []
+    rules = []
+    with open(path, encoding="utf-8", errors="ignore") as f:
+        for line in f:
+            line = line.strip()
+            if not line or line.startswith("#"):
+                continue
+            parts = [p.strip() for p in line.split(",")]
+            if len(parts) >= 2 and parts[0].upper() in KEEP_TYPES and parts[1]:
+                rules.append((parts[0].upper(), parts[1]))
+    return rules
+
+
 def main():
     domains, suffixes, keywords = {}, {}, {}
     nets = {"IP-CIDR": {}, "IP-CIDR6": {}}
+    all_rules = []
     for name in INPUTS:
-        for rtype, value in read_rules(name):
-            if rtype == "DOMAIN":
-                domains[value.lower()] = value
-            elif rtype == "DOMAIN-SUFFIX":
-                suffixes[value.lower()] = value
-            elif rtype == "DOMAIN-KEYWORD":
-                keywords[value.lower()] = value
-            else:
-                try:
-                    net = ipaddress.ip_network(value, strict=False)
-                except ValueError:
-                    continue
-                nets[rtype][str(net)] = net
+        all_rules += read_rules(name)
+    all_rules += read_extra()
+    for rtype, value in all_rules:
+        if rtype == "DOMAIN":
+            domains[value.lower()] = value
+        elif rtype == "DOMAIN-SUFFIX":
+            suffixes[value.lower()] = value
+        elif rtype == "DOMAIN-KEYWORD":
+            keywords[value.lower()] = value
+        else:
+            try:
+                net = ipaddress.ip_network(value, strict=False)
+            except ValueError:
+                continue
+            nets[rtype][str(net)] = net
 
     # DOMAIN 被某个 DOMAIN-SUFFIX 覆盖时剔除
     suffix_list = list(suffixes.values())

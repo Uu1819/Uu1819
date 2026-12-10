@@ -1,0 +1,5 @@
+# LAN 合并名单的本地补充 (三家上游未覆盖的条目, 由 merge_lan.py 并入 LAN.list)
+# miwifi.com: 小米路由器管理域名, blackmatrix7 与 Sukka 名单均未收录
+DOMAIN-SUFFIX,miwifi.com
+# router.asus.com: 上游只有精确 DOMAIN 一条, 补成后缀以覆盖其子域名
+DOMAIN-SUFFIX,router.asus.com

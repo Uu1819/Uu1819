@@ -1,5 +1,5 @@
 # LAN 局域网合并名单 (Quantumult X 版, 由 scripts/convert_lan_qx.py 自 LAN.list 转换)
-# 规则数: 162
+# 规则数: 163
 
 host, aterm.me, direct
 host, console.gl-inet.com, direct
@@ -13,7 +13,6 @@ host, ntt.setup, direct
 host, oasisauth.h3c.com, direct
 host, pi.hole, direct
 host, repeater.asus.com, direct
-host, router.asus.com, direct
 host, setmeup.arubanetworks.com, direct
 host, unifi, direct
 host-suffix, 1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.ip6.arpa, direct
@@ -125,12 +124,14 @@ host-suffix, local, direct
 host-suffix, localdomain, direct
 host-suffix, localhost.ptlogin2.qq.com, direct
 host-suffix, localhost.sec.qq.com, direct
+host-suffix, miwifi.com, direct
 host-suffix, my.router, direct
 host-suffix, p.to, direct
 host-suffix, peiluyou.com, direct
 host-suffix, phicomm.me, direct
 host-suffix, plex.direct, direct
 host-suffix, router, direct
+host-suffix, router.asus.com, direct
 host-suffix, router.ctc, direct
 host-suffix, routerlogin.com, direct
 host-suffix, routerlogin.net, direct
