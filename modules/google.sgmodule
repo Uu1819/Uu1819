@@ -1,14 +1,12 @@
 #!name=Google 组合
-#!desc=google.cn 跳转 google.com（cc63）+ Google 搜索人机验证绕过（NobyDa），两部分互不重叠。注意：人机验证部分需要在模块参数里填写策略正则。
-#!arguments=策略正则,脚本引擎:auto
-#!arguments-desc=策略正则：策略/策略组名的正则表达式，例如：\n^(🇸🇬|🇭🇰)\\s.*\\d+$ 如需同时使用所有策略/策略组可使用 .+ 表示。\n\n脚本引擎：jsc/webview/auto，默认auto。
+#!desc=google.cn 跳转 google.com（cc63）+ Google 搜索人机验证绕过（NobyDa），两部分互不重叠。人机验证的重试出口已写死为 Proxy 策略组，无需填写任何参数。
 #!category=🛠️ 工具模块
 
 [URL Rewrite]
 ^https?:\/\/www\.g(oogle)?\.cn https://www.google.com 307
 
 [Script]
-Google CAPTCHA = type=http-response,pattern=^https:\\/\\/www\\.google\\.com(?:\\.[a-z]+|)\\/(?:search\\?(?:|.+?&)q=|$),requires-body=1,debug=0,script-path=https://raw.githubusercontent.com/NobyDa/Script/master/Surge/JS/Google_CAPTCHA.js,max-size=0,timeout=10,ability=http-client-policy,engine={{{脚本引擎}}},argument={{{策略正则}}}
+Google CAPTCHA = type=http-response,pattern=^https:\/\/www\.google\.com(?:\.[a-z]+|)\/(?:search\?(?:|.+?&)q=|$),requires-body=1,debug=0,script-path=https://raw.githubusercontent.com/NobyDa/Script/master/Surge/JS/Google_CAPTCHA.js,max-size=0,timeout=10,ability=http-client-policy,engine=auto,argument=^Proxy$
 
 [MITM]
 hostname = %APPEND% www.g.cn, www.google.cn, www.google.com*
