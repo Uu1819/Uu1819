@@ -2,6 +2,9 @@
 # 生成独立的应用去广告名单 rules/AppAdblock.list:
 #   Blockads.source.sgmodule -> thNylHx/Tools 的 Blockads 合集模块原样下载件
 #   HongGuo.source.lpx       -> Tartarus2014 的红果短剧去广告插件原样下载件
+#   SukkaReject.source.conf  -> Sukka 的 reject domainset 原样下载件
+#                              (.example.com 为后缀规则, 裸域名为精确规则;
+#                               98% 以上已被主名单覆盖, 只留增量)
 # 只取 [Rule] 段策略为 REJECT* 的 DOMAIN / DOMAIN-SUFFIX / DOMAIN-KEYWORD 规则
 # (脚本/Rewrite/Map Local/IP/URL-REGEX 等名单格式装不下, 跳过; DIRECT 例外规则
 # 不进名单, 由各配置本地规则处理), 剔除宽泛/高风险条目 (见 EXCLUDED),
@@ -14,6 +17,7 @@ from collections import OrderedDict
 
 BASE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "rules")
 SOURCES = ["Blockads.source.sgmodule", "HongGuo.source.lpx"]
+DOMAINSET_SOURCES = ["SukkaReject.source.conf"]
 ADBLOCK = os.path.join(BASE, "adblock-merged.list")
 OUT = os.path.join(BASE, "AppAdblock.list")
 TYPE_ORDER = ["DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD"]
@@ -83,8 +87,33 @@ def extract(path, groups):
                 continue  # DIRECT 例外不进名单
             kind = parts[0].upper()
             value = parts[1].lower().rstrip(".")
-            if (kind, value) in EXCLUDED:
+            if (kind, value) in EXCLUDED or value.endswith("skk.moe"):
                 continue
+            groups[kind].add(value)
+            count += 1
+    return count
+
+
+def extract_domainset(path, groups):
+    """从 Sukka domainset 文件提取规则: .example.com -> DOMAIN-SUFFIX,
+    裸域名 -> DOMAIN。返回提取条数。"""
+    if not os.path.isfile(path) or os.path.getsize(path) == 0:
+        print(f"filter_app_adblock: missing/empty input {path}", file=sys.stderr)
+        sys.exit(1)
+    count = 0
+    with open(path, encoding="utf-8", errors="ignore") as f:
+        for line in f:
+            s = line.strip().lower()
+            if not s or s.startswith("#") or " " in s or "," in s:
+                continue
+            if s.startswith("."):
+                kind, value = "DOMAIN-SUFFIX", s[1:].rstrip(".")
+            else:
+                kind, value = "DOMAIN", s.rstrip(".")
+            if "." not in value or (kind, value) in EXCLUDED:
+                continue
+            if value.endswith("skk.moe"):
+                continue  # Sukka 的 canary 水印域名
             groups[kind].add(value)
             count += 1
     return count
@@ -94,6 +123,8 @@ def main():
     ad = read_adblock(ADBLOCK)
     groups = OrderedDict((t, set()) for t in TYPE_ORDER)
     total_src = sum(extract(os.path.join(BASE, name), groups) for name in SOURCES)
+    total_src += sum(extract_domainset(os.path.join(BASE, name), groups)
+                     for name in DOMAINSET_SOURCES)
     if total_src < 300:
         print(f"filter_app_adblock: suspicious source rule count {total_src}, aborting",
               file=sys.stderr)
@@ -105,6 +136,19 @@ def main():
     kept["DOMAIN-KEYWORD"] = {v for v in groups["DOMAIN-KEYWORD"]
                               if v not in ad["DOMAIN-KEYWORD"]}
 
+    # 剪掉被保留后缀覆盖的冗余条目 (跨来源合并后会出现)
+    def suffix_covered(dom, suffixes, include_self=False):
+        labels = dom.split(".")
+        start = 0 if include_self else 1
+        return any(".".join(labels[i:]) in suffixes
+                   for i in range(start, len(labels)))
+
+    kept["DOMAIN-SUFFIX"] = {v for v in kept["DOMAIN-SUFFIX"]
+                             if not suffix_covered(v, kept["DOMAIN-SUFFIX"])}
+    kept["DOMAIN"] = {v for v in kept["DOMAIN"]
+                      if not suffix_covered(v, kept["DOMAIN-SUFFIX"],
+                                            include_self=True)}
+
     total = sum(len(v) for v in kept.values())
     if total < 100:
         print(f"filter_app_adblock: suspicious kept count {total}, aborting", file=sys.stderr)
@@ -112,8 +156,9 @@ def main():
 
     counts = ", ".join(f"{k}: {len(v)}" for k, v in kept.items() if v)
     out = [
-        "# NAME: App Adblock (Blockads + HongGuo, filtered)",
-        "# SOURCES: thNylHx/Tools Blockads.sgmodule + Tartarus2014 红果短剧插件,",
+        "# NAME: App Adblock (Blockads + HongGuo + Sukka reject, filtered)",
+        "# SOURCES: thNylHx/Tools Blockads.sgmodule + Tartarus2014 红果短剧插件",
+        "#          + Sukka reject domainset,",
         "#          剔除宽泛/高风险条目并减去 adblock-merged.list 已覆盖部分",
         "# 由 scripts/filter_app_adblock.py 在每次同步时自动生成, 请勿手动编辑",
         f"# {counts}",
