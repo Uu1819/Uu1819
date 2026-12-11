@@ -78,6 +78,22 @@ else
   fail=1
 fi
 
+# 生成独立应用去广告名单 (原料: Blockads 合集模块 + 红果插件, 减去主名单已覆盖部分)
+if python3 scripts/filter_app_adblock.py; then
+  echo "filtered: AppAdblock.list"
+else
+  echo "FAILED (kept local copy): AppAdblock.list" >&2
+  fail=1
+fi
+
+# 把应用去广告名单转成 Quantumult X 格式
+if python3 scripts/convert_app_adblock_qx.py; then
+  echo "converted: AppAdblock-qx.list"
+else
+  echo "FAILED (kept local copy): AppAdblock-qx.list" >&2
+  fail=1
+fi
+
 # 把 OverseasAI 合并进 OpenAI.list (原料: OpenAI.source.list + OverseasAI.list)
 if python3 scripts/merge_openai.py; then
   echo "merged: AI.list"
