@@ -78,6 +78,14 @@ else
   fail=1
 fi
 
+# 把 PCDN 名单转成 Quantumult X 格式
+if python3 scripts/convert_pcdn_qx.py; then
+  echo "converted: PCDN-qx.list"
+else
+  echo "FAILED (kept local copy): PCDN-qx.list" >&2
+  fail=1
+fi
+
 # 生成独立应用去广告名单 (原料: Blockads 合集模块 + 红果插件, 减去主名单已覆盖部分)
 if python3 scripts/filter_app_adblock.py; then
   echo "filtered: AppAdblock.list"
