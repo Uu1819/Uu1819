@@ -1,8 +1,8 @@
 # NAME: AI (merged)
 # SOURCES: Valiumlove OpenAI.list + viewer12/OverseasAI.list + Valiumlove Gemini.list + Rabbit-Spec AIGC.list (filtered)
 # 由 scripts/merge_openai.py 在每次同步时自动生成, 请勿手动编辑
-# DOMAIN: 122, DOMAIN-SUFFIX: 476, DOMAIN-KEYWORD: 14, IP-CIDR: 5, IP-CIDR6: 3, IP-ASN: 4, PROCESS-NAME: 7
-# TOTAL: 631
+# DOMAIN: 122, DOMAIN-SUFFIX: 478, DOMAIN-KEYWORD: 14, IP-CIDR: 5, IP-CIDR6: 3, IP-ASN: 4, PROCESS-NAME: 7
+# TOTAL: 633
 DOMAIN,ai-gateway.vercel.sh
 DOMAIN,ai.developer.meta.com
 DOMAIN,ai.google.dev
@@ -497,6 +497,8 @@ DOMAIN-SUFFIX,qoder.com
 DOMAIN-SUFFIX,qodo.ai
 DOMAIN-SUFFIX,qpoe.com
 DOMAIN-SUFFIX,quillbot.com
+DOMAIN-SUFFIX,qwen.ai
+DOMAIN-SUFFIX,qwenlm.ai
 DOMAIN-SUFFIX,read.ai
 DOMAIN-SUFFIX,recaptcha.net
 DOMAIN-SUFFIX,recraft.ai

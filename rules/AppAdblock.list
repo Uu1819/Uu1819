@@ -2,8 +2,8 @@
 # SOURCES: thNylHx/Tools Blockads.sgmodule + Tartarus2014 红果短剧插件,
 #          剔除宽泛/高风险条目并减去 adblock-merged.list 已覆盖部分
 # 由 scripts/filter_app_adblock.py 在每次同步时自动生成, 请勿手动编辑
-# DOMAIN: 189, DOMAIN-SUFFIX: 160, DOMAIN-KEYWORD: 13
-# TOTAL: 362
+# DOMAIN: 188, DOMAIN-SUFFIX: 160, DOMAIN-KEYWORD: 13
+# TOTAL: 361
 DOMAIN,180.76.76.200
 DOMAIN,2016.sina.cn
 DOMAIN,9ibbcq2d.sina.cn
@@ -18,7 +18,6 @@ DOMAIN,ad-r.soulapp.cn
 DOMAIN,ad.aggrxinc.com
 DOMAIN,ad.chelaile.net.cn
 DOMAIN,ad.lovefree.cc
-DOMAIN,ad.qtfm.cn
 DOMAIN,adash-evone.echargenet.com
 DOMAIN,adbehavior.wsa.ximalaya.com
 DOMAIN,adcdn.ccqyj.com
