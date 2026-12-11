@@ -1,0 +1,11 @@
+#!name=中国移动签到
+#!desc=自动抓取中国移动 App 票据, 每天 08:05 自动签到领流量/话费并领取累计/连签奖励。安装后打开中国移动 App, 进入「我的 > 签到领流量」页面, 弹出「获取票据: 成功」即完成抓取; 之后保持模块开启即可, 票据过期时脚本会通知重新抓取。移植自 yupaiLy/cmcc-auto-checkin 的 cmcc_sign.py 核心流程。
+#!category=签到
+#!homepage=https://github.com/Uu1819/Uu1819
+
+[Script]
+中国移动抓取票据 = type=http-request, pattern=^https:\/\/wx\.10086\.cn\/qwhdsso\/appTokenLogin, script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/cmcc_checkin.js, requires-body=true
+中国移动签到 = type=cron, cronexp=5 8 * * *, script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/cmcc_checkin.js, timeout=180, wake-system=1
+
+[MITM]
+hostname = %APPEND% wx.10086.cn
