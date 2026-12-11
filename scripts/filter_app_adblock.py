@@ -15,6 +15,9 @@ from collections import OrderedDict
 BASE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "rules")
 SOURCES = ["Blockads.source.sgmodule", "HongGuo.source.lpx"]
 DOMAINSET_SOURCES = []  # Sukka reject 增量已于 2026-12-11 按用户要求移除
+# 静态补充清单 (人工筛选的 .cn 增量, 见文件头注释)
+EXTRA = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                     "app_adblock_extra.list")
 ADBLOCK = os.path.join(BASE, "adblock-merged.list")
 OUT = os.path.join(BASE, "AppAdblock.list")
 TYPE_ORDER = ["DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD"]
@@ -122,6 +125,16 @@ def main():
     total_src = sum(extract(os.path.join(BASE, name), groups) for name in SOURCES)
     total_src += sum(extract_domainset(os.path.join(BASE, name), groups)
                      for name in DOMAINSET_SOURCES)
+    if os.path.isfile(EXTRA):
+        with open(EXTRA, encoding="utf-8", errors="ignore") as f:
+            for line in f:
+                s = line.strip()
+                if not s or s.startswith("#"):
+                    continue
+                parts = [p.strip() for p in s.split(",")]
+                if len(parts) >= 2 and parts[0].upper() in groups:
+                    groups[parts[0].upper()].add(parts[1].lower().rstrip("."))
+                    total_src += 1
     if total_src < 300:
         print(f"filter_app_adblock: suspicious source rule count {total_src}, aborting",
               file=sys.stderr)
