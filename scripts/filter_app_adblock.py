@@ -2,9 +2,6 @@
 # 生成独立的应用去广告名单 rules/AppAdblock.list:
 #   Blockads.source.sgmodule -> thNylHx/Tools 的 Blockads 合集模块原样下载件
 #   HongGuo.source.lpx       -> Tartarus2014 的红果短剧去广告插件原样下载件
-#   SukkaReject.source.conf  -> Sukka 的 reject domainset 原样下载件
-#                              (.example.com 为后缀规则, 裸域名为精确规则;
-#                               98% 以上已被主名单覆盖, 只留增量)
 # 只取 [Rule] 段策略为 REJECT* 的 DOMAIN / DOMAIN-SUFFIX / DOMAIN-KEYWORD 规则
 # (脚本/Rewrite/Map Local/IP/URL-REGEX 等名单格式装不下, 跳过; DIRECT 例外规则
 # 不进名单, 由各配置本地规则处理), 剔除宽泛/高风险条目 (见 EXCLUDED),
@@ -17,7 +14,7 @@ from collections import OrderedDict
 
 BASE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "rules")
 SOURCES = ["Blockads.source.sgmodule", "HongGuo.source.lpx"]
-DOMAINSET_SOURCES = ["SukkaReject.source.conf"]
+DOMAINSET_SOURCES = []  # Sukka reject 增量已于 2026-12-11 按用户要求移除
 ADBLOCK = os.path.join(BASE, "adblock-merged.list")
 OUT = os.path.join(BASE, "AppAdblock.list")
 TYPE_ORDER = ["DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD"]
@@ -156,9 +153,8 @@ def main():
 
     counts = ", ".join(f"{k}: {len(v)}" for k, v in kept.items() if v)
     out = [
-        "# NAME: App Adblock (Blockads + HongGuo + Sukka reject, filtered)",
-        "# SOURCES: thNylHx/Tools Blockads.sgmodule + Tartarus2014 红果短剧插件",
-        "#          + Sukka reject domainset,",
+        "# NAME: App Adblock (Blockads + HongGuo, filtered)",
+        "# SOURCES: thNylHx/Tools Blockads.sgmodule + Tartarus2014 红果短剧插件,",
         "#          剔除宽泛/高风险条目并减去 adblock-merged.list 已覆盖部分",
         "# 由 scripts/filter_app_adblock.py 在每次同步时自动生成, 请勿手动编辑",
         f"# {counts}",

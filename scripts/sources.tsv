@@ -32,4 +32,3 @@ LanSukkaIP.source.list	https://ruleset.skk.moe/List/ip/lan.conf
 LanValium.source.list	https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/release/rules/Surge/Lan.list
 Blockads.source.sgmodule	https://raw.githubusercontent.com/thNylHx/Tools/refs/heads/main/Surge/Module/Blockads.sgmodule
 HongGuo.source.lpx	https://raw.githubusercontent.com/Tartarus2014/Loon-Script/refs/heads/master/Plugin/Block/hgdj.lpx
-SukkaReject.source.conf	https://ruleset.skk.moe/List/domainset/reject.conf
