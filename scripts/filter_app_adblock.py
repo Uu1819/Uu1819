@@ -8,8 +8,16 @@
 # 再减去已被 adblock-merged.list 覆盖的条目, 只保留增量。
 # 与主去广告名单分开维护: 某个 App 异常时可单独停用本名单排查。
 # 输入缺失或条目数异常时不覆盖旧文件, 退出码非 0。
+#
+# 另外并入 xiaolei7172/ADS (天影规则聚合) 的国内相关增量: 只取 .cn 域名与
+# 国内大厂品牌域 (见 ADS_BRAND_SUFFIXES), 全量增量其余 15 万条国外长尾不取;
+# 再按 ADS_EXCLUDED_SUFFIXES / ADS_EXCLUDED_RE 筛掉功能域 (政务/教育、图片与
+# 视频 CDN、云存储、应用商店/更新、推送/短信/登录验证等)。ADS 文件 13MB,
+# 每次同步直接拉取不落盘, 拉取失败则整步失败保留旧名单。
 import os
+import re
 import sys
+import urllib.request
 from collections import OrderedDict
 
 BASE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "rules")
@@ -36,6 +44,45 @@ EXCLUDED = {
     ("DOMAIN-SUFFIX", "zijieapi.com"),
     ("DOMAIN-KEYWORD", "be-pack"),
     ("DOMAIN-KEYWORD", "tnc.snssdk"),
+}
+
+ADS_URL = ("https://raw.githubusercontent.com/xiaolei7172/ADS/master/"
+           "data/rules/surge.list")
+# 国内大厂品牌域 (后缀精确匹配, 避免 mi.com 之类子串误伤国外域名)
+ADS_BRAND_SUFFIXES = (
+    "taobao.com", "tmall.com", "alipay.com", "jd.com", "qq.com", "baidu.com",
+    "douyin.com", "douyinpic.com", "xiaomi.com", "miui.com", "huawei.com",
+    "hihonor.com", "vivo.com", "oppo.com", "bilibili.com", "weibo.com",
+    "sina.com.cn", "netease.com", "tencent.com", "pinduoduo.com",
+    "meituan.com", "didiglobal.com", "xiaohongshu.com", "zhihu.com",
+    "umeng.com", "jiguang.cn", "snssdk.com", "isnssdk.com", "zijieapi.com",
+    "toutiao.com", "pangle.cn", "oceanengine.com", "qpic.cn", "gtimg.cn",
+    "163.com", "126.net", "iqiyi.com", "youku.com", "sohu.com", "sogou.com",
+    "360.cn", "mi.com", "honor.com", "realme.com", "oneplus.com", "iqoo.com",
+)
+# 注册域里含这些词的也算国内品牌 (bytedance.com / kuaishouapp.com 等)
+ADS_BRAND_LABELS = ("bytedance", "kuaishou", "soulapp", "getui")
+# ADS 增量功能域剔除: 内容 CDN / 云存储 / 后端服务整域
+ADS_EXCLUDED_SUFFIXES = (
+    "sinaimg.cn", "dbankcloud.cn", "dbankedge.cn", "dbankcdn.cn",
+    "hihonorcloud.cn", "leancloud.cn", "fraudmetrix.cn", "cup.com.cn",
+    "17u.cn", "40017.cn", "juejin.cn", "qpic.cn", "gtimg.cn", "douyucdn.cn",
+    "bilivideo.com", "hdslb.com", "byteimg.com", "pstatp.com",
+    "weatherol.com.cn", "pandora.xiaomi.com", "fds.api.xiaomi.com",
+    "fds-ssl.api.xiaomi.com",
+)
+ADS_EXCLUDED_RE = re.compile(
+    r"\.(gov|edu)\.cn$|appstore|appupdate|appupgrade|(^|\.)update\."
+    r"|(^|\.)download\.|download\.|webcast|xmpush|apppush|(^|\.)push\."
+    r"|(^|\.)sms\.|client\.sms|(^|\.)auth\.|login|passport|captcha|verif"
+    r"|(^|\.)account\.|(^|\.)pay\.|bestpay|installer|(^|\.)developer\."
+    r"|bugreport|api\.hpplay|file\.video|videocdn|contentcenter-video"
+)
+# 配置里已有 DIRECT 例外的域名不进名单 (避免名单与例外打架)
+DIRECT_EXCEPTIONS = {
+    "ad.12306.cn", "nex.163.com", "uve.weibo.com", "init.sms.mob.com",
+    "sdkapi.sms.mob.com", "code.sms.mob.com", "smartop-sdkapi.jiguang.cn",
+    "sdk.verification.jiguang.cn",
 }
 
 
@@ -119,12 +166,70 @@ def extract_domainset(path, groups):
     return count
 
 
+def ads_domestic(domain):
+    if domain in ADS_BRAND_SUFFIXES or domain == "umeng.cn":
+        return False  # 品牌主域整域不拦, 只取其广告子域
+    if domain.endswith(".cn"):
+        return True
+    if any(domain == b or domain.endswith("." + b)
+           for b in ADS_BRAND_SUFFIXES):
+        return True
+    labels = domain.split(".")
+    if len(labels) >= 3 and labels[-2] in ("com", "net", "org") \
+            and labels[-1] == "cn":
+        registrable = labels[-3]
+    elif len(labels) >= 2:
+        registrable = labels[-2]
+    else:
+        return False
+    return any(word in registrable for word in ADS_BRAND_LABELS)
+
+
+def ads_excluded(domain):
+    if domain in DIRECT_EXCEPTIONS:
+        return True
+    if any(domain == s or domain.endswith("." + s)
+           for s in ADS_EXCLUDED_SUFFIXES):
+        return True
+    return bool(ADS_EXCLUDED_RE.search(domain))
+
+
+def extract_ads(groups):
+    """拉取 ADS 的 Surge 名单, 只取国内相关且非功能域的增量候选。"""
+    req = urllib.request.Request(ADS_URL, headers={"User-Agent": "Uu1819-sync"})
+    try:
+        with urllib.request.urlopen(req, timeout=120) as resp:
+            text = resp.read().decode("utf-8", errors="ignore")
+    except Exception as exc:
+        print(f"filter_app_adblock: ADS fetch failed: {exc}", file=sys.stderr)
+        sys.exit(1)
+    total = 0
+    kept = 0
+    for line in text.splitlines():
+        line = line.strip()
+        if not line.startswith("DOMAIN-SUFFIX,"):
+            continue
+        total += 1
+        domain = line.split(",", 1)[1].strip().lower().rstrip(".")
+        if not domain or ads_excluded(domain) or not ads_domestic(domain):
+            continue
+        groups["DOMAIN-SUFFIX"].add(domain)
+        kept += 1
+    if total < 200000 or kept < 1000:
+        print(f"filter_app_adblock: suspicious ADS counts total={total} "
+              f"domestic={kept}, aborting", file=sys.stderr)
+        sys.exit(1)
+    print(f"filter_app_adblock: ADS domestic candidates {kept} of {total}")
+    return kept
+
+
 def main():
     ad = read_adblock(ADBLOCK)
     groups = OrderedDict((t, set()) for t in TYPE_ORDER)
     total_src = sum(extract(os.path.join(BASE, name), groups) for name in SOURCES)
     total_src += sum(extract_domainset(os.path.join(BASE, name), groups)
                      for name in DOMAINSET_SOURCES)
+    total_src += extract_ads(groups)
     if os.path.isfile(EXTRA):
         with open(EXTRA, encoding="utf-8", errors="ignore") as f:
             for line in f:
@@ -166,8 +271,9 @@ def main():
 
     counts = ", ".join(f"{k}: {len(v)}" for k, v in kept.items() if v)
     out = [
-        "# NAME: App Adblock (Blockads + HongGuo, filtered)",
-        "# SOURCES: thNylHx/Tools Blockads.sgmodule + Tartarus2014 红果短剧插件,",
+        "# NAME: App Adblock (Blockads + HongGuo + ADS domestic, filtered)",
+        "# SOURCES: thNylHx/Tools Blockads.sgmodule + Tartarus2014 红果短剧插件",
+        "#          + xiaolei7172/ADS 国内相关增量 (.cn 与国内大厂品牌域, 功能域已筛),",
         "#          剔除宽泛/高风险条目并减去 adblock-merged.list 已覆盖部分",
         "# 由 scripts/filter_app_adblock.py 在每次同步时自动生成, 请勿手动编辑",
         f"# {counts}",
