@@ -1,5 +1,5 @@
 #!name=Paperclip · 签到+Cookie 合集（自动同步合并版）
-#!desc=MaYIHEI/paperclip 签到合集与 Cookie 抓取合集合并为一个插件，由同步流水线每小时自动跟随上游更新。每个服务一个签到开关（默认全开，没抓 Cookie 的脚本会自动跳过）；「Cookie 抓取」开关打开时抓取、抓完关掉即可停抓（MITM 域名仍在解密列表内，介意的话抓完可暂时停用整个插件）。每个服务单独弹签到通知，无每日汇总通知；小组件/战报保留。
+#!desc=MaYIHEI/paperclip 签到合集与 Cookie 抓取合集合并为一个插件，由同步流水线每小时自动跟随上游更新。每个服务一个签到开关（默认全开，没抓 Cookie 的脚本会自动跳过）；「Cookie 抓取」开关打开时抓取、抓完关掉即可停抓（MITM 域名仍在解密列表内，介意的话抓完可暂时停用整个插件）。每个服务单独弹签到通知，每日汇总照常发送；小组件/战报保留。
 #!author=MaYIHEI
 #!homepage=https://github.com/MaYIHEI/paperclip
 #!icon=https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/paperclip-checkin.png
@@ -9,6 +9,7 @@
 [Argument]
 capture = switch,true,tag=【Cookie 抓取】总开关,desc=打开时抓取 Cookie；抓完关掉即可停抓，定时签到不受影响
 merge = switch,false,tag=【统一通知】每天一条汇总,desc=打开后各脚本不再单独弹通知，到汇总时间发一条汇总；关闭则各自通知
+summary_cron = input,"30 11 * * *",type=string,tag=【统一通知】汇总时间,desc=cron 写法「分 时 * * *」：默认 30 11 * * * 是每天 11:30，改成 0 21 * * * 就是每天 21:00。建议不早于 10:30，那时大部分脚本已签完；写错了汇总不会运行，签到不受影响
 pan1 = switch,true,tag=【123网盘社区】签到
 agentrouter = switch,true,tag=【AgentRouter】签到
 baidunetdisk = switch,true,tag=【百度网盘】成长值签到
@@ -57,7 +58,9 @@ template_version = input,"",tag=【小组件推送】实时活动模板版本,de
 
 
 [Script]
-# 签到战报：列出今天的成功和奖励、失败、需重抓；需重抓的可在页面上一键清除 Cookie
+# 签到汇总：按「汇总时间」每天一条通知（与每条单独通知并存）
+cron ${summary_cron} then script("https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/summary/summary.js", {${weibotalk}, ${tenvideo}, ${mihoyo}, ${newmixc}, ${mishop}, ${milottery}, ${youpin}, ${lhtj_app}, ${qqmusic}, ${wanda}, ${tingtingfm}, ${wps}, ${camscanner}, ${dreame}, ${linghu}, ${nodeseek}, ${pan1}, ${agentrouter}, ${sgcc}, ${cmcc}, ${unicom}, ${heybox}, ${baidunetdisk}, ${laifen}, ${sfexpress}, ${netease}, ${amap}, ${hellobike}, ${ikang}, ${smzdm}, ${ppmt}, ${tuhu}, ${haidilao}, ${huisheng}, ${miniso}, ${longde}, ${lhtj}, ${wedome}, ${bhg}, ${linli}, ${youzan}, ${push_key}, ${widget_targets}, ${activity_start_target}, ${template_version}}) with tag="签到汇总", img_url="https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/paperclip-checkin.png", timeout=60
+# 签到战报：点汇总通知打开，列出今天的成功和奖励、失败、需重抓；需重抓的可在页面上一键清除 Cookie
 request if ${url} ~= /^http:\/\/1\.1\.1\.1\/checkin\/report(\?|$)/i then script("https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/summary/summary.js", {${weibotalk}, ${tenvideo}, ${mihoyo}, ${newmixc}, ${mishop}, ${milottery}, ${youpin}, ${lhtj_app}, ${qqmusic}, ${wanda}, ${tingtingfm}, ${wps}, ${camscanner}, ${dreame}, ${linghu}, ${nodeseek}, ${pan1}, ${agentrouter}, ${sgcc}, ${cmcc}, ${unicom}, ${heybox}, ${baidunetdisk}, ${laifen}, ${sfexpress}, ${netease}, ${amap}, ${hellobike}, ${ikang}, ${smzdm}, ${ppmt}, ${tuhu}, ${haidilao}, ${huisheng}, ${miniso}, ${longde}, ${lhtj}, ${wedome}, ${bhg}, ${linli}, ${youzan}}) with tag="签到战报", img_url="https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/paperclip-checkin.png", timeout=10
 
 # 定时签到：每个脚本按自己的时间跑，跟随各自的签到开关

@@ -16,8 +16,11 @@ upstream flow in automatically. Local choices baked into the merge:
     afterwards to stop decrypting the MITM domains while cron check-ins
     keep running (the behaviour the upstream two-module split provides).
   - All services default to enabled, exactly as upstream.
-  - Notifications are per-service (merge=false) and the upstream daily
-    summary-notification cron is removed; the panel/report views stay.
+  - Notifications are per-service (merge=false) AND the daily summary
+    notification still runs at summary_cron time: the summary entry is
+    decoupled from the merge switch (Surge passes merge=true to the
+    summary script only; Loon drops its enable=${merge} gate), because
+    upstream summary.js skips itself when merge=false.
 
 Any structural surprise (missing sections, cookie switches that no longer
 match check-in switches, duplicate rendered script names, ...) aborts the
@@ -135,21 +138,24 @@ def merge_surge():
     if "merge" not in checkin_keys or "summary_cron" not in checkin_keys:
         raise ValueError("checkin: merge/summary_cron arguments missing")
 
-    # Per-service notifications: drop the daily summary cron entry (and its
-    # comment) from the check-in script section. Panel/report entries stay.
+    # Per-service notifications plus daily summary: keep the summary cron
+    # but pass merge=true to the summary script only (it skips itself when
+    # merge=false); check-in scripts still get merge=false.
     checkin_script = []
-    summary_removed = 0
+    summary_patched = 0
     for line in checkin_sections["Script"]:
         if line.startswith("签到汇总 = type=cron"):
-            summary_removed += 1
-            continue
+            if "merge={{{merge}}}" not in line:
+                raise ValueError("checkin: summary argument shape not understood")
+            line = line.replace("merge={{{merge}}}", "merge=true", 1)
+            summary_patched += 1
         if line.startswith("# 签到汇总："):
-            continue
+            line = "# 签到汇总：按「汇总时间」每天一条通知（与每条单独通知并存）"
         if line.startswith("# 签到战报："):
-            line = "# 签到战报：列出今天的成功和奖励、失败、需重抓；需重抓的可在页面上一键清除 Cookie"
+            line = "# 签到战报：点汇总通知打开，列出今天的成功和奖励、失败、需重抓；需重抓的可在页面上一键清除 Cookie"
         checkin_script.append(line)
-    if summary_removed != 1:
-        raise ValueError(f"checkin: expected 1 summary cron, found {summary_removed}")
+    if summary_patched != 1:
+        raise ValueError(f"checkin: expected 1 summary cron, found {summary_patched}")
     cookie_script = cookie_sections["Script"]
     if len(script_entries(checkin_script)) < 60:
         raise ValueError("suspiciously few check-in script entries")
@@ -184,11 +190,7 @@ def merge_surge():
 
     # Rendered script names (with default argument values) must be unique,
     # otherwise Surge would reject or shadow entries.
-    merged_args = [
-        (k, "false" if k == "merge" else v)
-        for k, v in checkin_args
-        if k != "summary_cron"
-    ]
+    merged_args = [(k, "false" if k == "merge" else v) for k, v in checkin_args]
     defaults = {k: v.strip('"') for k, v in merged_args}
     defaults["capture"] = ""
     names = [render_name(l, defaults) for l in script_entries(checkin_script)]
@@ -203,16 +205,13 @@ def merge_surge():
     upstream_desc = checkin_header.get("arguments-desc", "")
     upstream_desc, n = re.subn(
         r"merge：.*?\\n",
-        "merge：通知方式，默认 false=每个服务单独通知（本合并版已删除每日汇总通知）；"
-        "改成 true 则各脚本不单独弹通知\\\\n",
+        "merge：通知方式，默认 false=每个服务单独通知，每日汇总照常发送；"
+        "改成 true 则各脚本不单独弹通知、只发每日汇总\\\\n",
         upstream_desc,
         count=1,
     )
     if n != 1:
         raise ValueError("checkin: merge description not found")
-    upstream_desc, n = re.subn(r"summary_cron：.*?\\n", "", upstream_desc, count=1)
-    if n != 1:
-        raise ValueError("checkin: summary_cron description not found")
     arguments_desc = (
         "capture：Cookie 抓取总开关。留空=开启抓取（同时解密 %d 个 MITM 域名）；"
         "抓完 Cookie 后改成 # 关闭抓取与解密，定时签到不受影响。只能留空或填 #\\n"
@@ -225,7 +224,7 @@ def merge_surge():
         "#!desc=MaYIHEI/paperclip 签到合集与 Cookie 抓取合集合并为一个模块，"
         "由同步流水线每小时自动跟随上游更新。每个服务一个开关，同时控制定时签到与 Cookie 抓取"
         "（默认全开，没抓 Cookie 的脚本会自动跳过）；capture 留空开启抓取，抓完改成 # "
-        "关闭抓取与 MITM 解密。每个服务单独弹签到通知，无每日汇总通知；面板显示今天的签到汇总。"
+        "关闭抓取与 MITM 解密。每个服务单独弹签到通知，每日汇总照常发送；面板显示今天的签到汇总。"
     )
     out.append("#!author=MaYIHEI")
     out.append("#!homepage=https://github.com/MaYIHEI/paperclip")
@@ -246,8 +245,10 @@ def merge_surge():
     out.append("{{{capture}}}" + mitm_lines[0])
     out.append("")
     content = "\n".join(out)
-    if "summary_cron" in content or "merge:false" not in content:
-        raise ValueError("generated module still carries the summary notification")
+    if "summary_cron" not in content or "merge:false" not in content:
+        raise ValueError("generated module lost summary_cron or per-service notifications")
+    if "merge=true&" not in content and "merge=true\"" not in content:
+        raise ValueError("summary entry not decoupled from merge switch")
 
     output_path = os.path.normpath(OUTPUT)
     old = ""
@@ -315,7 +316,7 @@ def write_if_changed(path, content, label):
 
 def merge_loon():
     """Same merge for Loon: one plugin, capture switch gates capture
-    scripts, per-service notifications (merge=false), no summary cron."""
+    scripts, per-service notifications (merge=false) plus daily summary."""
     checkin_header, checkin_sections = parse_loon(fetch(LOON_CHECKIN_URL), "loon checkin")
     cookie_header, cookie_sections = parse_loon(fetch(LOON_COOKIE_URL), "loon cookie")
     if "Argument" not in checkin_sections:
@@ -324,36 +325,37 @@ def merge_loon():
     if mitm_key not in cookie_sections:
         raise ValueError("loon cookie: missing [MITM] section")
 
-    arg_lines, merge_seen, summary_arg_removed = [], 0, 0
+    arg_lines, merge_seen, summary_arg_seen = [], 0, 0
     for line in checkin_sections["Argument"]:
         if re.match(r"^capture\s*=", line):
             raise ValueError("loon upstream now defines its own 'capture' argument")
         if re.match(r"^summary_cron\s*=", line):
-            summary_arg_removed += 1
-            continue
+            summary_arg_seen += 1
         if re.match(r"^merge\s*=", line):
             line, n = re.subn(r"switch,true", "switch,false", line, count=1)
             if n != 1:
                 raise ValueError("loon checkin: merge switch shape not understood")
             merge_seen += 1
         arg_lines.append(line)
-    if merge_seen != 1 or summary_arg_removed != 1:
+    if merge_seen != 1 or summary_arg_seen != 1:
         raise ValueError("loon checkin: merge/summary_cron argument not found exactly once")
     if sum(1 for l in arg_lines if re.match(r"^[A-Za-z0-9_]+\s*=", l)) < 40:
         raise ValueError("loon checkin: suspiciously few arguments")
 
-    checkin_script, summary_removed = [], 0
+    checkin_script, summary_patched = [], 0
     for line in checkin_sections["Script"]:
         if line.startswith("cron ${summary_cron}"):
-            summary_removed += 1
-            continue
+            if not line.rstrip().endswith("enable=${merge}"):
+                raise ValueError("loon checkin: summary enable gate shape not understood")
+            line = line.rstrip()[: -len(", enable=${merge}")]
+            summary_patched += 1
         if line.startswith("# 签到汇总："):
-            continue
+            line = "# 签到汇总：按「汇总时间」每天一条通知（与每条单独通知并存）"
         if line.startswith("# 签到战报："):
-            line = "# 签到战报：列出今天的成功和奖励、失败、需重抓；需重抓的可在页面上一键清除 Cookie"
+            line = "# 签到战报：点汇总通知打开，列出今天的成功和奖励、失败、需重抓；需重抓的可在页面上一键清除 Cookie"
         checkin_script.append(line)
-    if summary_removed != 1:
-        raise ValueError(f"loon checkin: expected 1 summary cron, found {summary_removed}")
+    if summary_patched != 1:
+        raise ValueError(f"loon checkin: expected 1 summary cron, found {summary_patched}")
     n_checkin = sum(1 for l in checkin_script if l.strip() and not l.startswith("#"))
     if n_checkin < 60:
         raise ValueError("loon checkin: suspiciously few script entries")
@@ -382,7 +384,7 @@ def merge_loon():
         "由同步流水线每小时自动跟随上游更新。每个服务一个签到开关（默认全开，"
         "没抓 Cookie 的脚本会自动跳过）；「Cookie 抓取」开关打开时抓取、抓完关掉"
         "即可停抓（MITM 域名仍在解密列表内，介意的话抓完可暂时停用整个插件）。"
-        "每个服务单独弹签到通知，无每日汇总通知；小组件/战报保留。"
+        "每个服务单独弹签到通知，每日汇总照常发送；小组件/战报保留。"
     )
     out.append("#!author=MaYIHEI")
     out.append("#!homepage=https://github.com/MaYIHEI/paperclip")
@@ -409,8 +411,10 @@ def merge_loon():
     out.extend(mitm_lines)
     out.append("")
     content = "\n".join(out)
-    if "summary_cron" in content or "merge = switch,false" not in content:
-        raise ValueError("generated loon plugin still carries the summary notification")
+    if "summary_cron" not in content or "merge = switch,false" not in content:
+        raise ValueError("generated loon plugin lost summary_cron or per-service notifications")
+    if "enable=${merge}" in content:
+        raise ValueError("loon summary still gated on merge switch")
     if content.count("enable=${capture}") != len(cookie_lines):
         raise ValueError("loon cookie: capture gating count mismatch")
     write_if_changed(LOON_OUTPUT, content, "loon/paperclip.plugin")
