@@ -16,6 +16,8 @@ upstream flow in automatically. Local choices baked into the merge:
     afterwards to stop decrypting the MITM domains while cron check-ins
     keep running (the behaviour the upstream two-module split provides).
   - All services default to enabled, exactly as upstream.
+  - Notifications are per-service (merge=false) and the upstream daily
+    summary-notification cron is removed; the panel/report views stay.
 
 Any structural surprise (missing sections, cookie switches that no longer
 match check-in switches, duplicate rendered script names, ...) aborts the
@@ -119,7 +121,24 @@ def main():
     if len(checkin_args) < 40 or len(cookie_args) < 30:
         raise ValueError("suspiciously few arguments; upstream layout changed?")
 
-    checkin_script = checkin_sections["Script"]
+    if "merge" not in checkin_keys or "summary_cron" not in checkin_keys:
+        raise ValueError("checkin: merge/summary_cron arguments missing")
+
+    # Per-service notifications: drop the daily summary cron entry (and its
+    # comment) from the check-in script section. Panel/report entries stay.
+    checkin_script = []
+    summary_removed = 0
+    for line in checkin_sections["Script"]:
+        if line.startswith("签到汇总 = type=cron"):
+            summary_removed += 1
+            continue
+        if line.startswith("# 签到汇总："):
+            continue
+        if line.startswith("# 签到战报："):
+            line = "# 签到战报：列出今天的成功和奖励、失败、需重抓；需重抓的可在页面上一键清除 Cookie"
+        checkin_script.append(line)
+    if summary_removed != 1:
+        raise ValueError(f"checkin: expected 1 summary cron, found {summary_removed}")
     cookie_script = cookie_sections["Script"]
     if len(script_entries(checkin_script)) < 60:
         raise ValueError("suspiciously few check-in script entries")
@@ -154,7 +173,12 @@ def main():
 
     # Rendered script names (with default argument values) must be unique,
     # otherwise Surge would reject or shadow entries.
-    defaults = {k: v.strip('"') for k, v in checkin_args}
+    merged_args = [
+        (k, "false" if k == "merge" else v)
+        for k, v in checkin_args
+        if k != "summary_cron"
+    ]
+    defaults = {k: v.strip('"') for k, v in merged_args}
     defaults["capture"] = ""
     names = [render_name(l, defaults) for l in script_entries(checkin_script)]
     names += [render_name(l, defaults) for l in merged_cookie_lines]
@@ -164,12 +188,25 @@ def main():
     if any("{{{" in n for n in names):
         raise ValueError("unresolved argument placeholder in a script name")
 
-    arguments = 'capture:"",' + checkin_header["arguments"]
+    arguments = 'capture:"",' + ",".join(f"{k}:{v}" for k, v in merged_args)
+    upstream_desc = checkin_header.get("arguments-desc", "")
+    upstream_desc, n = re.subn(
+        r"merge：.*?\\n",
+        "merge：通知方式，默认 false=每个服务单独通知（本合并版已删除每日汇总通知）；"
+        "改成 true 则各脚本不单独弹通知\\\\n",
+        upstream_desc,
+        count=1,
+    )
+    if n != 1:
+        raise ValueError("checkin: merge description not found")
+    upstream_desc, n = re.subn(r"summary_cron：.*?\\n", "", upstream_desc, count=1)
+    if n != 1:
+        raise ValueError("checkin: summary_cron description not found")
     arguments_desc = (
         "capture：Cookie 抓取总开关。留空=开启抓取（同时解密 %d 个 MITM 域名）；"
         "抓完 Cookie 后改成 # 关闭抓取与解密，定时签到不受影响。只能留空或填 #\\n"
         % len(hosts)
-    ) + checkin_header.get("arguments-desc", "")
+    ) + upstream_desc
 
     out = []
     out.append("#!name=Paperclip · 签到+Cookie 合集（自动同步合并版）")
@@ -177,7 +214,7 @@ def main():
         "#!desc=MaYIHEI/paperclip 签到合集与 Cookie 抓取合集合并为一个模块，"
         "由同步流水线每小时自动跟随上游更新。每个服务一个开关，同时控制定时签到与 Cookie 抓取"
         "（默认全开，没抓 Cookie 的脚本会自动跳过）；capture 留空开启抓取，抓完改成 # "
-        "关闭抓取与 MITM 解密。统一通知默认每天 11:30 汇总一条，面板显示今天的签到汇总。"
+        "关闭抓取与 MITM 解密。每个服务单独弹签到通知，无每日汇总通知；面板显示今天的签到汇总。"
     )
     out.append("#!author=MaYIHEI")
     out.append("#!homepage=https://github.com/MaYIHEI/paperclip")
@@ -198,6 +235,8 @@ def main():
     out.append("{{{capture}}}" + mitm_lines[0])
     out.append("")
     content = "\n".join(out)
+    if "summary_cron" in content or "merge:false" not in content:
+        raise ValueError("generated module still carries the summary notification")
 
     output_path = os.path.normpath(OUTPUT)
     old = ""
