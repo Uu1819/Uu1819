@@ -3,8 +3,8 @@
 #          + xiaolei7172/ADS 国内相关增量 (.cn 与国内大厂品牌域, 功能域已筛),
 #          剔除宽泛/高风险条目并减去 adblock-merged.list 已覆盖部分
 # 由 scripts/filter_app_adblock.py 在每次同步时自动生成, 请勿手动编辑
-# DOMAIN: 160, DOMAIN-SUFFIX: 2717, DOMAIN-KEYWORD: 13
-# TOTAL: 2890
+# DOMAIN: 160, DOMAIN-SUFFIX: 2680, DOMAIN-KEYWORD: 13
+# TOTAL: 2853
 DOMAIN,180.76.76.200
 DOMAIN,2016.sina.cn
 DOMAIN,9ibbcq2d.sina.cn
@@ -816,7 +816,6 @@ DOMAIN-SUFFIX,amcn.bytedance.com
 DOMAIN-SUFFIX,amoeba.fudata.cn
 DOMAIN-SUFFIX,an.m.liebao.cn
 DOMAIN-SUFFIX,analytics.db.miui.com
-DOMAIN-SUFFIX,analytics.ff.avast.sec.miui.com
 DOMAIN-SUFFIX,analytics.miui.com
 DOMAIN-SUFFIX,android-lrcresource.wps.cn
 DOMAIN-SUFFIX,animal-graylog.happyelements.cn
@@ -835,7 +834,6 @@ DOMAIN-SUFFIX,api.adprod.cn
 DOMAIN-SUFFIX,api.ads.xiaomi.com
 DOMAIN-SUFFIX,api.aurogon.intl.miui.com
 DOMAIN-SUFFIX,api.bbs.miui.com
-DOMAIN-SUFFIX,api.browser.intl.miui.com
 DOMAIN-SUFFIX,api.c.uc.cn
 DOMAIN-SUFFIX,api.calendar.intl.miui.com
 DOMAIN-SUFFIX,api.cdxlwl.cn
@@ -868,7 +866,6 @@ DOMAIN-SUFFIX,apisix-test.iqiyi.com
 DOMAIN-SUFFIX,apithird.hzwxbz3.cn
 DOMAIN-SUFFIX,apithirdnew.hzwxbz2.cn
 DOMAIN-SUFFIX,apiv4-iyes.youku.com
-DOMAIN-SUFFIX,apkrep.ff.avast.sec.miui.com
 DOMAIN-SUFFIX,apm-ap.yun.hihonor.com
 DOMAIN-SUFFIX,apm-eu.yun.hihonor.com
 DOMAIN-SUFFIX,apm-fr.yun.hihonor.com
@@ -909,7 +906,6 @@ DOMAIN-SUFFIX,assets.wi-fi.cn
 DOMAIN-SUFFIX,astro.awwlrd.cn
 DOMAIN-SUFFIX,astrolink.cn
 DOMAIN-SUFFIX,aswlx.cn
-DOMAIN-SUFFIX,au.ff.avast.sec.miui.com
 DOMAIN-SUFFIX,auction-ads.wpscdn.cn
 DOMAIN-SUFFIX,auto-people-com-cn.eflex.cn
 DOMAIN-SUFFIX,auto.sohu.com
@@ -1285,17 +1281,10 @@ DOMAIN-SUFFIX,exporteducationprogram.googlecnapps.cn
 DOMAIN-SUFFIX,ext-adv.kaixinyf.cn
 DOMAIN-SUFFIX,externalimage.1hai.cn
 DOMAIN-SUFFIX,extranet.ap-south-1.miui-l7-feedback.y5qvxdjy6g.elb.xiaomi.com
-DOMAIN-SUFFIX,extranet.ap-southeast-1.miui-l7-feedback.d6ocem01vo.elb.xiaomi.com
 DOMAIN-SUFFIX,extranet.ap-southeast-1.miui-l7-feedback.qkou0akepj.elb.xiaomi.com
 DOMAIN-SUFFIX,extranet.ap-southeast-1.miui-l7-feedback.s3hawgekth.elb.xiaomi.com
 DOMAIN-SUFFIX,extranet.c3.bigdata-l7-dp-lan.x0x8wmy6im.elb.xiaomi.com
-DOMAIN-SUFFIX,extranet.c3.bigdata-l7-trackservice.nbnpzmfyom.elb.xiaomi.com
 DOMAIN-SUFFIX,extranet.c3.feedback.2ddfrkx42q.elb.xiaomi.com
-DOMAIN-SUFFIX,extranet.c3.miui-l7-feedback.1irknwwveg.elb.xiaomi.com
-DOMAIN-SUFFIX,extranet.c4.miui-l7-feedback.izsagsovue.elb.xiaomi.com
-DOMAIN-SUFFIX,extranet.c4.miui-l7-feedback.q2fo3bs76f.elb.xiaomi.com
-DOMAIN-SUFFIX,extranet.eu-east-1.miui-l7-feedback.c7qiwffdmn.elb.xiaomi.com
-DOMAIN-SUFFIX,extranet.eu-east-1.miui-l7-feedback.fvlyh0lisv.elb.xiaomi.com
 DOMAIN-SUFFIX,ez33.org.cn
 DOMAIN-SUFFIX,ez4.cn
 DOMAIN-SUFFIX,ez4q2.cn
@@ -1599,10 +1588,8 @@ DOMAIN-SUFFIX,insurance.safe.360.cn
 DOMAIN-SUFFIX,integralwall.baidu.com
 DOMAIN-SUFFIX,interface.bilibili.com
 DOMAIN-SUFFIX,intl.up.w.xk.miui.com
-DOMAIN-SUFFIX,intranet.c3.bigdata-l7-trackservice.eup4xvxeqr.elb.xiaomi.com
 DOMAIN-SUFFIX,ioaiwfogi6nvesu.cas47fasd.xystukf.cn
 DOMAIN-SUFFIX,ip-geo.iqiyi.com
-DOMAIN-SUFFIX,ip-info.ff.avast.sec.miui.com
 DOMAIN-SUFFIX,ip.qtfm.cn
 DOMAIN-SUFFIX,ip.tenclass.net.cn
 DOMAIN-SUFFIX,iplogger.cn
@@ -1757,13 +1744,11 @@ DOMAIN-SUFFIX,log-klink.zijieapi.com
 DOMAIN-SUFFIX,log.gd121.cn
 DOMAIN-SUFFIX,log.klook.cn
 DOMAIN-SUFFIX,log.kuaikandushu.cn
-DOMAIN-SUFFIX,log.pt.xiaomi.com
 DOMAIN-SUFFIX,log.vdn.apps.cntv.cn
 DOMAIN-SUFFIX,log.z3.cn
 DOMAIN-SUFFIX,loggate.moxigame.cn
 DOMAIN-SUFFIX,loggw-extiny.alipay.com
 DOMAIN-SUFFIX,logs-service.luobo.cn
-DOMAIN-SUFFIX,logs.n.xiaomi.com
 DOMAIN-SUFFIX,logserver-cn-comue.obs.cn-north1.ctyun.cn
 DOMAIN-SUFFIX,logserver-cn-ty.obs.cn-north1.ctyun.cn
 DOMAIN-SUFFIX,longshangxiaodai.cn
@@ -1883,7 +1868,6 @@ DOMAIN-SUFFIX,mgzjin.cn
 DOMAIN-SUFFIX,miao.baidu.com
 DOMAIN-SUFFIX,mibi.stat.pt.xiaomi.com
 DOMAIN-SUFFIX,mibi.xiaomi.com
-DOMAIN-SUFFIX,micloudevents.preview.n.xiaomi.com
 DOMAIN-SUFFIX,microapilogs.sanguosha.cn
 DOMAIN-SUFFIX,microfun.cn
 DOMAIN-SUFFIX,microsotf.cn
@@ -1920,14 +1904,12 @@ DOMAIN-SUFFIX,moka113.jdjdodd.cn
 DOMAIN-SUFFIX,molelink.cn
 DOMAIN-SUFFIX,momsg.wps.cn
 DOMAIN-SUFFIX,mon.be.xiaomi.com
-DOMAIN-SUFFIX,mon.n.xiaomi.com
 DOMAIN-SUFFIX,mon.toutiao.com
 DOMAIN-SUFFIX,mon11-misc-lf.zijieapi.com
 DOMAIN-SUFFIX,moneyds.cn
 DOMAIN-SUFFIX,moni-onrt-stsdk.vivo.com.cn
 DOMAIN-SUFFIX,monitor.kg.qq.com
 DOMAIN-SUFFIX,monitor.pt.ai.xiaomi.com
-DOMAIN-SUFFIX,monitor.scf.pt.xiaomi.com
 DOMAIN-SUFFIX,moodoocrv.com.cn
 DOMAIN-SUFFIX,motowoo.com
 DOMAIN-SUFFIX,mp-live.iqiyi.com
@@ -1973,7 +1955,6 @@ DOMAIN-SUFFIX,n5g.cn
 DOMAIN-SUFFIX,n6j.cn
 DOMAIN-SUFFIX,n7f.cn
 DOMAIN-SUFFIX,naaifood.cn
-DOMAIN-SUFFIX,nav.sec.miui.com
 DOMAIN-SUFFIX,navigis.uc.cn
 DOMAIN-SUFFIX,nb.fzyyjy.cn
 DOMAIN-SUFFIX,nb.liwn.cn
@@ -2007,7 +1988,6 @@ DOMAIN-SUFFIX,nouzhu.cn
 DOMAIN-SUFFIX,novelapi.baidu.com
 DOMAIN-SUFFIX,nsnmiaomu.cn
 DOMAIN-SUFFIX,ntu6.cn
-DOMAIN-SUFFIX,nuesk3s.cn
 DOMAIN-SUFFIX,o.08jm.cn
 DOMAIN-SUFFIX,o.wg.360-api.cn
 DOMAIN-SUFFIX,o36j7a2.azhhr.cn
@@ -2103,7 +2083,6 @@ DOMAIN-SUFFIX,player-lg.youku.com
 DOMAIN-SUFFIX,player-mob-lg.youku.com
 DOMAIN-SUFFIX,pldsd.cn
 DOMAIN-SUFFIX,plus.migu.cn
-DOMAIN-SUFFIX,pmir.sec.miui.com
 DOMAIN-SUFFIX,pnsblw.cn
 DOMAIN-SUFFIX,poi.10jqka.com.cn
 DOMAIN-SUFFIX,polaris-sinfonlinea.zijieapi.com
@@ -2198,7 +2177,6 @@ DOMAIN-SUFFIX,qw7.cn
 DOMAIN-SUFFIX,r.0.0.0.0.cn
 DOMAIN-SUFFIX,r.browser.intl.miui.com
 DOMAIN-SUFFIX,r.ow.0.0.0.0.cn
-DOMAIN-SUFFIX,r.sg.sec.miui.com
 DOMAIN-SUFFIX,r0b.cn
 DOMAIN-SUFFIX,r6g.cn
 DOMAIN-SUFFIX,r7j.cn
@@ -2219,7 +2197,6 @@ DOMAIN-SUFFIX,render-resource.11222.cn
 DOMAIN-SUFFIX,report.biying88.cn
 DOMAIN-SUFFIX,report.dhsz.cn
 DOMAIN-SUFFIX,report.imtt.qq.com
-DOMAIN-SUFFIX,report.n.xiaomi.com
 DOMAIN-SUFFIX,report.url.cn
 DOMAIN-SUFFIX,requested.cn
 DOMAIN-SUFFIX,res-danmu.youku.com
@@ -2299,9 +2276,7 @@ DOMAIN-SUFFIX,seen.h01ce.cn
 DOMAIN-SUFFIX,seeye.cn
 DOMAIN-SUFFIX,sensorexpo.cn
 DOMAIN-SUFFIX,sensorsdata.cmcc-cs.cn
-DOMAIN-SUFFIX,sentry.be.xiaomi.com
 DOMAIN-SUFFIX,sentry.kuaishou.com
-DOMAIN-SUFFIX,sentry.sec.miui.com
 DOMAIN-SUFFIX,server.zqdjy.cn
 DOMAIN-SUFFIX,setway.cn
 DOMAIN-SUFFIX,sezkkb.cn
@@ -2417,11 +2392,7 @@ DOMAIN-SUFFIX,st.holaworld.cn
 DOMAIN-SUFFIX,st1744302312.jdjdfwc.cn
 DOMAIN-SUFFIX,staevent.work
 DOMAIN-SUFFIX,staevent.xyz
-DOMAIN-SUFFIX,staging-analyze.pt.xiaomi.com
-DOMAIN-SUFFIX,staging.api.zhuti.n.xiaomi.com
-DOMAIN-SUFFIX,staging.appapi.n.xiaomi.com
 DOMAIN-SUFFIX,staging.market.n.xiaomi.com
-DOMAIN-SUFFIX,staging.stat.pt.xiaomi.com
 DOMAIN-SUFFIX,star-media.cn
 DOMAIN-SUFFIX,stat.browser.nearme.com.cn
 DOMAIN-SUFFIX,stat.eol.cn
@@ -2450,7 +2421,6 @@ DOMAIN-SUFFIX,steamcommunity.cn
 DOMAIN-SUFFIX,storage-public.zhaopin.cn
 DOMAIN-SUFFIX,storage.moegirl.org.cn
 DOMAIN-SUFFIX,stp.vivo.com.cn
-DOMAIN-SUFFIX,streamback.ff.avast.sec.miui.com
 DOMAIN-SUFFIX,study.tenclass.net.cn
 DOMAIN-SUFFIX,subscribe.vivo.com.cn
 DOMAIN-SUFFIX,sucai.suoluomei.cn
@@ -2517,12 +2487,6 @@ DOMAIN-SUFFIX,tiqcdn.cn
 DOMAIN-SUFFIX,tisu-api.speedtest.cn
 DOMAIN-SUFFIX,tj.tyanw.cn
 DOMAIN-SUFFIX,tj.yunduan.cn
-DOMAIN-SUFFIX,tj1-new.scf.pt.xiaomi.com
-DOMAIN-SUFFIX,tj1.master.pt.xiaomi.com
-DOMAIN-SUFFIX,tj1.scf.pt.xiaomi.com
-DOMAIN-SUFFIX,tj1.staging.ins.pt.xiaomi.com
-DOMAIN-SUFFIX,tj1.staging.mifi.pt.xiaomi.com
-DOMAIN-SUFFIX,tj1.staging.nfcpay.xiaomi.com
 DOMAIN-SUFFIX,tjkfcnn.cn
 DOMAIN-SUFFIX,tjs.sjs.sinajs.cn
 DOMAIN-SUFFIX,tk.cn
@@ -2676,7 +2640,6 @@ DOMAIN-SUFFIX,vd6.cn
 DOMAIN-SUFFIX,vegent.cn
 DOMAIN-SUFFIX,vertical-play.iqiyi.com
 DOMAIN-SUFFIX,vfgt53.hxwy39.tzcdn.gznsrck.cn
-DOMAIN-SUFFIX,vhs.wwstat.com.ctdns.cn
 DOMAIN-SUFFIX,vhs.wwstat.com.eo.unicomcdn.com.cn
 DOMAIN-SUFFIX,vi.cyqh.com.cn
 DOMAIN-SUFFIX,video.intl.xiaomi.com

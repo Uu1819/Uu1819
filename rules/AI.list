@@ -1,15 +1,19 @@
 # NAME: AI (merged)
 # SOURCES: Valiumlove OpenAI.list + viewer12/OverseasAI.list + Valiumlove Gemini.list + Rabbit-Spec AIGC.list (filtered)
 # 由 scripts/merge_openai.py 在每次同步时自动生成, 请勿手动编辑
-# DOMAIN: 122, DOMAIN-SUFFIX: 478, DOMAIN-KEYWORD: 14, IP-CIDR: 5, IP-CIDR6: 3, IP-ASN: 4, PROCESS-NAME: 7
-# TOTAL: 633
+# DOMAIN: 128, DOMAIN-SUFFIX: 478, DOMAIN-KEYWORD: 14, IP-CIDR: 5, IP-CIDR6: 3, IP-ASN: 4, PROCESS-NAME: 7
+# TOTAL: 639
 DOMAIN,ai-gateway.vercel.sh
 DOMAIN,ai.developer.meta.com
 DOMAIN,ai.google.dev
+DOMAIN,aicode.clients.google.com
+DOMAIN,aicode.clients6.google.com
 DOMAIN,aicode.googleapis.com
 DOMAIN,aida.googleapis.com
 DOMAIN,aisandbox-pa.googleapis.com
+DOMAIN,alkalicore-pa.clients.google.com
 DOMAIN,alkalicore-pa.clients6.google.com
+DOMAIN,alkalimakersuite-pa.clients.google.com
 DOMAIN,alkalimakersuite-pa.clients6.google.com
 DOMAIN,anthropic-com.ghost.io
 DOMAIN,anthropic.auth0.com
@@ -18,6 +22,7 @@ DOMAIN,antigravity-pa.googleapis.com
 DOMAIN,antigravity-unleash.goog
 DOMAIN,antigravity.google
 DOMAIN,antigravity.googleapis.com
+DOMAIN,antigravity.static.usercontent.goog
 DOMAIN,api.cloudflare.com
 DOMAIN,api.githubcopilot.com
 DOMAIN,api.jetbrains.ai
@@ -123,6 +128,7 @@ DOMAIN,sydney.bing.com
 DOMAIN,telemetry.aws-language-servers.us-east-1.amazonaws.com
 DOMAIN,us-central1-xi-labs.cloudfunctions.net
 DOMAIN,waa-pa.clients6.google.com
+DOMAIN,webchannel-alkalimakersuite-pa.clients.google.com
 DOMAIN,webchannel-alkalimakersuite-pa.clients6.google.com
 DOMAIN,www.bing.com
 DOMAIN-SUFFIX,abacus.ai

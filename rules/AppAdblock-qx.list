@@ -1,6 +1,6 @@
 # NAME: App Adblock (Quantumult X)
 # 由 scripts/convert_app_adblock_qx.py 从 AppAdblock.list 自动生成, 请勿手动编辑
-# TOTAL: 2890
+# TOTAL: 2853
 host, 180.76.76.200, reject
 host, 2016.sina.cn, reject
 host, 9ibbcq2d.sina.cn, reject
@@ -812,7 +812,6 @@ host-suffix, amcn.bytedance.com, reject
 host-suffix, amoeba.fudata.cn, reject
 host-suffix, an.m.liebao.cn, reject
 host-suffix, analytics.db.miui.com, reject
-host-suffix, analytics.ff.avast.sec.miui.com, reject
 host-suffix, analytics.miui.com, reject
 host-suffix, android-lrcresource.wps.cn, reject
 host-suffix, animal-graylog.happyelements.cn, reject
@@ -831,7 +830,6 @@ host-suffix, api.adprod.cn, reject
 host-suffix, api.ads.xiaomi.com, reject
 host-suffix, api.aurogon.intl.miui.com, reject
 host-suffix, api.bbs.miui.com, reject
-host-suffix, api.browser.intl.miui.com, reject
 host-suffix, api.c.uc.cn, reject
 host-suffix, api.calendar.intl.miui.com, reject
 host-suffix, api.cdxlwl.cn, reject
@@ -864,7 +862,6 @@ host-suffix, apisix-test.iqiyi.com, reject
 host-suffix, apithird.hzwxbz3.cn, reject
 host-suffix, apithirdnew.hzwxbz2.cn, reject
 host-suffix, apiv4-iyes.youku.com, reject
-host-suffix, apkrep.ff.avast.sec.miui.com, reject
 host-suffix, apm-ap.yun.hihonor.com, reject
 host-suffix, apm-eu.yun.hihonor.com, reject
 host-suffix, apm-fr.yun.hihonor.com, reject
@@ -905,7 +902,6 @@ host-suffix, assets.wi-fi.cn, reject
 host-suffix, astro.awwlrd.cn, reject
 host-suffix, astrolink.cn, reject
 host-suffix, aswlx.cn, reject
-host-suffix, au.ff.avast.sec.miui.com, reject
 host-suffix, auction-ads.wpscdn.cn, reject
 host-suffix, auto-people-com-cn.eflex.cn, reject
 host-suffix, auto.sohu.com, reject
@@ -1281,17 +1277,10 @@ host-suffix, exporteducationprogram.googlecnapps.cn, reject
 host-suffix, ext-adv.kaixinyf.cn, reject
 host-suffix, externalimage.1hai.cn, reject
 host-suffix, extranet.ap-south-1.miui-l7-feedback.y5qvxdjy6g.elb.xiaomi.com, reject
-host-suffix, extranet.ap-southeast-1.miui-l7-feedback.d6ocem01vo.elb.xiaomi.com, reject
 host-suffix, extranet.ap-southeast-1.miui-l7-feedback.qkou0akepj.elb.xiaomi.com, reject
 host-suffix, extranet.ap-southeast-1.miui-l7-feedback.s3hawgekth.elb.xiaomi.com, reject
 host-suffix, extranet.c3.bigdata-l7-dp-lan.x0x8wmy6im.elb.xiaomi.com, reject
-host-suffix, extranet.c3.bigdata-l7-trackservice.nbnpzmfyom.elb.xiaomi.com, reject
 host-suffix, extranet.c3.feedback.2ddfrkx42q.elb.xiaomi.com, reject
-host-suffix, extranet.c3.miui-l7-feedback.1irknwwveg.elb.xiaomi.com, reject
-host-suffix, extranet.c4.miui-l7-feedback.izsagsovue.elb.xiaomi.com, reject
-host-suffix, extranet.c4.miui-l7-feedback.q2fo3bs76f.elb.xiaomi.com, reject
-host-suffix, extranet.eu-east-1.miui-l7-feedback.c7qiwffdmn.elb.xiaomi.com, reject
-host-suffix, extranet.eu-east-1.miui-l7-feedback.fvlyh0lisv.elb.xiaomi.com, reject
 host-suffix, ez33.org.cn, reject
 host-suffix, ez4.cn, reject
 host-suffix, ez4q2.cn, reject
@@ -1595,10 +1584,8 @@ host-suffix, insurance.safe.360.cn, reject
 host-suffix, integralwall.baidu.com, reject
 host-suffix, interface.bilibili.com, reject
 host-suffix, intl.up.w.xk.miui.com, reject
-host-suffix, intranet.c3.bigdata-l7-trackservice.eup4xvxeqr.elb.xiaomi.com, reject
 host-suffix, ioaiwfogi6nvesu.cas47fasd.xystukf.cn, reject
 host-suffix, ip-geo.iqiyi.com, reject
-host-suffix, ip-info.ff.avast.sec.miui.com, reject
 host-suffix, ip.qtfm.cn, reject
 host-suffix, ip.tenclass.net.cn, reject
 host-suffix, iplogger.cn, reject
@@ -1753,13 +1740,11 @@ host-suffix, log-klink.zijieapi.com, reject
 host-suffix, log.gd121.cn, reject
 host-suffix, log.klook.cn, reject
 host-suffix, log.kuaikandushu.cn, reject
-host-suffix, log.pt.xiaomi.com, reject
 host-suffix, log.vdn.apps.cntv.cn, reject
 host-suffix, log.z3.cn, reject
 host-suffix, loggate.moxigame.cn, reject
 host-suffix, loggw-extiny.alipay.com, reject
 host-suffix, logs-service.luobo.cn, reject
-host-suffix, logs.n.xiaomi.com, reject
 host-suffix, logserver-cn-comue.obs.cn-north1.ctyun.cn, reject
 host-suffix, logserver-cn-ty.obs.cn-north1.ctyun.cn, reject
 host-suffix, longshangxiaodai.cn, reject
@@ -1879,7 +1864,6 @@ host-suffix, mgzjin.cn, reject
 host-suffix, miao.baidu.com, reject
 host-suffix, mibi.stat.pt.xiaomi.com, reject
 host-suffix, mibi.xiaomi.com, reject
-host-suffix, micloudevents.preview.n.xiaomi.com, reject
 host-suffix, microapilogs.sanguosha.cn, reject
 host-suffix, microfun.cn, reject
 host-suffix, microsotf.cn, reject
@@ -1916,14 +1900,12 @@ host-suffix, moka113.jdjdodd.cn, reject
 host-suffix, molelink.cn, reject
 host-suffix, momsg.wps.cn, reject
 host-suffix, mon.be.xiaomi.com, reject
-host-suffix, mon.n.xiaomi.com, reject
 host-suffix, mon.toutiao.com, reject
 host-suffix, mon11-misc-lf.zijieapi.com, reject
 host-suffix, moneyds.cn, reject
 host-suffix, moni-onrt-stsdk.vivo.com.cn, reject
 host-suffix, monitor.kg.qq.com, reject
 host-suffix, monitor.pt.ai.xiaomi.com, reject
-host-suffix, monitor.scf.pt.xiaomi.com, reject
 host-suffix, moodoocrv.com.cn, reject
 host-suffix, motowoo.com, reject
 host-suffix, mp-live.iqiyi.com, reject
@@ -1969,7 +1951,6 @@ host-suffix, n5g.cn, reject
 host-suffix, n6j.cn, reject
 host-suffix, n7f.cn, reject
 host-suffix, naaifood.cn, reject
-host-suffix, nav.sec.miui.com, reject
 host-suffix, navigis.uc.cn, reject
 host-suffix, nb.fzyyjy.cn, reject
 host-suffix, nb.liwn.cn, reject
@@ -2003,7 +1984,6 @@ host-suffix, nouzhu.cn, reject
 host-suffix, novelapi.baidu.com, reject
 host-suffix, nsnmiaomu.cn, reject
 host-suffix, ntu6.cn, reject
-host-suffix, nuesk3s.cn, reject
 host-suffix, o.08jm.cn, reject
 host-suffix, o.wg.360-api.cn, reject
 host-suffix, o36j7a2.azhhr.cn, reject
@@ -2099,7 +2079,6 @@ host-suffix, player-lg.youku.com, reject
 host-suffix, player-mob-lg.youku.com, reject
 host-suffix, pldsd.cn, reject
 host-suffix, plus.migu.cn, reject
-host-suffix, pmir.sec.miui.com, reject
 host-suffix, pnsblw.cn, reject
 host-suffix, poi.10jqka.com.cn, reject
 host-suffix, polaris-sinfonlinea.zijieapi.com, reject
@@ -2194,7 +2173,6 @@ host-suffix, qw7.cn, reject
 host-suffix, r.0.0.0.0.cn, reject
 host-suffix, r.browser.intl.miui.com, reject
 host-suffix, r.ow.0.0.0.0.cn, reject
-host-suffix, r.sg.sec.miui.com, reject
 host-suffix, r0b.cn, reject
 host-suffix, r6g.cn, reject
 host-suffix, r7j.cn, reject
@@ -2215,7 +2193,6 @@ host-suffix, render-resource.11222.cn, reject
 host-suffix, report.biying88.cn, reject
 host-suffix, report.dhsz.cn, reject
 host-suffix, report.imtt.qq.com, reject
-host-suffix, report.n.xiaomi.com, reject
 host-suffix, report.url.cn, reject
 host-suffix, requested.cn, reject
 host-suffix, res-danmu.youku.com, reject
@@ -2295,9 +2272,7 @@ host-suffix, seen.h01ce.cn, reject
 host-suffix, seeye.cn, reject
 host-suffix, sensorexpo.cn, reject
 host-suffix, sensorsdata.cmcc-cs.cn, reject
-host-suffix, sentry.be.xiaomi.com, reject
 host-suffix, sentry.kuaishou.com, reject
-host-suffix, sentry.sec.miui.com, reject
 host-suffix, server.zqdjy.cn, reject
 host-suffix, setway.cn, reject
 host-suffix, sezkkb.cn, reject
@@ -2413,11 +2388,7 @@ host-suffix, st.holaworld.cn, reject
 host-suffix, st1744302312.jdjdfwc.cn, reject
 host-suffix, staevent.work, reject
 host-suffix, staevent.xyz, reject
-host-suffix, staging-analyze.pt.xiaomi.com, reject
-host-suffix, staging.api.zhuti.n.xiaomi.com, reject
-host-suffix, staging.appapi.n.xiaomi.com, reject
 host-suffix, staging.market.n.xiaomi.com, reject
-host-suffix, staging.stat.pt.xiaomi.com, reject
 host-suffix, star-media.cn, reject
 host-suffix, stat.browser.nearme.com.cn, reject
 host-suffix, stat.eol.cn, reject
@@ -2446,7 +2417,6 @@ host-suffix, steamcommunity.cn, reject
 host-suffix, storage-public.zhaopin.cn, reject
 host-suffix, storage.moegirl.org.cn, reject
 host-suffix, stp.vivo.com.cn, reject
-host-suffix, streamback.ff.avast.sec.miui.com, reject
 host-suffix, study.tenclass.net.cn, reject
 host-suffix, subscribe.vivo.com.cn, reject
 host-suffix, sucai.suoluomei.cn, reject
@@ -2513,12 +2483,6 @@ host-suffix, tiqcdn.cn, reject
 host-suffix, tisu-api.speedtest.cn, reject
 host-suffix, tj.tyanw.cn, reject
 host-suffix, tj.yunduan.cn, reject
-host-suffix, tj1-new.scf.pt.xiaomi.com, reject
-host-suffix, tj1.master.pt.xiaomi.com, reject
-host-suffix, tj1.scf.pt.xiaomi.com, reject
-host-suffix, tj1.staging.ins.pt.xiaomi.com, reject
-host-suffix, tj1.staging.mifi.pt.xiaomi.com, reject
-host-suffix, tj1.staging.nfcpay.xiaomi.com, reject
 host-suffix, tjkfcnn.cn, reject
 host-suffix, tjs.sjs.sinajs.cn, reject
 host-suffix, tk.cn, reject
@@ -2672,7 +2636,6 @@ host-suffix, vd6.cn, reject
 host-suffix, vegent.cn, reject
 host-suffix, vertical-play.iqiyi.com, reject
 host-suffix, vfgt53.hxwy39.tzcdn.gznsrck.cn, reject
-host-suffix, vhs.wwstat.com.ctdns.cn, reject
 host-suffix, vhs.wwstat.com.eo.unicomcdn.com.cn, reject
 host-suffix, vi.cyqh.com.cn, reject
 host-suffix, video.intl.xiaomi.com, reject
