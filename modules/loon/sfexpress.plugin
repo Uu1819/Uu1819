@@ -1,0 +1,10 @@
+#!name = 顺丰速运签到
+#!desc = 自动抓取顺丰速运会话, 每天 00:01 自动签到并领取积分任务奖励。安装后打开顺丰速运 App, 进入「我的顺丰 > 任务中心」点一次签到, 弹出「获取会话: 成功」即完成抓取。脚本来自 chavyleung/scripts。Loon 版由 Surge 模块转换, 脚本与 Surge 版共用。
+#!homepage = https://github.com/Uu1819/Uu1819
+
+[Script]
+http-request ^https:\/\/ccsp-egmas\.sf-express\.com\/cx-app-member\/member\/app\/user\/universalSign script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/sfexpress_cookie.js, requires-body=true, tag=顺丰速运抓取会话
+cron "1 0 * * *" script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/sfexpress_checkin.js, tag=顺丰速运签到, timeout=60
+
+[Mitm]
+hostname = ccsp-egmas.sf-express.com

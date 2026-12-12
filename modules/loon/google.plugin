@@ -1,0 +1,12 @@
+#!name = Google 组合
+#!desc = google.cn 跳转 google.com (cc63) + Google 搜索人机验证绕过 (NobyDa)。注意: 人机验证脚本的策略组重试是 Surge 专属能力, Loon 版无此功能, 效果打折; 跳转部分完整。
+#!homepage = https://github.com/Uu1819/Uu1819
+
+[Rewrite]
+^https?:\/\/www\.g(oogle)?\.cn https://www.google.com 307
+
+[Script]
+http-response ^https:\/\/www\.google\.com(?:\.[a-z]+|)\/(?:search\?(?:|.+?&)q=|$) script-path=https://raw.githubusercontent.com/NobyDa/Script/master/Surge/JS/Google_CAPTCHA.js, requires-body=true, tag=Google CAPTCHA, timeout=10
+
+[Mitm]
+hostname = www.g.cn, www.google.cn, www.google.com*

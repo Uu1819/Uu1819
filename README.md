@@ -23,3 +23,9 @@ RULE-SET,https://raw.githubusercontent.com/Uu1819/Uu1819/main/rules/China.list,C
 ```
 
 某个上游临时不可用时, 同步脚本会保留本地上一版文件, 不会把规则清空。
+
+## 模块 (modules/)
+
+- Surge 模块在 `modules/` 根目录 (`.sgmodule` + 共用 JS 脚本), 安装链接保持不变。
+- Loon 版在 `modules/loon/` (`.plugin`, 由 Surge 版转换, 脚本与 Surge 版共用同一份 JS; Paperclip 合并模块无 Loon 版)。
+- Quantumult X 版在 `modules/qx/` (目前只有微信读书 `weread.conf`)。

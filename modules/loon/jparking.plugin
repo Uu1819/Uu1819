@@ -1,0 +1,10 @@
+#!name = 捷停车签到
+#!desc = 捷停车 App 停车币签到: 安装后打开捷停车 App 自动抓取 userId 与 token, 之后每天 09:15 自动签到并推送停车币余额。脚本来自 FoKit/Scripts。Loon 版由 Surge 模块转换, 脚本与 Surge 版共用。
+#!homepage = https://github.com/Uu1819/Uu1819
+
+[Script]
+http-request ^https:\/\/sytgate\.jslife\.com\.cn\/core-gateway\/order\/carno\/pay\/info script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/jparking_sign.js, requires-body=true, tag=获取捷停车userId
+cron "15 9 * * *" script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/jparking_sign.js, tag=捷停车签到, timeout=60
+
+[Mitm]
+hostname = sytgate.jslife.com.cn
