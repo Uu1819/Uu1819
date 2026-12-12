@@ -140,4 +140,14 @@ else
   echo "FAILED (kept local copy): LAN-qx.list" >&2
   fail=1
 fi
+
+# 把 MaYIHEI/paperclip 的签到合集 + Cookie 抓取合集合并成单个模块
+# (modules/paperclip.sgmodule); 上游新增服务/抓取规则/MITM 域名自动跟进,
+# 合并校验失败时保留旧模块并让本次同步以失败退出。
+if python3 scripts/merge_paperclip.py; then
+  echo "merged: paperclip.sgmodule"
+else
+  echo "FAILED (kept local copy): paperclip.sgmodule" >&2
+  fail=1
+fi
 exit $fail

@@ -1,0 +1,228 @@
+#!/usr/bin/env python3
+"""Merge MaYIHEI/paperclip's check-in and cookie Surge modules into one.
+
+The upstream project ships two modules that must be installed together:
+  - paperclip-checkin.sgmodule: cron check-ins, summary, panel (no MITM)
+  - paperclip-cookie.sgmodule:  cookie capture scripts + MITM hostnames
+
+This script regenerates modules/paperclip.sgmodule from the latest upstream
+copies on every sync run, so new services / capture rules / MITM hosts added
+upstream flow in automatically. Local choices baked into the merge:
+
+  - Capture scripts reuse the check-in switches (one switch per service
+    controls both its cron check-in and its cookie capture).
+  - A master `capture` argument gates every capture script line and the
+    MITM hostname line: leave it empty to capture cookies, set it to `#`
+    afterwards to stop decrypting the MITM domains while cron check-ins
+    keep running (the behaviour the upstream two-module split provides).
+  - All services default to enabled, exactly as upstream.
+
+Any structural surprise (missing sections, cookie switches that no longer
+match check-in switches, duplicate rendered script names, ...) aborts the
+merge and leaves the previously generated module untouched.
+"""
+
+import os
+import re
+import sys
+import tempfile
+import urllib.request
+
+CHECKIN_URL = (
+    "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/"
+    "surge/paperclip-checkin/paperclip-checkin.sgmodule"
+)
+COOKIE_URL = (
+    "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/"
+    "surge/paperclip-cookie/paperclip-cookie.sgmodule"
+)
+OUTPUT = os.path.join(os.path.dirname(__file__), "..", "modules", "paperclip.sgmodule")
+
+ARG_RE = re.compile(r'([A-Za-z0-9_]+):("(?:[^"]*)"|[^,]*)')
+SECTION_RE = re.compile(r"^\[([A-Za-z]+)\]\s*$")
+ENTRY_RE = re.compile(r"^(.+?)\s*=\s*type=")
+COOKIE_NAME_RE = re.compile(r"^(\{\{\{([A-Za-z0-9_]+)\}\}\}(?: \d+)?) = ")
+
+
+def fetch(url):
+    req = urllib.request.Request(url, headers={"User-Agent": "Uu1819-sync"})
+    with urllib.request.urlopen(req, timeout=60) as resp:
+        return resp.read().decode("utf-8")
+
+
+def parse_module(text, label):
+    lines = text.splitlines()
+    header = {}
+    sections = {}
+    current = None
+    for line in lines:
+        m = SECTION_RE.match(line)
+        if m:
+            current = m.group(1)
+            sections.setdefault(current, [])
+            continue
+        if current is None:
+            hm = re.match(r"^#!([a-z-]+)=(.*)$", line)
+            if hm:
+                header[hm.group(1)] = hm.group(2)
+        else:
+            sections[current].append(line)
+    if "Paperclip" not in header.get("name", ""):
+        raise ValueError(f"{label}: unexpected module name {header.get('name')!r}")
+    if "arguments" not in header or "Script" not in sections:
+        raise ValueError(f"{label}: missing arguments or [Script] section")
+    return header, sections
+
+
+def parse_arguments(raw, label):
+    args = ARG_RE.findall(raw)
+    keys = [k for k, _ in args]
+    if len(keys) != len(set(keys)):
+        raise ValueError(f"{label}: duplicate argument keys")
+    # Re-joining must reproduce the upstream string, otherwise the format
+    # changed (e.g. commas inside values) and our parse cannot be trusted.
+    if ",".join(f"{k}:{v}" for k, v in args) != raw:
+        raise ValueError(f"{label}: arguments format not understood")
+    return args
+
+
+def script_entries(lines):
+    return [l for l in lines if ENTRY_RE.match(l)]
+
+
+def render_name(line, defaults):
+    name = ENTRY_RE.match(line).group(1)
+    for key, value in defaults.items():
+        name = name.replace("{{{%s}}}" % key, value)
+    return name.strip()
+
+
+def main():
+    checkin_header, checkin_sections = parse_module(fetch(CHECKIN_URL), "checkin")
+    cookie_header, cookie_sections = parse_module(fetch(COOKIE_URL), "cookie")
+
+    if "Panel" not in checkin_sections:
+        raise ValueError("checkin: missing [Panel] section")
+    if "MITM" not in cookie_sections:
+        raise ValueError("cookie: missing [MITM] section")
+
+    checkin_args = parse_arguments(checkin_header["arguments"], "checkin")
+    cookie_args = parse_arguments(cookie_header["arguments"], "cookie")
+    checkin_keys = {k for k, _ in checkin_args}
+    cookie_keys = {k for k, _ in cookie_args}
+    if "capture" in checkin_keys or "capture" in cookie_keys:
+        raise ValueError("upstream now defines its own 'capture' argument")
+    if not cookie_keys <= checkin_keys:
+        raise ValueError(
+            f"cookie switches without check-in switch: {sorted(cookie_keys - checkin_keys)}"
+        )
+    if len(checkin_args) < 40 or len(cookie_args) < 30:
+        raise ValueError("suspiciously few arguments; upstream layout changed?")
+
+    checkin_script = checkin_sections["Script"]
+    cookie_script = cookie_sections["Script"]
+    if len(script_entries(checkin_script)) < 60:
+        raise ValueError("suspiciously few check-in script entries")
+    if len(script_entries(cookie_script)) < 30:
+        raise ValueError("suspiciously few cookie script entries")
+
+    # Transform capture entries: gate on {{{capture}}} and reuse the
+    # check-in switch name with a " Cookie" suffix.
+    merged_cookie_lines = []
+    transformed = 0
+    for line in cookie_script:
+        if not line.strip():
+            continue
+        m = COOKIE_NAME_RE.match(line)
+        if not m:
+            raise ValueError(f"cookie: unrecognised script line: {line[:80]!r}")
+        if m.group(2) not in cookie_keys:
+            raise ValueError(f"cookie: script uses unknown switch {m.group(2)!r}")
+        merged_cookie_lines.append(
+            "{{{capture}}}" + COOKIE_NAME_RE.sub(r"\1 Cookie = ", line, count=1)
+        )
+        transformed += 1
+    if transformed != len(script_entries(cookie_script)):
+        raise ValueError("cookie: not every entry was transformed")
+
+    mitm_lines = [l for l in cookie_sections["MITM"] if l.strip()]
+    if len(mitm_lines) != 1 or not mitm_lines[0].startswith("hostname = %APPEND%"):
+        raise ValueError("cookie: unexpected [MITM] section shape")
+    hosts = [h.strip() for h in mitm_lines[0].split("%APPEND%", 1)[1].split(",") if h.strip()]
+    if len(hosts) < 20:
+        raise ValueError("suspiciously few MITM hostnames")
+
+    # Rendered script names (with default argument values) must be unique,
+    # otherwise Surge would reject or shadow entries.
+    defaults = {k: v.strip('"') for k, v in checkin_args}
+    defaults["capture"] = ""
+    names = [render_name(l, defaults) for l in script_entries(checkin_script)]
+    names += [render_name(l, defaults) for l in merged_cookie_lines]
+    if len(names) != len(set(names)):
+        dupes = sorted({n for n in names if names.count(n) > 1})
+        raise ValueError(f"duplicate rendered script names: {dupes}")
+    if any("{{{" in n for n in names):
+        raise ValueError("unresolved argument placeholder in a script name")
+
+    arguments = 'capture:"",' + checkin_header["arguments"]
+    arguments_desc = (
+        "capture：Cookie 抓取总开关。留空=开启抓取（同时解密 %d 个 MITM 域名）；"
+        "抓完 Cookie 后改成 # 关闭抓取与解密，定时签到不受影响。只能留空或填 #\\n"
+        % len(hosts)
+    ) + checkin_header.get("arguments-desc", "")
+
+    out = []
+    out.append("#!name=Paperclip · 签到+Cookie 合集（自动同步合并版）")
+    out.append(
+        "#!desc=MaYIHEI/paperclip 签到合集与 Cookie 抓取合集合并为一个模块，"
+        "由同步流水线每小时自动跟随上游更新。每个服务一个开关，同时控制定时签到与 Cookie 抓取"
+        "（默认全开，没抓 Cookie 的脚本会自动跳过）；capture 留空开启抓取，抓完改成 # "
+        "关闭抓取与 MITM 解密。统一通知默认每天 11:30 汇总一条，面板显示今天的签到汇总。"
+    )
+    out.append("#!author=MaYIHEI")
+    out.append("#!homepage=https://github.com/MaYIHEI/paperclip")
+    out.append("#!category=签到")
+    out.append("#!arguments=" + arguments)
+    out.append("#!arguments-desc=" + arguments_desc)
+    out.append("")
+    out.append("[Script]")
+    out.extend(checkin_script)
+    out.append("")
+    out.append("# ===== Cookie 抓取（capture 改成 # 后整段停用） =====")
+    out.extend(merged_cookie_lines)
+    out.append("")
+    out.append("[Panel]")
+    out.extend(checkin_sections["Panel"])
+    out.append("")
+    out.append("[MITM]")
+    out.append("{{{capture}}}" + mitm_lines[0])
+    out.append("")
+    content = "\n".join(out)
+
+    output_path = os.path.normpath(OUTPUT)
+    old = ""
+    if os.path.exists(output_path):
+        with open(output_path, encoding="utf-8") as f:
+            old = f.read()
+    if content == old:
+        print(f"paperclip.sgmodule unchanged ({len(names)} scripts, {len(hosts)} MITM hosts)")
+        return 0
+    fd, tmp = tempfile.mkstemp(dir=os.path.dirname(output_path), suffix=".tmp")
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            f.write(content)
+        os.replace(tmp, output_path)
+    except BaseException:
+        if os.path.exists(tmp):
+            os.unlink(tmp)
+        raise
+    print(f"paperclip.sgmodule regenerated ({len(names)} scripts, {len(hosts)} MITM hosts)")
+    return 0
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main())
+    except Exception as exc:  # keep the previous module, fail the sync run
+        print(f"FAILED (kept local copy): paperclip.sgmodule: {exc}", file=sys.stderr)
+        sys.exit(1)
