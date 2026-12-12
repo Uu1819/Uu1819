@@ -3,8 +3,8 @@
 #          + xiaolei7172/ADS 国内相关增量 (.cn 与国内大厂品牌域, 功能域已筛),
 #          剔除宽泛/高风险条目并减去 adblock-merged.list 已覆盖部分
 # 由 scripts/filter_app_adblock.py 在每次同步时自动生成, 请勿手动编辑
-# DOMAIN: 163, DOMAIN-SUFFIX: 2718, DOMAIN-KEYWORD: 13
-# TOTAL: 2894
+# DOMAIN: 161, DOMAIN-SUFFIX: 2718, DOMAIN-KEYWORD: 13
+# TOTAL: 2892
 DOMAIN,180.76.76.200
 DOMAIN,2016.sina.cn
 DOMAIN,9ibbcq2d.sina.cn
@@ -33,7 +33,6 @@ DOMAIN,appcloud.zhihu.com
 DOMAIN,appupdates.189.cn
 DOMAIN,arms-retcode.aliyuncs.com
 DOMAIN,as.xiaojukeji.com
-DOMAIN,atoken.m.taobao.com
 DOMAIN,axxd.xmseeyouyima.com
 DOMAIN,babel-statistics-android.d.meituan.net
 DOMAIN,cd-1.pddpic.com
@@ -68,7 +67,6 @@ DOMAIN,httpdns.jdcloud.com
 DOMAIN,httpdns.push.heytapmobi.com
 DOMAIN,httpdnsmultiapi.meituan.com
 DOMAIN,httpdnsmultiapivip.meituan.com
-DOMAIN,hudong.alicdn.com
 DOMAIN,iflow.uczzd.cn
 DOMAIN,info4.video.qq.com
 DOMAIN,info6.video.qq.com
@@ -100,10 +98,10 @@ DOMAIN,mon.toutiaocloud.com
 DOMAIN,mon.toutiaocloud.net
 DOMAIN,mon11-misc.fqnovel.com
 DOMAIN,mon3-misc.fqnovel.com
+DOMAIN,mtl.alibaba-inc.com
 DOMAIN,nmobi.kuwo.cn
 DOMAIN,o2oad.elemecdn.com
 DOMAIN,oct.pocoiq.cn
-DOMAIN,ossgw.alicdn.com
 DOMAIN,p11-webcast-sign.douyinpic.com
 DOMAIN,p3-developer.bytemaimg.com
 DOMAIN,p3-webcast-sign.douyinpic.com

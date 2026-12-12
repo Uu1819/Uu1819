@@ -1,6 +1,6 @@
 # NAME: App Adblock (Quantumult X)
 # 由 scripts/convert_app_adblock_qx.py 从 AppAdblock.list 自动生成, 请勿手动编辑
-# TOTAL: 2894
+# TOTAL: 2892
 host, 180.76.76.200, reject
 host, 2016.sina.cn, reject
 host, 9ibbcq2d.sina.cn, reject
@@ -29,7 +29,6 @@ host, appcloud.zhihu.com, reject
 host, appupdates.189.cn, reject
 host, arms-retcode.aliyuncs.com, reject
 host, as.xiaojukeji.com, reject
-host, atoken.m.taobao.com, reject
 host, axxd.xmseeyouyima.com, reject
 host, babel-statistics-android.d.meituan.net, reject
 host, cd-1.pddpic.com, reject
@@ -64,7 +63,6 @@ host, httpdns.jdcloud.com, reject
 host, httpdns.push.heytapmobi.com, reject
 host, httpdnsmultiapi.meituan.com, reject
 host, httpdnsmultiapivip.meituan.com, reject
-host, hudong.alicdn.com, reject
 host, iflow.uczzd.cn, reject
 host, info4.video.qq.com, reject
 host, info6.video.qq.com, reject
@@ -96,10 +94,10 @@ host, mon.toutiaocloud.com, reject
 host, mon.toutiaocloud.net, reject
 host, mon11-misc.fqnovel.com, reject
 host, mon3-misc.fqnovel.com, reject
+host, mtl.alibaba-inc.com, reject
 host, nmobi.kuwo.cn, reject
 host, o2oad.elemecdn.com, reject
 host, oct.pocoiq.cn, reject
-host, ossgw.alicdn.com, reject
 host, p11-webcast-sign.douyinpic.com, reject
 host, p3-developer.bytemaimg.com, reject
 host, p3-webcast-sign.douyinpic.com, reject
