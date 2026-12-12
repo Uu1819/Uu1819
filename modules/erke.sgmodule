@@ -1,0 +1,11 @@
+#!name=鸿星尔克签到
+#!desc=微信鸿星尔克官方会员中心小程序每日签到。安装后打开小程序，弹出「获取 memberId 成功」即完成抓取；之后每天 08:20 自动现算签名并签到。抓取会忽略 memberId=-1 的登录前请求，不会覆盖真实会员 ID。
+#!category=签到
+#!homepage=https://github.com/Uu1819/Uu1819
+
+[Script]
+鸿星尔克抓取 = type=http-request, pattern=^https:\/\/hope\.demogic\.com\/gic-wx-app\/.*, script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/erke_checkin.js, requires-body=true
+鸿星尔克签到 = type=cron, cronexp=20 8 * * *, script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/erke_checkin.js, timeout=60, wake-system=1
+
+[MITM]
+hostname = %APPEND% hope.demogic.com
