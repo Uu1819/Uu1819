@@ -3,8 +3,8 @@
 #          + xiaolei7172/ADS 国内相关增量 (.cn 与国内大厂品牌域, 功能域已筛),
 #          剔除宽泛/高风险条目并减去 adblock-merged.list 已覆盖部分
 # 由 scripts/filter_app_adblock.py 在每次同步时自动生成, 请勿手动编辑
-# DOMAIN: 163, DOMAIN-SUFFIX: 2734, DOMAIN-KEYWORD: 13
-# TOTAL: 2910
+# DOMAIN: 163, DOMAIN-SUFFIX: 2718, DOMAIN-KEYWORD: 13
+# TOTAL: 2894
 DOMAIN,180.76.76.200
 DOMAIN,2016.sina.cn
 DOMAIN,9ibbcq2d.sina.cn
@@ -1403,7 +1403,6 @@ DOMAIN-SUFFIX,gamew4.cclakj.cn
 DOMAIN-SUFFIX,gaoneng.bilibili.com
 DOMAIN-SUFFIX,gaotu.cn
 DOMAIN-SUFFIX,gateway-mobile-gray.soulapp.cn
-DOMAIN-SUFFIX,gateway.sogou.com
 DOMAIN-SUFFIX,gateway2-tcp-spam.soulapp.cn
 DOMAIN-SUFFIX,gathers.gc.com.cn
 DOMAIN-SUFFIX,gb686.cn
@@ -1435,7 +1434,6 @@ DOMAIN-SUFFIX,gomefinance.com.cn
 DOMAIN-SUFFIX,google-analyze.cn
 DOMAIN-SUFFIX,google-google-chrome-google-com.hl.cn
 DOMAIN-SUFFIX,gostat.3g.cn
-DOMAIN-SUFFIX,goupdate.3g.cn
 DOMAIN-SUFFIX,gov.govwza.cn
 DOMAIN-SUFFIX,gqtbt.cn
 DOMAIN-SUFFIX,grayr.abx.ipd.hihonor.com
@@ -1750,7 +1748,6 @@ DOMAIN-SUFFIX,linrol.cn
 DOMAIN-SUFFIX,list.dhsf.vkcgd.cn
 DOMAIN-SUFFIX,liteautotop.cn
 DOMAIN-SUFFIX,liugeyuan.cn
-DOMAIN-SUFFIX,live.video.iqiyi.com
 DOMAIN-SUFFIX,liveats-vod.video.iqiyi.com
 DOMAIN-SUFFIX,lix.haoka69.cn
 DOMAIN-SUFFIX,liyelaowu.cn
@@ -2034,14 +2031,12 @@ DOMAIN-SUFFIX,oia.zhihu.com
 DOMAIN-SUFFIX,oje68.laidianbanlv.cn
 DOMAIN-SUFFIX,on-device-ai.vivo.com.cn
 DOMAIN-SUFFIX,one.520319.cn
-DOMAIN-SUFFIX,onlyv4.kuaishoupay.com
 DOMAIN-SUFFIX,onrt-newdev-stsdk.vivo.com.cn
 DOMAIN-SUFFIX,opadlink.com
 DOMAIN-SUFFIX,open-client.douyin.com
 DOMAIN-SUFFIX,open.cyqh.com.cn
 DOMAIN-SUFFIX,open.momark.cn
 DOMAIN-SUFFIX,open.srv.jj.cn
-DOMAIN-SUFFIX,open.toutiao.com
 DOMAIN-SUFFIX,openacs.m.taobao.com
 DOMAIN-SUFFIX,openacs4uc.m.taobao.com
 DOMAIN-SUFFIX,openapi.vivo.com.cn
@@ -2299,10 +2294,7 @@ DOMAIN-SUFFIX,sdklog.9game.cn
 DOMAIN-SUFFIX,sdklog.cdxlwl.cn
 DOMAIN-SUFFIX,sdkyymsg.9game.cn
 DOMAIN-SUFFIX,sdl.0.0.0.0.cn
-DOMAIN-SUFFIX,search.miui.com
-DOMAIN-SUFFIX,search.video.iqiyi.com
 DOMAIN-SUFFIX,searchlog.html5.qq.com
-DOMAIN-SUFFIX,secpay.wostore.cn
 DOMAIN-SUFFIX,secure.report.iss.xiaomi.com
 DOMAIN-SUFFIX,securemetrics.apple.com.cn
 DOMAIN-SUFFIX,security-lq.snssdk.com
@@ -2461,9 +2453,6 @@ DOMAIN-SUFFIX,statsinstall.xyz
 DOMAIN-SUFFIX,steamcommunity.cn
 DOMAIN-SUFFIX,storage-public.zhaopin.cn
 DOMAIN-SUFFIX,storage.moegirl.org.cn
-DOMAIN-SUFFIX,storedl3f.nearme.com.cn
-DOMAIN-SUFFIX,storedl4f.nearme.com.cn
-DOMAIN-SUFFIX,storedl5f.nearme.com.cn
 DOMAIN-SUFFIX,stp.vivo.com.cn
 DOMAIN-SUFFIX,streamback.ff.avast.sec.miui.com
 DOMAIN-SUFFIX,study.tenclass.net.cn
@@ -2484,7 +2473,6 @@ DOMAIN-SUFFIX,symad.cn
 DOMAIN-SUFFIX,sys.tv.india.xiaomi.com
 DOMAIN-SUFFIX,sysdesc.vivo.com.cn
 DOMAIN-SUFFIX,sysjhy.cn
-DOMAIN-SUFFIX,sysupgrade.vivo.com.cn
 DOMAIN-SUFFIX,syz1.cn
 DOMAIN-SUFFIX,sz.gafz.chanct.cn
 DOMAIN-SUFFIX,szbangjie.cn
@@ -2535,7 +2523,6 @@ DOMAIN-SUFFIX,tj.tyanw.cn
 DOMAIN-SUFFIX,tj.yunduan.cn
 DOMAIN-SUFFIX,tj1-new.scf.pt.xiaomi.com
 DOMAIN-SUFFIX,tj1.master.pt.xiaomi.com
-DOMAIN-SUFFIX,tj1.payment.pt.xiaomi.com
 DOMAIN-SUFFIX,tj1.scf.pt.xiaomi.com
 DOMAIN-SUFFIX,tj1.staging.ins.pt.xiaomi.com
 DOMAIN-SUFFIX,tj1.staging.mifi.pt.xiaomi.com
@@ -2645,13 +2632,10 @@ DOMAIN-SUFFIX,ul2tos.cn
 DOMAIN-SUFFIX,umessage-online-zb.uc.cn
 DOMAIN-SUFFIX,umm6.cn
 DOMAIN-SUFFIX,unilog.wostore.cn
-DOMAIN-SUFFIX,unipaydl.wostore.cn
-DOMAIN-SUFFIX,unipayupg.wostore.cn
 DOMAIN-SUFFIX,unitacs.m.taobao.com
 DOMAIN-SUFFIX,upass.10jqka.com.cn
 DOMAIN-SUFFIX,upl.baidu.com
 DOMAIN-SUFFIX,upload.jinyi999.cn
-DOMAIN-SUFFIX,upload.kuaishouzt.com
 DOMAIN-SUFFIX,uqaswxey.pelcxxw.com.ctadns.cn
 DOMAIN-SUFFIX,urhu.cn
 DOMAIN-SUFFIX,urlet.cn

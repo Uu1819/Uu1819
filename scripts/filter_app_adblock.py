@@ -72,11 +72,14 @@ ADS_EXCLUDED_SUFFIXES = (
     "fds-ssl.api.xiaomi.com",
 )
 ADS_EXCLUDED_RE = re.compile(
-    r"\.(gov|edu)\.cn$|appstore|appupdate|appupgrade|(^|\.)update\."
-    r"|(^|\.)download\.|download\.|webcast|xmpush|apppush|(^|\.)push\."
-    r"|(^|\.)sms\.|client\.sms|(^|\.)auth\.|login|passport|captcha|verif"
-    r"|(^|\.)account\.|(^|\.)pay\.|bestpay|installer|(^|\.)developer\."
-    r"|bugreport|api\.hpplay|file\.video|videocdn|contentcenter-video"
+    r"\.(gov|edu)\.cn$|appstore|appupdate|appupgrade|sysupgrade|goupdate"
+    r"|(^|\.)update\.|(^|\.)download\.|download\.|webcast|xmpush|apppush"
+    r"|(^|\.)push\.|(^|\.)sms\.|client\.sms|(^|\.)auth\.|login|passport"
+    r"|captcha|verif|(^|\.)account\.|(^|\.)pay\.|bestpay|payment"
+    r"|kuaishoupay|secpay|unipay|installer|(^|\.)developer\.|bugreport"
+    r"|api\.hpplay|file\.video|videocdn|contentcenter-video|live\.video"
+    r"|search\.video|search\.miui|upload\.kuaishouzt|storedl"
+    r"|gateway\.sogou|open\.toutiao"
 )
 # 配置里已有 DIRECT 例外的域名不进名单 (避免名单与例外打架)
 DIRECT_EXCEPTIONS = {

@@ -1,6 +1,6 @@
 # NAME: App Adblock (Quantumult X)
 # 由 scripts/convert_app_adblock_qx.py 从 AppAdblock.list 自动生成, 请勿手动编辑
-# TOTAL: 2910
+# TOTAL: 2894
 host, 180.76.76.200, reject
 host, 2016.sina.cn, reject
 host, 9ibbcq2d.sina.cn, reject
@@ -1399,7 +1399,6 @@ host-suffix, gamew4.cclakj.cn, reject
 host-suffix, gaoneng.bilibili.com, reject
 host-suffix, gaotu.cn, reject
 host-suffix, gateway-mobile-gray.soulapp.cn, reject
-host-suffix, gateway.sogou.com, reject
 host-suffix, gateway2-tcp-spam.soulapp.cn, reject
 host-suffix, gathers.gc.com.cn, reject
 host-suffix, gb686.cn, reject
@@ -1431,7 +1430,6 @@ host-suffix, gomefinance.com.cn, reject
 host-suffix, google-analyze.cn, reject
 host-suffix, google-google-chrome-google-com.hl.cn, reject
 host-suffix, gostat.3g.cn, reject
-host-suffix, goupdate.3g.cn, reject
 host-suffix, gov.govwza.cn, reject
 host-suffix, gqtbt.cn, reject
 host-suffix, grayr.abx.ipd.hihonor.com, reject
@@ -1746,7 +1744,6 @@ host-suffix, linrol.cn, reject
 host-suffix, list.dhsf.vkcgd.cn, reject
 host-suffix, liteautotop.cn, reject
 host-suffix, liugeyuan.cn, reject
-host-suffix, live.video.iqiyi.com, reject
 host-suffix, liveats-vod.video.iqiyi.com, reject
 host-suffix, lix.haoka69.cn, reject
 host-suffix, liyelaowu.cn, reject
@@ -2030,14 +2027,12 @@ host-suffix, oia.zhihu.com, reject
 host-suffix, oje68.laidianbanlv.cn, reject
 host-suffix, on-device-ai.vivo.com.cn, reject
 host-suffix, one.520319.cn, reject
-host-suffix, onlyv4.kuaishoupay.com, reject
 host-suffix, onrt-newdev-stsdk.vivo.com.cn, reject
 host-suffix, opadlink.com, reject
 host-suffix, open-client.douyin.com, reject
 host-suffix, open.cyqh.com.cn, reject
 host-suffix, open.momark.cn, reject
 host-suffix, open.srv.jj.cn, reject
-host-suffix, open.toutiao.com, reject
 host-suffix, openacs.m.taobao.com, reject
 host-suffix, openacs4uc.m.taobao.com, reject
 host-suffix, openapi.vivo.com.cn, reject
@@ -2295,10 +2290,7 @@ host-suffix, sdklog.9game.cn, reject
 host-suffix, sdklog.cdxlwl.cn, reject
 host-suffix, sdkyymsg.9game.cn, reject
 host-suffix, sdl.0.0.0.0.cn, reject
-host-suffix, search.miui.com, reject
-host-suffix, search.video.iqiyi.com, reject
 host-suffix, searchlog.html5.qq.com, reject
-host-suffix, secpay.wostore.cn, reject
 host-suffix, secure.report.iss.xiaomi.com, reject
 host-suffix, securemetrics.apple.com.cn, reject
 host-suffix, security-lq.snssdk.com, reject
@@ -2457,9 +2449,6 @@ host-suffix, statsinstall.xyz, reject
 host-suffix, steamcommunity.cn, reject
 host-suffix, storage-public.zhaopin.cn, reject
 host-suffix, storage.moegirl.org.cn, reject
-host-suffix, storedl3f.nearme.com.cn, reject
-host-suffix, storedl4f.nearme.com.cn, reject
-host-suffix, storedl5f.nearme.com.cn, reject
 host-suffix, stp.vivo.com.cn, reject
 host-suffix, streamback.ff.avast.sec.miui.com, reject
 host-suffix, study.tenclass.net.cn, reject
@@ -2480,7 +2469,6 @@ host-suffix, symad.cn, reject
 host-suffix, sys.tv.india.xiaomi.com, reject
 host-suffix, sysdesc.vivo.com.cn, reject
 host-suffix, sysjhy.cn, reject
-host-suffix, sysupgrade.vivo.com.cn, reject
 host-suffix, syz1.cn, reject
 host-suffix, sz.gafz.chanct.cn, reject
 host-suffix, szbangjie.cn, reject
@@ -2531,7 +2519,6 @@ host-suffix, tj.tyanw.cn, reject
 host-suffix, tj.yunduan.cn, reject
 host-suffix, tj1-new.scf.pt.xiaomi.com, reject
 host-suffix, tj1.master.pt.xiaomi.com, reject
-host-suffix, tj1.payment.pt.xiaomi.com, reject
 host-suffix, tj1.scf.pt.xiaomi.com, reject
 host-suffix, tj1.staging.ins.pt.xiaomi.com, reject
 host-suffix, tj1.staging.mifi.pt.xiaomi.com, reject
@@ -2641,13 +2628,10 @@ host-suffix, ul2tos.cn, reject
 host-suffix, umessage-online-zb.uc.cn, reject
 host-suffix, umm6.cn, reject
 host-suffix, unilog.wostore.cn, reject
-host-suffix, unipaydl.wostore.cn, reject
-host-suffix, unipayupg.wostore.cn, reject
 host-suffix, unitacs.m.taobao.com, reject
 host-suffix, upass.10jqka.com.cn, reject
 host-suffix, upl.baidu.com, reject
 host-suffix, upload.jinyi999.cn, reject
-host-suffix, upload.kuaishouzt.com, reject
 host-suffix, uqaswxey.pelcxxw.com.ctadns.cn, reject
 host-suffix, urhu.cn, reject
 host-suffix, urlet.cn, reject
