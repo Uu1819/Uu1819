@@ -3,8 +3,8 @@
 #          + xiaolei7172/ADS 国内相关增量 (.cn 与国内大厂品牌域, 功能域已筛),
 #          剔除宽泛/高风险条目并减去 adblock-merged.list 已覆盖部分
 # 由 scripts/filter_app_adblock.py 在每次同步时自动生成, 请勿手动编辑
-# DOMAIN: 161, DOMAIN-SUFFIX: 2718, DOMAIN-KEYWORD: 13
-# TOTAL: 2892
+# DOMAIN: 160, DOMAIN-SUFFIX: 2717, DOMAIN-KEYWORD: 13
+# TOTAL: 2890
 DOMAIN,180.76.76.200
 DOMAIN,2016.sina.cn
 DOMAIN,9ibbcq2d.sina.cn
@@ -124,7 +124,6 @@ DOMAIN,security.snssdk.com
 DOMAIN,so.sina.cn
 DOMAIN,splash.yy.com
 DOMAIN,splashimgretrybssdl.cloud.kugou.com
-DOMAIN,stat.shanghai.gov.cn
 DOMAIN,stat6.y.qq.com
 DOMAIN,statis.miwuad.com
 DOMAIN,ta-a.pinduoduo.com
@@ -1096,7 +1095,6 @@ DOMAIN-SUFFIX,cloud.10jqka.com.cn
 DOMAIN-SUFFIX,cloud.shtac.cn
 DOMAIN-SUFFIX,cls.zxvvbn.cn
 DOMAIN-SUFFIX,club.bilibili.com
-DOMAIN-SUFFIX,cm.bilibili.com
 DOMAIN-SUFFIX,cm29.dustctr.cn
 DOMAIN-SUFFIX,cmonitor.iqiyi.com
 DOMAIN-SUFFIX,cms.sec.miui.com

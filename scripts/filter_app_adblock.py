@@ -69,7 +69,7 @@ ADS_EXCLUDED_SUFFIXES = (
     "17u.cn", "40017.cn", "juejin.cn", "qpic.cn", "gtimg.cn", "douyucdn.cn",
     "bilivideo.com", "hdslb.com", "byteimg.com", "pstatp.com",
     "weatherol.com.cn", "pandora.xiaomi.com", "fds.api.xiaomi.com",
-    "fds-ssl.api.xiaomi.com",
+    "fds-ssl.api.xiaomi.com", "cm.bilibili.com",  # PCDN.list 已有, 避免重复
 )
 ADS_EXCLUDED_RE = re.compile(
     r"\.(gov|edu)\.cn$|appstore|appupdate|appupgrade|sysupgrade|goupdate"
