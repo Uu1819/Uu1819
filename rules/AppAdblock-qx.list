@@ -1,6 +1,6 @@
 # NAME: App Adblock (Quantumult X)
 # 由 scripts/convert_app_adblock_qx.py 从 AppAdblock.list 自动生成, 请勿手动编辑
-# TOTAL: 2853
+# TOTAL: 2862
 host, 180.76.76.200, reject
 host, 2016.sina.cn, reject
 host, 9ibbcq2d.sina.cn, reject
@@ -41,6 +41,8 @@ host, content-understand-strategy.sm.cn, reject
 host, ddfs-public.ddimg.mobi, reject
 host, dns.iqiyi.com, reject
 host, dns2.q2cdn.com, reject
+host, dnspod.meituan.httpdns.qcloud.com, reject
+host, dnspod.meituan.httpdns.start.qcloud.com, reject
 host, doh.zjurl.cn, reject
 host, dsp-ad.yy.com, reject
 host, e.jparking.cn, reject
@@ -63,6 +65,7 @@ host, httpdns.jdcloud.com, reject
 host, httpdns.push.heytapmobi.com, reject
 host, httpdnsmultiapi.meituan.com, reject
 host, httpdnsmultiapivip.meituan.com, reject
+host, httpdnsvip.meituan.com, reject
 host, iflow.uczzd.cn, reject
 host, info4.video.qq.com, reject
 host, info6.video.qq.com, reject
@@ -117,6 +120,12 @@ host, rttrack.ddxq.mobi, reject
 host, sdk-log.partner.sm.cn, reject
 host, sdk.ad.sfys365.com, reject
 host, security.snssdk.com, reject
+host, shark-default.meituan.com, reject
+host, shark-dp.meituan.com, reject
+host, shark-mt.meituan.com, reject
+host, shark-ps.meituan.com, reject
+host, shark-wm.sankuai.com, reject
+host, shark.dianping.com, reject
 host, so.sina.cn, reject
 host, splash.yy.com, reject
 host, splashimgretrybssdl.cloud.kugou.com, reject

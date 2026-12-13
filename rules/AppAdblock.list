@@ -3,8 +3,8 @@
 #          + xiaolei7172/ADS 国内相关增量 (.cn 与国内大厂品牌域, 功能域已筛),
 #          剔除宽泛/高风险条目并减去 adblock-merged.list 已覆盖部分
 # 由 scripts/filter_app_adblock.py 在每次同步时自动生成, 请勿手动编辑
-# DOMAIN: 160, DOMAIN-SUFFIX: 2680, DOMAIN-KEYWORD: 13
-# TOTAL: 2853
+# DOMAIN: 169, DOMAIN-SUFFIX: 2680, DOMAIN-KEYWORD: 13
+# TOTAL: 2862
 DOMAIN,180.76.76.200
 DOMAIN,2016.sina.cn
 DOMAIN,9ibbcq2d.sina.cn
@@ -45,6 +45,8 @@ DOMAIN,content-understand-strategy.sm.cn
 DOMAIN,ddfs-public.ddimg.mobi
 DOMAIN,dns.iqiyi.com
 DOMAIN,dns2.q2cdn.com
+DOMAIN,dnspod.meituan.httpdns.qcloud.com
+DOMAIN,dnspod.meituan.httpdns.start.qcloud.com
 DOMAIN,doh.zjurl.cn
 DOMAIN,dsp-ad.yy.com
 DOMAIN,e.jparking.cn
@@ -67,6 +69,7 @@ DOMAIN,httpdns.jdcloud.com
 DOMAIN,httpdns.push.heytapmobi.com
 DOMAIN,httpdnsmultiapi.meituan.com
 DOMAIN,httpdnsmultiapivip.meituan.com
+DOMAIN,httpdnsvip.meituan.com
 DOMAIN,iflow.uczzd.cn
 DOMAIN,info4.video.qq.com
 DOMAIN,info6.video.qq.com
@@ -121,6 +124,12 @@ DOMAIN,rttrack.ddxq.mobi
 DOMAIN,sdk-log.partner.sm.cn
 DOMAIN,sdk.ad.sfys365.com
 DOMAIN,security.snssdk.com
+DOMAIN,shark-default.meituan.com
+DOMAIN,shark-dp.meituan.com
+DOMAIN,shark-mt.meituan.com
+DOMAIN,shark-ps.meituan.com
+DOMAIN,shark-wm.sankuai.com
+DOMAIN,shark.dianping.com
 DOMAIN,so.sina.cn
 DOMAIN,splash.yy.com
 DOMAIN,splashimgretrybssdl.cloud.kugou.com

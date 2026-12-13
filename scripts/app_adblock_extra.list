@@ -93,3 +93,13 @@ DOMAIN-SUFFIX,youshiad.cn
 DOMAIN,yun.rili.cn
 DOMAIN-SUFFIX,zhaozecheng.cn
 DOMAIN-SUFFIX,zhwnlapi.etouch.cn
+# 美团去广告插件 (2026-12-13 人工补充; shark 埋点 + httpdns, 未取 mquic- 关键词)
+DOMAIN,shark-mt.meituan.com
+DOMAIN,shark-default.meituan.com
+DOMAIN,shark-dp.meituan.com
+DOMAIN,shark-ps.meituan.com
+DOMAIN,shark-wm.sankuai.com
+DOMAIN,shark.dianping.com
+DOMAIN,httpdnsvip.meituan.com
+DOMAIN,dnspod.meituan.httpdns.qcloud.com
+DOMAIN,dnspod.meituan.httpdns.start.qcloud.com
