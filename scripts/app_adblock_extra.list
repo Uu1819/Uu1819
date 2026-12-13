@@ -103,3 +103,16 @@ DOMAIN,shark.dianping.com
 DOMAIN,httpdnsvip.meituan.com
 DOMAIN,dnspod.meituan.httpdns.qcloud.com
 DOMAIN,dnspod.meituan.httpdns.start.qcloud.com
+# afdriu ban.list 干净增量 (2026-12-13 人工筛选; 未取 fqnovelpic 图片CDN/sdkconfig/
+#  oceanengine/alimama/mmstat 主域/宽关键词 adservice/adsdk/adtrack)
+DOMAIN-SUFFIX,adx.baidu.com
+DOMAIN-SUFFIX,ad.kuaishou.com
+DOMAIN-SUFFIX,adweb.kuaishou.com
+DOMAIN-SUFFIX,gdfp.kuaishou.com
+DOMAIN-SUFFIX,ad-sign.byteimg.com
+DOMAIN-SUFFIX,ad.qznovelvod.com
+DOMAIN-SUFFIX,log.snssdk.com
+DOMAIN-SUFFIX,track.toutiaoapi.com
+DOMAIN-SUFFIX,tracking.qq.com
+DOMAIN-SUFFIX,daikuan.360.cn
+DOMAIN-SUFFIX,jinrong.360.cn

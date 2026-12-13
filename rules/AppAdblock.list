@@ -3,8 +3,8 @@
 #          + xiaolei7172/ADS 国内相关增量 (.cn 与国内大厂品牌域, 功能域已筛),
 #          剔除宽泛/高风险条目并减去 adblock-merged.list 已覆盖部分
 # 由 scripts/filter_app_adblock.py 在每次同步时自动生成, 请勿手动编辑
-# DOMAIN: 169, DOMAIN-SUFFIX: 2680, DOMAIN-KEYWORD: 13
-# TOTAL: 2862
+# DOMAIN: 169, DOMAIN-SUFFIX: 2684, DOMAIN-KEYWORD: 13
+# TOTAL: 2866
 DOMAIN,180.76.76.200
 DOMAIN,2016.sina.cn
 DOMAIN,9ibbcq2d.sina.cn
@@ -338,6 +338,7 @@ DOMAIN-SUFFIX,ad-lele-q3gx.youxinhuyu.cn
 DOMAIN-SUFFIX,ad-r-t.soulapp-inc.cn
 DOMAIN-SUFFIX,ad-r.soulapp.cn
 DOMAIN-SUFFIX,ad-reward.soulapp.cn
+DOMAIN-SUFFIX,ad-sign.byteimg.com
 DOMAIN-SUFFIX,ad-ssp-engine-qa-ct.soulapp-inc.cn
 DOMAIN-SUFFIX,ad-static.ssread.cn
 DOMAIN-SUFFIX,ad-union-e.ssread.cn
@@ -358,6 +359,7 @@ DOMAIN-SUFFIX,ad.india.xiaomi.com
 DOMAIN-SUFFIX,ad.iqiyi.com
 DOMAIN-SUFFIX,ad.jd.com
 DOMAIN-SUFFIX,ad.k98y.cn
+DOMAIN-SUFFIX,ad.kuaishou.com
 DOMAIN-SUFFIX,ad.kuaishouad.com
 DOMAIN-SUFFIX,ad.kuaishouapp.com
 DOMAIN-SUFFIX,ad.kuaishougame.com
@@ -374,6 +376,7 @@ DOMAIN-SUFFIX,ad.oceanengine.com
 DOMAIN-SUFFIX,ad.pangolin.cn
 DOMAIN-SUFFIX,ad.pinduoduo.com
 DOMAIN-SUFFIX,ad.quickapp.hybrid.xiaomi.com
+DOMAIN-SUFFIX,ad.qznovelvod.com
 DOMAIN-SUFFIX,ad.s.kuaishou.com
 DOMAIN-SUFFIX,ad.soulapp.cn
 DOMAIN-SUFFIX,ad.taobao.com
@@ -773,11 +776,13 @@ DOMAIN-SUFFIX,advideo.nos.netease.com
 DOMAIN-SUFFIX,advideo.umeng.com.cn
 DOMAIN-SUFFIX,adview.tianya.cn
 DOMAIN-SUFFIX,adwanji.com
+DOMAIN-SUFFIX,adweb.kuaishou.com
 DOMAIN-SUFFIX,adx-core.youku.com
 DOMAIN-SUFFIX,adx.52qumao.com
 DOMAIN-SUFFIX,adx.adashx4yt.taobao.com
 DOMAIN-SUFFIX,adx.adbug.cn
 DOMAIN-SUFFIX,adx.autohome.com.cn
+DOMAIN-SUFFIX,adx.baidu.com
 DOMAIN-SUFFIX,adx.dictapis.cn
 DOMAIN-SUFFIX,adx.gromore.bytedance.com
 DOMAIN-SUFFIX,adx.kuaishouapp.com
@@ -1051,7 +1056,6 @@ DOMAIN-SUFFIX,cdn-t5game1.scgame.com.cn
 DOMAIN-SUFFIX,cdn-xyx.raink.com.cn
 DOMAIN-SUFFIX,cdn.3dw11.cn
 DOMAIN-SUFFIX,cdn.anjiu.cn
-DOMAIN-SUFFIX,cdn.daikuan.360.cn
 DOMAIN-SUFFIX,cdn.dhsf.996db.cn
 DOMAIN-SUFFIX,cdn.exp.xiaomi.com
 DOMAIN-SUFFIX,cdn.read.html5.qq.com
@@ -1155,6 +1159,7 @@ DOMAIN-SUFFIX,d.zxptw.cn
 DOMAIN-SUFFIX,d188.rbread03.cn
 DOMAIN-SUFFIX,d99q.cn
 DOMAIN-SUFFIX,daddario.cn
+DOMAIN-SUFFIX,daikuan.360.cn
 DOMAIN-SUFFIX,daqi.dqapi.cn
 DOMAIN-SUFFIX,daque.cn
 DOMAIN-SUFFIX,das.bairong.cn
@@ -1264,12 +1269,10 @@ DOMAIN-SUFFIX,e818.com.cn
 DOMAIN-SUFFIX,eagle-tex.cn
 DOMAIN-SUFFIX,easybots.cn
 DOMAIN-SUFFIX,echarts.cn
-DOMAIN-SUFFIX,ecs.daikuan.360.cn
 DOMAIN-SUFFIX,ee.uo69l.cn
 DOMAIN-SUFFIX,ee1zz2a.bgjjwl.cn
 DOMAIN-SUFFIX,efe25.t7wl8.cn
 DOMAIN-SUFFIX,el-memberclub.elcapp.cn
-DOMAIN-SUFFIX,ele.daikuan.360.cn
 DOMAIN-SUFFIX,elmemberclubstatic.elcapp.cn
 DOMAIN-SUFFIX,elsheminiapp.elcapp.cn
 DOMAIN-SUFFIX,engine.kuailexuexiga.cn
@@ -1406,6 +1409,7 @@ DOMAIN-SUFFIX,gc22.cn
 DOMAIN-SUFFIX,gclick.cn
 DOMAIN-SUFFIX,gdby.com.cn
 DOMAIN-SUFFIX,gddingtian.com.cn
+DOMAIN-SUFFIX,gdfp.kuaishou.com
 DOMAIN-SUFFIX,gdtqq.cn
 DOMAIN-SUFFIX,gdxlks.cn
 DOMAIN-SUFFIX,getads.tianad.cn
@@ -1634,6 +1638,7 @@ DOMAIN-SUFFIX,jiaxiao-awd.kakamobi.cn
 DOMAIN-SUFFIX,jiezibook.cn
 DOMAIN-SUFFIX,jim.dtyd.com.cn
 DOMAIN-SUFFIX,jingzhuan.cn
+DOMAIN-SUFFIX,jinrong.360.cn
 DOMAIN-SUFFIX,jinshanduba.org.cn
 DOMAIN-SUFFIX,jiudianxing.cn
 DOMAIN-SUFFIX,jlwz.cn
@@ -1753,6 +1758,7 @@ DOMAIN-SUFFIX,log-klink.zijieapi.com
 DOMAIN-SUFFIX,log.gd121.cn
 DOMAIN-SUFFIX,log.klook.cn
 DOMAIN-SUFFIX,log.kuaikandushu.cn
+DOMAIN-SUFFIX,log.snssdk.com
 DOMAIN-SUFFIX,log.vdn.apps.cntv.cn
 DOMAIN-SUFFIX,log.z3.cn
 DOMAIN-SUFFIX,loggate.moxigame.cn
@@ -1896,7 +1902,6 @@ DOMAIN-SUFFIX,miui-l7-data-other.pt.miui.com
 DOMAIN-SUFFIX,mjs.lzmmil.cn
 DOMAIN-SUFFIX,mkt-advertisement.tuhu.cn
 DOMAIN-SUFFIX,mkt.360jie.com.cn
-DOMAIN-SUFFIX,mktmain.daikuan.360.cn
 DOMAIN-SUFFIX,ml102.whpnd.cn
 DOMAIN-SUFFIX,mm.maxthon.cn
 DOMAIN-SUFFIX,mo.haloapps.cn
@@ -2225,7 +2230,6 @@ DOMAIN-SUFFIX,rm.wmvideo.cn
 DOMAIN-SUFFIX,rnd-cbgpas01.huawei.com
 DOMAIN-SUFFIX,rsdpg.cn
 DOMAIN-SUFFIX,rta.adprod.cn
-DOMAIN-SUFFIX,rtawin.daikuan.360.cn
 DOMAIN-SUFFIX,rtb.tangelo.com.cn
 DOMAIN-SUFFIX,rtlog.zijieapi.com
 DOMAIN-SUFFIX,rus.miui.com
@@ -2534,12 +2538,13 @@ DOMAIN-SUFFIX,tr.byteurl.cn
 DOMAIN-SUFFIX,trace-h5sdk.vivo.com.cn
 DOMAIN-SUFFIX,track.innoads.cn
 DOMAIN-SUFFIX,track.toutiao.com
+DOMAIN-SUFFIX,track.toutiaoapi.com
 DOMAIN-SUFFIX,track.ucdns.uc.cn
 DOMAIN-SUFFIX,trackapp.guahao.cn
 DOMAIN-SUFFIX,tracker-preview.ai.xiaomi.com
 DOMAIN-SUFFIX,tracker-sns.iqiyi.com
 DOMAIN-SUFFIX,tracking.eu.miui.com
-DOMAIN-SUFFIX,tracklog.ad.kuaishou.com
+DOMAIN-SUFFIX,tracking.qq.com
 DOMAIN-SUFFIX,tracklog.adashx4yt.taobao.com
 DOMAIN-SUFFIX,tracklog.adbug.cn
 DOMAIN-SUFFIX,tracklog.iqoo.com
@@ -2580,7 +2585,6 @@ DOMAIN-SUFFIX,u.xogu.cn
 DOMAIN-SUFFIX,u6d.cn
 DOMAIN-SUFFIX,u7u.cn
 DOMAIN-SUFFIX,u7x.cn
-DOMAIN-SUFFIX,ubas.daikuan.360.cn
 DOMAIN-SUFFIX,uc-track-ru.oneplus.com
 DOMAIN-SUFFIX,uc2.atobo.com.cn
 DOMAIN-SUFFIX,ucdc-upaas.uc.cn
