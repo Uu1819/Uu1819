@@ -1,8 +1,8 @@
 # NAME: PCDN Block (filtered)
 # SOURCES: xxzhil/loon PCDN-Block.plugin + scripts/pcdn_extra.list 本地补充, 减去 adblock-merged.list 已覆盖部分
 # 由 scripts/filter_pcdn.py 在每次同步时自动生成, 请勿手动编辑
-# DOMAIN: 3, DOMAIN-SUFFIX: 72, DOMAIN-KEYWORD: 3
-# TOTAL: 78
+# DOMAIN: 3, DOMAIN-SUFFIX: 80, DOMAIN-KEYWORD: 5
+# TOTAL: 88
 DOMAIN,cm.bilibili.com
 DOMAIN,p2p.tracker.tv.sohu.com
 DOMAIN,stun.qqlive.qq.com
@@ -10,6 +10,8 @@ DOMAIN-SUFFIX,abcdefgaijkl.com
 DOMAIN-SUFFIX,abcdegghijkl.com
 DOMAIN-SUFFIX,ahdohpiechei.com
 DOMAIN-SUFFIX,alphawebzzz.com
+DOMAIN-SUFFIX,bvmlt.top
+DOMAIN-SUFFIX,cdnnodedns.cn
 DOMAIN-SUFFIX,clipspacexyy.com
 DOMAIN-SUFFIX,datapixelzzx.com
 DOMAIN-SUFFIX,dddfe.com
@@ -25,6 +27,7 @@ DOMAIN-SUFFIX,ijklmnopqrst.com
 DOMAIN-SUFFIX,kaiwaijaicai.com
 DOMAIN-SUFFIX,kodo.bilivideo.com
 DOMAIN-SUFFIX,lmnopqrstuvw.com
+DOMAIN-SUFFIX,mountaintoys.cn
 DOMAIN-SUFFIX,netvisorhub.com
 DOMAIN-SUFFIX,opqrsduvwxyz.com
 DOMAIN-SUFFIX,ourdvsss.com
@@ -65,9 +68,14 @@ DOMAIN-SUFFIX,stun.yfp2p.net
 DOMAIN-SUFFIX,taishoopecei.com
 DOMAIN-SUFFIX,techvortexz1.com
 DOMAIN-SUFFIX,thefirstchain.com
+DOMAIN-SUFFIX,tianwenca.com
 DOMAIN-SUFFIX,wiebaijitamo.com
 DOMAIN-SUFFIX,xionguamaqui.com
 DOMAIN-SUFFIX,xyxyzz.com
+DOMAIN-SUFFIX,yfcdn.net
+DOMAIN-SUFFIX,yfcloud.com
+DOMAIN-SUFFIX,yfp2p.net
+DOMAIN-SUFFIX,yirujs.com
 DOMAIN-SUFFIX,zeicaefiegoh.com
 DOMAIN-SUFFIX,zhenidc.cn
 DOMAIN-SUFFIX,zhenxcloud.cn
@@ -78,6 +86,8 @@ DOMAIN-SUFFIX,zhenxyun.cn
 DOMAIN-SUFFIX,zonerushappz.com
 DOMAIN-SUFFIX,zxycdn.cn
 DOMAIN-SUFFIX,zyxwvutsrqpo.com
+DOMAIN-KEYWORD,-p2p-v2.pull.yximgs.com
+DOMAIN-KEYWORD,-p2p.pull.yximgs.com
 DOMAIN-KEYWORD,smogfly
 DOMAIN-KEYWORD,wuchucloud
 DOMAIN-KEYWORD,wuchuyun

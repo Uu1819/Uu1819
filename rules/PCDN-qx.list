@@ -1,6 +1,6 @@
 # NAME: PCDN Block (Quantumult X)
 # 由 scripts/convert_pcdn_qx.py 从 PCDN.list 自动生成, 请勿手动编辑
-# TOTAL: 78
+# TOTAL: 88
 host, cm.bilibili.com, reject
 host, p2p.tracker.tv.sohu.com, reject
 host, stun.qqlive.qq.com, reject
@@ -8,6 +8,8 @@ host-suffix, abcdefgaijkl.com, reject
 host-suffix, abcdegghijkl.com, reject
 host-suffix, ahdohpiechei.com, reject
 host-suffix, alphawebzzz.com, reject
+host-suffix, bvmlt.top, reject
+host-suffix, cdnnodedns.cn, reject
 host-suffix, clipspacexyy.com, reject
 host-suffix, datapixelzzx.com, reject
 host-suffix, dddfe.com, reject
@@ -23,6 +25,7 @@ host-suffix, ijklmnopqrst.com, reject
 host-suffix, kaiwaijaicai.com, reject
 host-suffix, kodo.bilivideo.com, reject
 host-suffix, lmnopqrstuvw.com, reject
+host-suffix, mountaintoys.cn, reject
 host-suffix, netvisorhub.com, reject
 host-suffix, opqrsduvwxyz.com, reject
 host-suffix, ourdvsss.com, reject
@@ -63,9 +66,14 @@ host-suffix, stun.yfp2p.net, reject
 host-suffix, taishoopecei.com, reject
 host-suffix, techvortexz1.com, reject
 host-suffix, thefirstchain.com, reject
+host-suffix, tianwenca.com, reject
 host-suffix, wiebaijitamo.com, reject
 host-suffix, xionguamaqui.com, reject
 host-suffix, xyxyzz.com, reject
+host-suffix, yfcdn.net, reject
+host-suffix, yfcloud.com, reject
+host-suffix, yfp2p.net, reject
+host-suffix, yirujs.com, reject
 host-suffix, zeicaefiegoh.com, reject
 host-suffix, zhenidc.cn, reject
 host-suffix, zhenxcloud.cn, reject
@@ -76,6 +84,8 @@ host-suffix, zhenxyun.cn, reject
 host-suffix, zonerushappz.com, reject
 host-suffix, zxycdn.cn, reject
 host-suffix, zyxwvutsrqpo.com, reject
+host-keyword, -p2p-v2.pull.yximgs.com, reject
+host-keyword, -p2p.pull.yximgs.com, reject
 host-keyword, smogfly, reject
 host-keyword, wuchucloud, reject
 host-keyword, wuchuyun, reject

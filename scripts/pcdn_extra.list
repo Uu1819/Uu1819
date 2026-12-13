@@ -2,3 +2,14 @@
 # 来源: ucxn/Ban-PCDN_Anti-P2P (2026-12-09 核对, 其余新增项多为真播放域名, 未收录)
 DOMAIN-SUFFIX,p2p.douyucdn.cn
 DOMAIN-SUFFIX,p2p-v.byteoversea.com
+# Sukka reject-no-drop 干净增量 (2026-12-13; 未取 bilivideo 播放节点/通配/canary)
+DOMAIN-SUFFIX,bvmlt.top
+DOMAIN-SUFFIX,yfcdn.net
+DOMAIN-SUFFIX,yfp2p.net
+DOMAIN-SUFFIX,yfcloud.com
+DOMAIN-SUFFIX,yirujs.com
+DOMAIN-SUFFIX,cdnnodedns.cn
+DOMAIN-SUFFIX,tianwenca.com
+DOMAIN-SUFFIX,mountaintoys.cn
+DOMAIN-KEYWORD,-p2p.pull.yximgs.com
+DOMAIN-KEYWORD,-p2p-v2.pull.yximgs.com
