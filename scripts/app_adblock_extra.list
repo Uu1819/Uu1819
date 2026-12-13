@@ -116,3 +116,8 @@ DOMAIN-SUFFIX,track.toutiaoapi.com
 DOMAIN-SUFFIX,tracking.qq.com
 DOMAIN-SUFFIX,daikuan.360.cn
 DOMAIN-SUFFIX,jinrong.360.cn
+# ADS 上游清理后钉回 (2026-12-13; 438 条删除中仅此 4 条有价值)
+DOMAIN,a15-tb.isnssdk.com
+DOMAIN,a16-tb.isnssdk.com
+DOMAIN-SUFFIX,gdtqq.cn
+DOMAIN-SUFFIX,bytedanceengine.top

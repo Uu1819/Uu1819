@@ -3,11 +3,13 @@
 #          + xiaolei7172/ADS 国内相关增量 (.cn 与国内大厂品牌域, 功能域已筛),
 #          剔除宽泛/高风险条目并减去 adblock-merged.list 已覆盖部分
 # 由 scripts/filter_app_adblock.py 在每次同步时自动生成, 请勿手动编辑
-# DOMAIN: 169, DOMAIN-SUFFIX: 2249, DOMAIN-KEYWORD: 13
-# TOTAL: 2431
+# DOMAIN: 171, DOMAIN-SUFFIX: 2251, DOMAIN-KEYWORD: 13
+# TOTAL: 2435
 DOMAIN,180.76.76.200
 DOMAIN,2016.sina.cn
 DOMAIN,9ibbcq2d.sina.cn
+DOMAIN,a15-tb.isnssdk.com
+DOMAIN,a16-tb.isnssdk.com
 DOMAIN,abtk.pinduoduo.com
 DOMAIN,abyss.cyapi.cn
 DOMAIN,ad-evods.tianya.tv
@@ -922,6 +924,7 @@ DOMAIN-SUFFIX,bxjpl.cn
 DOMAIN-SUFFIX,bxsnews.com
 DOMAIN-SUFFIX,bypbwm.cn
 DOMAIN-SUFFIX,byscy.cn
+DOMAIN-SUFFIX,bytedanceengine.top
 DOMAIN-SUFFIX,bz5.sj8s0j7.cn
 DOMAIN-SUFFIX,c.0.0.0.0.cn
 DOMAIN-SUFFIX,c.adtest.cn
@@ -1252,6 +1255,7 @@ DOMAIN-SUFFIX,gc.hnyoulu.cn
 DOMAIN-SUFFIX,gc22.cn
 DOMAIN-SUFFIX,gclick.cn
 DOMAIN-SUFFIX,gdfp.kuaishou.com
+DOMAIN-SUFFIX,gdtqq.cn
 DOMAIN-SUFFIX,gdxlks.cn
 DOMAIN-SUFFIX,getads.tianad.cn
 DOMAIN-SUFFIX,gfowedy.cn
