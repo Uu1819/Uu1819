@@ -1,0 +1,11 @@
+#!name=锅圈食汇签到
+#!desc=锅圈食汇小程序每日签到与积分任务。安装后打开小程序会员/任务中心，弹出「登录凭证已保存」即完成抓取；之后每天 08:20 自动签到、做可领取/浏览任务并通知积分变化。源自 ZenmoFeiShi/Qx 的 QX 脚本转换。
+#!category=签到
+#!homepage=https://github.com/Uu1819/Uu1819
+
+[Script]
+锅圈抓取 = type=http-request, pattern=^https:\/\/apigw\.zzgqsh\.com\/mapp\/req\/customer\.(signInList|taskGroup), script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/gqsh_checkin.js
+锅圈签到 = type=cron, cronexp=20 8 * * *, script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/gqsh_checkin.js, timeout=120, wake-system=1
+
+[MITM]
+hostname = %APPEND% apigw.zzgqsh.com
