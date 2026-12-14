@@ -121,3 +121,5 @@ DOMAIN,a15-tb.isnssdk.com
 DOMAIN,a16-tb.isnssdk.com
 DOMAIN-SUFFIX,gdtqq.cn
 DOMAIN-SUFFIX,bytedanceengine.top
+# 阿里妈妈接口 (2026-12-14; 同族 afpeng/afpssp/afptrack 主名单已有, 唯缺此条)
+DOMAIN-SUFFIX,afpapi.alimama.com

@@ -3,8 +3,8 @@
 #          + xiaolei7172/ADS 国内相关增量 (.cn 与国内大厂品牌域, 功能域已筛),
 #          剔除宽泛/高风险条目并减去 adblock-merged.list 已覆盖部分
 # 由 scripts/filter_app_adblock.py 在每次同步时自动生成, 请勿手动编辑
-# DOMAIN: 171, DOMAIN-SUFFIX: 2251, DOMAIN-KEYWORD: 13
-# TOTAL: 2435
+# DOMAIN: 171, DOMAIN-SUFFIX: 2252, DOMAIN-KEYWORD: 13
+# TOTAL: 2436
 DOMAIN,180.76.76.200
 DOMAIN,2016.sina.cn
 DOMAIN,9ibbcq2d.sina.cn
@@ -755,6 +755,7 @@ DOMAIN-SUFFIX,adxlog-adnet.vivo.com.cn.dsa.dnsv1.com.cn
 DOMAIN-SUFFIX,adxst.vivo.com.cn
 DOMAIN-SUFFIX,affiliate.qianshouapp.cn
 DOMAIN-SUFFIX,afp.wasu.cn
+DOMAIN-SUFFIX,afpapi.alimama.com
 DOMAIN-SUFFIX,agoda.cn
 DOMAIN-SUFFIX,agt.p.360.cn
 DOMAIN-SUFFIX,ai-static.vivo.com.cn

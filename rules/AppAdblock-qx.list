@@ -1,6 +1,6 @@
 # NAME: App Adblock (Quantumult X)
 # 由 scripts/convert_app_adblock_qx.py 从 AppAdblock.list 自动生成, 请勿手动编辑
-# TOTAL: 2435
+# TOTAL: 2436
 host, 180.76.76.200, reject
 host, 2016.sina.cn, reject
 host, 9ibbcq2d.sina.cn, reject
@@ -751,6 +751,7 @@ host-suffix, adxlog-adnet.vivo.com.cn.dsa.dnsv1.com.cn, reject
 host-suffix, adxst.vivo.com.cn, reject
 host-suffix, affiliate.qianshouapp.cn, reject
 host-suffix, afp.wasu.cn, reject
+host-suffix, afpapi.alimama.com, reject
 host-suffix, agoda.cn, reject
 host-suffix, agt.p.360.cn, reject
 host-suffix, ai-static.vivo.com.cn, reject
