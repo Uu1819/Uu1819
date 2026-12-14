@@ -29,3 +29,49 @@ RULE-SET,https://raw.githubusercontent.com/Uu1819/Uu1819/main/rules/China.list,C
 - Surge 模块在 `modules/` 根目录 (`.sgmodule` + 共用 JS 脚本), 安装链接保持不变。
 - Loon 版在 `modules/loon/` (`.plugin`, 由 Surge 版转换, 脚本与 Surge 版共用同一份 JS)。
 - Quantumult X 版在 `modules/qx/` (目前只有微信读书 `weread.conf`)。
+
+### Paperclip 单独签到模块 (modules/paperclip/)
+
+MaYIHEI/paperclip 签到合集+Cookie 合集拆分, 每服务一个模块 (cron+抓取+MITM), 单独通知。`scripts/split_paperclip.py` 手动运行刷新, 不进小时同步。
+
+- AgentRouter 签到: `https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/paperclip/agentrouter.sgmodule`
+- 高德地图签到: `https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/paperclip/amap.sgmodule`
+- 百度网盘成长值签到: `https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/paperclip/baidunetdisk.sgmodule`
+- 北京华联签到: `https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/paperclip/bhg.sgmodule`
+- 扫描全能王抽奖: `https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/paperclip/camscanner.sgmodule`
+- 中国移动签到: `https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/paperclip/cmcc.sgmodule`
+- 追觅签到: `https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/paperclip/dreame.sgmodule`
+- 海底捞签到: `https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/paperclip/haidilao.sgmodule`
+- 哈啰签到: `https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/paperclip/hellobike.sgmodule`
+- 小黑盒签到: `https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/paperclip/heybox.sgmodule`
+- 惠省红包墙领券: `https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/paperclip/huisheng.sgmodule`
+- 爱康签到: `https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/paperclip/ikang.sgmodule`
+- 徕芬签到: `https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/paperclip/laifen.sgmodule`
+- 龙湖天街签到: `https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/paperclip/lhtj.sgmodule`
+- 龙湖天街 App 签到: `https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/paperclip/lhtj_app.sgmodule`
+- 灵狐灵购签到: `https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/paperclip/linghu.sgmodule`
+- 林里签到: `https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/paperclip/linli.sgmodule`
+- 龙德广场签到: `https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/paperclip/longde.sgmodule`
+- 米游社签到: `https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/paperclip/mihoyo.sgmodule`
+- 小米抽奖签到: `https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/paperclip/milottery.sgmodule`
+- 名创优品签到: `https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/paperclip/miniso.sgmodule`
+- 小米商城签到: `https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/paperclip/mishop.sgmodule`
+- 网易云签到: `https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/paperclip/netease.sgmodule`
+- 一点万象签到: `https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/paperclip/newmixc.sgmodule`
+- NodeSeek 签到: `https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/paperclip/nodeseek.sgmodule`
+- 123网盘社区签到: `https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/paperclip/pan1.sgmodule`
+- 泡泡玛特签到: `https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/paperclip/ppmt.sgmodule`
+- QQ 音乐: `https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/paperclip/qqmusic.sgmodule`
+- 顺丰速运签到: `https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/paperclip/sfexpress.sgmodule`
+- 网上国网签到: `https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/paperclip/sgcc.sgmodule`
+- 什么值得买签到: `https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/paperclip/smzdm.sgmodule`
+- 腾讯视频签到: `https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/paperclip/tenvideo.sgmodule`
+- 听听FM 签到: `https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/paperclip/tingtingfm.sgmodule`
+- 途虎养车签到: `https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/paperclip/tuhu.sgmodule`
+- 中国联通签到: `https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/paperclip/unicom.sgmodule`
+- 万达电影签到: `https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/paperclip/wanda.sgmodule`
+- 味多美签到: `https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/paperclip/wedome.sgmodule`
+- 微博超话签到: `https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/paperclip/weibotalk.sgmodule`
+- WPS 签到与福利: `https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/paperclip/wps.sgmodule`
+- 小米有品签到: `https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/paperclip/youpin.sgmodule`
+- 影视飓风签到: `https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/paperclip/youzan.sgmodule`

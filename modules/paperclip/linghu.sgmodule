@@ -1,0 +1,13 @@
+#!name=灵狐灵购签到
+#!desc=Paperclip 单独模块: 灵狐灵购签到。先打开对应 App/小程序抓 Cookie(通知获取成功), 之后按原时间自动签到, 单独通知。capture 改成 # 可关抓取与 MITM 解密(签到照常)。
+#!author=MaYIHEI (拆分: Uu1819)
+#!category=签到
+#!arguments=capture:""
+#!arguments-desc=capture: 空=抓取开; #=关抓取与 MITM 解密, 定时签到不受影响
+
+[Script]
+灵狐灵购签到 = type=cron,cronexp="33 8 * * *",timeout=120,script-path=https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/linghu/linghu.js,argument="merge=false"
+{{{capture}}}灵狐灵购签到 Cookie = type=http-request,pattern=^https:\/\/cn-yx-wxmall\.dreame\.tech\/main\/my\/info,requires-body=true,script-path=https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/linghu/linghu.js
+
+[MITM]
+{{{capture}}}hostname = %APPEND% cn-yx-wxmall.dreame.tech

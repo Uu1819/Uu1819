@@ -1,0 +1,13 @@
+#!name=小米有品签到
+#!desc=Paperclip 单独模块: 小米有品签到。先打开对应 App/小程序抓 Cookie(通知获取成功), 之后按原时间自动签到, 单独通知。capture 改成 # 可关抓取与 MITM 解密(签到照常)。
+#!author=MaYIHEI (拆分: Uu1819)
+#!category=签到
+#!arguments=capture:""
+#!arguments-desc=capture: 空=抓取开; #=关抓取与 MITM 解密, 定时签到不受影响
+
+[Script]
+小米有品签到 = type=cron,cronexp="5 9 * * *",timeout=120,script-path=https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/youpin/youpin.js,argument="merge=false"
+{{{capture}}}小米有品签到 Cookie = type=http-request,pattern=^https:\/\/m\.xiaomiyoupin\.com\/mtop\/act\/redPacketSign\/getActInfo,script-path=https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/youpin/youpin.js
+
+[MITM]
+{{{capture}}}hostname = %APPEND% m.xiaomiyoupin.com

@@ -1,0 +1,13 @@
+#!name=WPS 签到与福利
+#!desc=Paperclip 单独模块: WPS 签到与福利。先打开对应 App/小程序抓 Cookie(通知获取成功), 之后按原时间自动签到, 单独通知。capture 改成 # 可关抓取与 MITM 解密(签到照常)。
+#!author=MaYIHEI (拆分: Uu1819)
+#!category=签到
+#!arguments=capture:""
+#!arguments-desc=capture: 空=抓取开; #=关抓取与 MITM 解密, 定时签到不受影响
+
+[Script]
+WPS 签到与福利 = type=cron,cronexp="0 10 * * *",timeout=300,script-path=https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/wps/wps.js,argument="merge=false"
+{{{capture}}}WPS 签到与福利 Cookie = type=http-request,pattern=^https:\/\/personal-act\.wps\.cn\/activity-rubik\/activity\/page_info,script-path=https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/wps/wps.cookie.js
+
+[MITM]
+{{{capture}}}hostname = %APPEND% personal-act.wps.cn
