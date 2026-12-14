@@ -70,6 +70,7 @@ ADS_EXCLUDED_SUFFIXES = (
     "bilivideo.com", "hdslb.com", "byteimg.com", "pstatp.com",
     "weatherol.com.cn", "pandora.xiaomi.com", "fds.api.xiaomi.com",
     "fds-ssl.api.xiaomi.com", "cm.bilibili.com",  # PCDN.list 已有, 避免重复
+    "f.360.cn", "s.360.cn",  # 360 防骚扰号码库更新 s.mvconf.f.360.cn / p.s.360.cn (2026-12-14)
 )
 ADS_EXCLUDED_RE = re.compile(
     r"\.(gov|edu)\.cn$|appstore|appupdate|appupgrade|sysupgrade|goupdate"

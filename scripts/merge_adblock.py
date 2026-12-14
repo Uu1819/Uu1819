@@ -70,6 +70,10 @@ def main():
         suffixes.add(domain)
         added_tracker += 1
 
+    # 整段后缀误拦功能域, 剔除 (已知广告子域均有单独条目, 不受影响):
+    # s.360.cn -- 360 防骚扰号码库更新 p.s.360.cn (2026-12-14 真机确认被拒)
+    suffixes.discard("s.360.cn")
+
     if len(suffixes) < 150000:
         print(f"merge_adblock: suspicious suffix count {len(suffixes)}, aborting", file=sys.stderr)
         sys.exit(1)

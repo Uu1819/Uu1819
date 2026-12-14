@@ -3,8 +3,8 @@
 #          + xiaolei7172/ADS 国内相关增量 (.cn 与国内大厂品牌域, 功能域已筛),
 #          剔除宽泛/高风险条目并减去 adblock-merged.list 已覆盖部分
 # 由 scripts/filter_app_adblock.py 在每次同步时自动生成, 请勿手动编辑
-# DOMAIN: 171, DOMAIN-SUFFIX: 2252, DOMAIN-KEYWORD: 13
-# TOTAL: 2436
+# DOMAIN: 171, DOMAIN-SUFFIX: 2251, DOMAIN-KEYWORD: 13
+# TOTAL: 2435
 DOMAIN,180.76.76.200
 DOMAIN,2016.sina.cn
 DOMAIN,9ibbcq2d.sina.cn
@@ -1162,7 +1162,6 @@ DOMAIN-SUFFIX,extranet.c3.feedback.2ddfrkx42q.elb.xiaomi.com
 DOMAIN-SUFFIX,ez33.org.cn
 DOMAIN-SUFFIX,ez4.cn
 DOMAIN-SUFFIX,ezucods.cn
-DOMAIN-SUFFIX,f.360.cn
 DOMAIN-SUFFIX,f0p.cn
 DOMAIN-SUFFIX,f1a.cn
 DOMAIN-SUFFIX,f3q.cn

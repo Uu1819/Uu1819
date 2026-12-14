@@ -1,6 +1,6 @@
 # 去广告合并名单 (adrules + anti-AD + In-AppTracker)
 # 由 scripts/merge_adblock.py 在每次同步时自动生成, 请勿手动编辑
-# DOMAIN-SUFFIX: 242884 (含 In-AppTracker 独有 2179)
+# DOMAIN-SUFFIX: 242883 (含 In-AppTracker 独有 2179)
 # DOMAIN-WILDCARD: 413
 # DOMAIN-KEYWORD: 23
 DOMAIN-KEYWORD,admarvel
@@ -157893,7 +157893,6 @@ DOMAIN-SUFFIX,s.18ramp.com
 DOMAIN-SUFFIX,s.1nce.com
 DOMAIN-SUFFIX,s.1plusmovers.com
 DOMAIN-SUFFIX,s.23dsf.top
-DOMAIN-SUFFIX,s.360.cn
 DOMAIN-SUFFIX,s.3gncloud.com
 DOMAIN-SUFFIX,s.456jjh.cn
 DOMAIN-SUFFIX,s.5jjx.net

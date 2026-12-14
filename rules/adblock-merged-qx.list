@@ -2,8 +2,8 @@
 # 来源: adrules + anti-AD + In-AppTracker 合并去重 (与 Surge 版 adblock-merged.list 同源)
 # 由 scripts/convert_adblock_qx.py 在每次同步时自动生成, 请勿手动编辑
 # Surge 的 DOMAIN-WILDCARD 已按 QX 性能建议转换: 完整域名尾串转 host-suffix, 8 条; 固定尾串/固定头转 host-keyword, 12 条; 中间带 * 的动态前缀模式无法等价转换, 丢弃 393 条; 本文件不含 host-wildcard
-# host-suffix: 242891, host-keyword: 35, host: 0
-# TOTAL: 242926
+# host-suffix: 242890, host-keyword: 35, host: 0
+# TOTAL: 242925
 # QX 用法: [filter_remote] 里加一行:
 # https://raw.githubusercontent.com/Uu1819/Uu1819/main/rules/adblock-merged-qx.list, tag=去广告, force-policy=reject, enabled=true
 host-keyword, admarvel, reject
@@ -157503,7 +157503,6 @@ host-suffix, s.18ramp.com, reject
 host-suffix, s.1nce.com, reject
 host-suffix, s.1plusmovers.com, reject
 host-suffix, s.23dsf.top, reject
-host-suffix, s.360.cn, reject
 host-suffix, s.3gncloud.com, reject
 host-suffix, s.456jjh.cn, reject
 host-suffix, s.5jjx.net, reject
