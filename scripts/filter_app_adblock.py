@@ -47,7 +47,8 @@ EXCLUDED = {
     ("DOMAIN-KEYWORD", "tnc.snssdk"),
 }
 
-# AdUltraMax (yfamilys APP启动页去广告融合) 增量功能域剔除 (2026-12-14 筛选):
+# AdUltraMax (yfamilys APP启动页去广告融合, 源文件静态存仓库: yfamilys 拦
+# GitHub runner 拉取, 不进 sources.tsv 自动同步, 需手动更新) 增量功能域剔除:
 # 只对该源生效, 不动 Blockads 人工部分。含推送/支付/反欺诈/安全浏览/内容
 # CDN/地图与浏览器功能接口/整站主域等; 通用功能词根复用 ADS_EXCLUDED_*。
 ULTRA_EXCLUDED_SUFFIXES = (
