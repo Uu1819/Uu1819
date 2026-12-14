@@ -22,7 +22,8 @@ from collections import OrderedDict
 
 BASE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "rules")
 SOURCES = ["Blockads.source.sgmodule", "HongGuo.source.lpx",
-           "AdUltraMax.source.sgmodule"]
+           "AdUltraMax.source.sgmodule",
+           "MyBlockAds.source.lpx"]
 DOMAINSET_SOURCES = []  # Sukka reject 增量已于 2026-12-11 按用户要求移除
 # 静态补充清单 (人工筛选的 .cn 增量, 见文件头注释)
 EXTRA = os.path.join(os.path.dirname(os.path.abspath(__file__)),
@@ -45,6 +46,9 @@ EXCLUDED = {
     ("DOMAIN-SUFFIX", "zijieapi.com"),
     ("DOMAIN-KEYWORD", "be-pack"),
     ("DOMAIN-KEYWORD", "tnc.snssdk"),
+    ("DOMAIN-KEYWORD", "-ad."),
+    ("DOMAIN-KEYWORD", "-ads-"),
+    ("DOMAIN-KEYWORD", "adservice"),
 }
 
 # AdUltraMax (yfamilys APP启动页去广告融合, 源文件静态存仓库: yfamilys 拦
@@ -64,6 +68,10 @@ ULTRA_EXCLUDED_SUFFIXES = (
     "micloud.xiaomi.net", "browser.miui.com", "stun1.qvb.qcloud.com",
     "vali-ugc.cp31.ott.cibntv.net", "launch.apple.com", "qwapi.apple.com",
     "sinaalicdn.com", "cdn.soulapp.cn", "cdn.moji.com", "me.api.moji.com",
+    # MyBlockAds 功能域 (2026-12-14): DoH/银行/音乐/开放平台/整域
+    "dns.alidns.com", "mall.icbc.com.cn", "pageviewp.icbc.com.cn",
+    "music.y.qq.com", "open.kuaishou.com", "open.douyin.com",
+    "kuaishouzt.com", "msmp.abchina.com.cn", "adv.ccb.com",
 )
 ULTRA_EXCLUDED_RE = re.compile(
     r"safebrowsing|push-service|msg\.push|login\.push|sdk\.open\.talk"
@@ -164,7 +172,7 @@ def extract(path, groups):
             value = parts[1].lower().rstrip(".")
             if (kind, value) in EXCLUDED or value.endswith("skk.moe"):
                 continue
-            if os.path.basename(path).startswith("AdUltraMax"):
+            if os.path.basename(path).startswith(("AdUltraMax", "MyBlockAds")):
                 if value in DIRECT_EXCEPTIONS:
                     continue
                 if any(value == x or value.endswith("." + x)

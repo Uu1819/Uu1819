@@ -1,6 +1,7 @@
 # NAME: App Adblock (Quantumult X)
 # 由 scripts/convert_app_adblock_qx.py 从 AppAdblock.list 自动生成, 请勿手动编辑
-# TOTAL: 1491
+# TOTAL: 1519
+host, 1194c00001-0.m.ctrmi.cn, reject
 host, 180.76.76.200, reject
 host, 39d83s.com, reject
 host, 9ibbcq2d.sina.cn, reject
@@ -21,6 +22,7 @@ host, ad.k.21cn.com, reject
 host, ad.lovefree.cc, reject
 host, ad.myfriday.cn, reject
 host, ad.snailsleep.net, reject
+host, ad.tencentvideo.com, reject
 host, adash-evone.echargenet.com, reject
 host, adbehavior.wsa.ximalaya.com, reject
 host, adcdn.ccqyj.com, reject
@@ -30,7 +32,11 @@ host, admonitor.thepaper.cn, reject
 host, ads.aplusapi.pptv.com, reject
 host, ads.mojicdn.com, reject
 host, ads.yahoo.de, reject
+host, adsfilebssdlbig.tx.kugou.com, reject
+host, adsmartget.guangtuikeji.com, reject
+host, adstats.tencentvideo.com, reject
 host, adsys.nineton.cn, reject
+host, adttrackingprd.hwwt8.com, reject
 host, adv-adlog.variflight.com, reject
 host, adv-ads.variflight.com, reject
 host, advert.mafengwo.cn, reject
@@ -46,7 +52,9 @@ host, analytics.tuhu.com, reject
 host, api-ipv6.pinduoduo.com, reject
 host, api-ipv6.yangkeduo.com, reject
 host, api.c.uc.cn, reject
+host, api.edimob.com, reject
 host, api.iegadp.qq.com, reject
+host, api.zuihuimai.com, reject
 host, apidns-js.kwd.inkuai.com, reject
 host, apimall.qbb6.com, reject
 host, apis.alenable.com, reject
@@ -60,7 +68,9 @@ host, arms-retcode.aliyuncs.com, reject
 host, as.xiaojukeji.com, reject
 host, axxd.xmseeyouyima.com, reject
 host, business.msstatic.com, reject
+host, carlinaframh.com, reject
 host, cartoonapi.uc.cn, reject
+host, catdot.dianping.com, reject
 host, cd-1.pddpic.com, reject
 host, cdl-1.pddpic.com, reject
 host, cdl-p2.pddpic.com, reject
@@ -92,6 +102,7 @@ host, encounter.bz.mgtv.com, reject
 host, ep7.facebook.com, reject
 host, et.ykccn.com, reject
 host, f74f7f7765f8a2f6.ngaa.net.cn, reject
+host, fcard.api.moji.com, reject
 host, firebaseinappmessaging.googleapis.com, reject
 host, floor.bz.mgtv.com, reject
 host, game.wostore.cn, reject
@@ -130,6 +141,7 @@ host, l6urqh27.sina.cn, reject
 host, layer.bz.mgtv.com, reject
 host, lens.zhihu.com, reject
 host, lf-ad-ies.bytecdn.cn, reject
+host, lf-leads-fe-scm.bytecdn.com, reject
 host, lf-normal-gr-sourcecdn.bytegecko.com, reject
 host, lf-webcast-gr-sourcecdn.bytegecko.com, reject
 host, lf9-cdn-tos.bytegecko.com, reject
@@ -138,14 +150,18 @@ host, log3-applog.fqnovel.com, reject
 host, log5-applog.fqnovel.com, reject
 host, longlink.pinduoduo.com, reject
 host, longlink.yangkeduo.com, reject
+host, m.adyounger.com, reject
 host, ma.zijieapi.com, reject
 host, mc.tencentmusic.com, reject
+host, mcmn.api.moji.com, reject
+host, mcs.api.moji.com, reject
 host, mercury-gateway.ixiaochuan.cn, reject
 host, meta.pinduoduo.com, reject
 host, miniapp-ad.cdn.bcebos.com, reject
 host, minigame3-normal.zijieapi.com, reject
 host, minigame5-normal.zijieapi.com, reject
 host, mixern.sina.cn, reject
+host, mmqn.api.moji.com, reject
 host, mob.bz.mgtv.com, reject
 host, mon.toutiaocloud.com, reject
 host, mon.toutiaocloud.net, reject
@@ -183,6 +199,7 @@ host, rtlog3-applog.fqnovel.com, reject
 host, rtlog5-applog.fqnovel.com, reject
 host, rttrack.ddxq.mobi, reject
 host, safe.ucweb.com, reject
+host, scs.kakamobi.cn, reject
 host, sdk-log.partner.sm.cn, reject
 host, sdk.ad.sfys365.com, reject
 host, security.snssdk.com, reject
@@ -220,10 +237,12 @@ host, titan-ws.pinduoduo.com, reject
 host, titan.pinduoduo.com, reject
 host, titan.yangkeduo.com, reject
 host, tmeadquic.y.qq.com, reject
+host, tong.8888888888.bid, reject
 host, tongji.0571ai.cn, reject
 host, tpns.qq.com, reject
 host, trackapp.guahao.cn, reject
 host, trackercollect.ddxq.mobi, reject
+host, tracking.adx.xlqeai.com, reject
 host, ttnet-dig.feishu.cn, reject
 host, ttnet-doh.feishu.cn, reject
 host, ucdc-upaas.uc.cn, reject
@@ -231,14 +250,13 @@ host, ucdc.upaas.quark.cn, reject
 host, ug-sinfonlinea.bytedance.com, reject
 host, umessage-online-zb.uc.cn, reject
 host, union-httpdns.gslb.yy.com, reject
-host, ut.taobao.com, reject
 host, v6-novelapp.ixigua.com, reject
 host, vas.snssdk.com, reject
+host, vdo.api.moji.com, reject
 host, vip.bz.mgtv.com, reject
 host, voice-service.uc.cn, reject
 host, wallpaper-1258344696.file.myqcloud.com, reject
 host, webcast-open.douyin.com, reject
-host, webproxy-advp.iad-apple.com, reject
 host, webproxy-advp.iad-apple.com.akadns.net, reject
 host, wolong-dsp.sm.cn, reject
 host, wxsmsdy.video.qq.com, reject
@@ -476,6 +494,7 @@ host-suffix, ads.didiglobal.com, reject
 host-suffix, ads.doit.com.cn, reject
 host-suffix, ads.game.iqiyi.com, reject
 host-suffix, ads.huawei.com, reject
+host-suffix, ads.internal.unity3d.com, reject
 host-suffix, ads.iqoo.com, reject
 host-suffix, ads.jd.com, reject
 host-suffix, ads.kuaishouad.com, reject
@@ -636,6 +655,7 @@ host-suffix, agt.p.360.cn, reject
 host-suffix, aid.m.taobao.com, reject
 host-suffix, aidemsrv.com, reject
 host-suffix, airpushmarketing.s3.amazonaws.com, reject
+host-suffix, aishuttler.com, reject
 host-suffix, akn.safe.360.cn, reject
 host-suffix, alissl.ucdl.pp.uc.cn, reject
 host-suffix, aliunion.cn.yahoo.com, reject
@@ -895,7 +915,6 @@ host-suffix, gtglobal.intl.miui.com, reject
 host-suffix, gu.qlogo.cn, reject
 host-suffix, guang.lesports.com, reject
 host-suffix, guard-child-prd.vivo.com, reject
-host-suffix, h-adashx4bc.ut.taobao.com, reject
 host-suffix, h.safe.360.cn, reject
 host-suffix, halomobi.com, reject
 host-suffix, hao.uc.cn, reject
@@ -923,6 +942,7 @@ host-suffix, hzjizhun.com, reject
 host-suffix, i-lq.snssdk.com, reject
 host-suffix, i.sng.link, reject
 host-suffix, i.snssdk.com, reject
+host-suffix, iad-apple.com, reject
 host-suffix, iad0ssl.pcauto.com.cn, reject
 host-suffix, iad0ssl.pconline.com.cn, reject
 host-suffix, iaddata.com, reject
@@ -1354,6 +1374,8 @@ host-suffix, upl.baidu.com, reject
 host-suffix, upos-app.ximalaya.com, reject
 host-suffix, uss-pid.lenovomm.com, reject
 host-suffix, ut.ele.me, reject
+host-suffix, ut.taobao.com, reject
+host-suffix, v.smtcdns.com, reject
 host-suffix, v2.hunantv.com, reject
 host-suffix, v85968.cn, reject
 host-suffix, vas-lf-x.snssdk.com, reject
@@ -1365,6 +1387,7 @@ host-suffix, video.intl.xiaomi.com, reject
 host-suffix, vip-api.360game.360.cn, reject
 host-suffix, vip-gamec.kuaishou.com, reject
 host-suffix, vod-settings.bytedanceapi.com, reject
+host-suffix, vsdrwee.com, reject
 host-suffix, w.homes.yahoo.net, reject
 host-suffix, wallpaper.360.cn, reject
 host-suffix, wallpaper.apc.360.cn, reject
@@ -1413,8 +1436,10 @@ host-suffix, zhaozecheng.cn, reject
 host-suffix, zhwnlapi.etouch.cn, reject
 host-suffix, zlink.toutiao.com, reject
 host-suffix, zryydi.com, reject
+host-keyword, -ad, reject
 host-keyword, -ad-sign.byteimg.com, reject
 host-keyword, -ad.byteoversea.com, reject
+host-keyword, -adsystem.com, reject
 host-keyword, a.wkanx.com, reject
 host-keyword, a3.bytecdn.cn, reject
 host-keyword, ad-union-sdk, reject
@@ -1423,6 +1448,7 @@ host-keyword, adash.man.aliyuncs.com, reject
 host-keyword, adform, reject
 host-keyword, adm3.autoimg.cn, reject
 host-keyword, adproxy.autohome.com, reject
+host-keyword, ads.g.doubleclick, reject
 host-keyword, adservice.kugou.com, reject
 host-keyword, adsfilebssdlbig.ali.kugou.com, reject
 host-keyword, adshare.toutiao.com, reject
@@ -1469,7 +1495,9 @@ host-keyword, mpos-pic.helipay.com, reject
 host-keyword, nbcollect.kugou.com, reject
 host-keyword, nbcollectretry.kugou.com, reject
 host-keyword, ossp.voicecloud.cn, reject
+host-keyword, pangolin-dsp-toutiao, reject
 host-keyword, pangolin-sdk-toutiao, reject
+host-keyword, pangolin.snssdk.com, reject
 host-keyword, panplayable-toutiao, reject
 host-keyword, paradisestatic.vivo.com.cn, reject
 host-keyword, pc.suishenyun.net, reject

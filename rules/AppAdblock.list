@@ -3,8 +3,9 @@
 #          + xiaolei7172/ADS 国内相关增量 (.cn 与国内大厂品牌域, 功能域已筛),
 #          剔除宽泛/高风险条目并减去 adblock-merged.list 已覆盖部分
 # 由 scripts/filter_app_adblock.py 在每次同步时自动生成, 请勿手动编辑
-# DOMAIN: 250, DOMAIN-SUFFIX: 1162, DOMAIN-KEYWORD: 79
-# TOTAL: 1491
+# DOMAIN: 268, DOMAIN-SUFFIX: 1167, DOMAIN-KEYWORD: 84
+# TOTAL: 1519
+DOMAIN,1194c00001-0.m.ctrmi.cn
 DOMAIN,180.76.76.200
 DOMAIN,39d83s.com
 DOMAIN,9ibbcq2d.sina.cn
@@ -25,6 +26,7 @@ DOMAIN,ad.k.21cn.com
 DOMAIN,ad.lovefree.cc
 DOMAIN,ad.myfriday.cn
 DOMAIN,ad.snailsleep.net
+DOMAIN,ad.tencentvideo.com
 DOMAIN,adash-evone.echargenet.com
 DOMAIN,adbehavior.wsa.ximalaya.com
 DOMAIN,adcdn.ccqyj.com
@@ -34,7 +36,11 @@ DOMAIN,admonitor.thepaper.cn
 DOMAIN,ads.aplusapi.pptv.com
 DOMAIN,ads.mojicdn.com
 DOMAIN,ads.yahoo.de
+DOMAIN,adsfilebssdlbig.tx.kugou.com
+DOMAIN,adsmartget.guangtuikeji.com
+DOMAIN,adstats.tencentvideo.com
 DOMAIN,adsys.nineton.cn
+DOMAIN,adttrackingprd.hwwt8.com
 DOMAIN,adv-adlog.variflight.com
 DOMAIN,adv-ads.variflight.com
 DOMAIN,advert.mafengwo.cn
@@ -50,7 +56,9 @@ DOMAIN,analytics.tuhu.com
 DOMAIN,api-ipv6.pinduoduo.com
 DOMAIN,api-ipv6.yangkeduo.com
 DOMAIN,api.c.uc.cn
+DOMAIN,api.edimob.com
 DOMAIN,api.iegadp.qq.com
+DOMAIN,api.zuihuimai.com
 DOMAIN,apidns-js.kwd.inkuai.com
 DOMAIN,apimall.qbb6.com
 DOMAIN,apis.alenable.com
@@ -64,7 +72,9 @@ DOMAIN,arms-retcode.aliyuncs.com
 DOMAIN,as.xiaojukeji.com
 DOMAIN,axxd.xmseeyouyima.com
 DOMAIN,business.msstatic.com
+DOMAIN,carlinaframh.com
 DOMAIN,cartoonapi.uc.cn
+DOMAIN,catdot.dianping.com
 DOMAIN,cd-1.pddpic.com
 DOMAIN,cdl-1.pddpic.com
 DOMAIN,cdl-p2.pddpic.com
@@ -96,6 +106,7 @@ DOMAIN,encounter.bz.mgtv.com
 DOMAIN,ep7.facebook.com
 DOMAIN,et.ykccn.com
 DOMAIN,f74f7f7765f8a2f6.ngaa.net.cn
+DOMAIN,fcard.api.moji.com
 DOMAIN,firebaseinappmessaging.googleapis.com
 DOMAIN,floor.bz.mgtv.com
 DOMAIN,game.wostore.cn
@@ -134,6 +145,7 @@ DOMAIN,l6urqh27.sina.cn
 DOMAIN,layer.bz.mgtv.com
 DOMAIN,lens.zhihu.com
 DOMAIN,lf-ad-ies.bytecdn.cn
+DOMAIN,lf-leads-fe-scm.bytecdn.com
 DOMAIN,lf-normal-gr-sourcecdn.bytegecko.com
 DOMAIN,lf-webcast-gr-sourcecdn.bytegecko.com
 DOMAIN,lf9-cdn-tos.bytegecko.com
@@ -142,14 +154,18 @@ DOMAIN,log3-applog.fqnovel.com
 DOMAIN,log5-applog.fqnovel.com
 DOMAIN,longlink.pinduoduo.com
 DOMAIN,longlink.yangkeduo.com
+DOMAIN,m.adyounger.com
 DOMAIN,ma.zijieapi.com
 DOMAIN,mc.tencentmusic.com
+DOMAIN,mcmn.api.moji.com
+DOMAIN,mcs.api.moji.com
 DOMAIN,mercury-gateway.ixiaochuan.cn
 DOMAIN,meta.pinduoduo.com
 DOMAIN,miniapp-ad.cdn.bcebos.com
 DOMAIN,minigame3-normal.zijieapi.com
 DOMAIN,minigame5-normal.zijieapi.com
 DOMAIN,mixern.sina.cn
+DOMAIN,mmqn.api.moji.com
 DOMAIN,mob.bz.mgtv.com
 DOMAIN,mon.toutiaocloud.com
 DOMAIN,mon.toutiaocloud.net
@@ -187,6 +203,7 @@ DOMAIN,rtlog3-applog.fqnovel.com
 DOMAIN,rtlog5-applog.fqnovel.com
 DOMAIN,rttrack.ddxq.mobi
 DOMAIN,safe.ucweb.com
+DOMAIN,scs.kakamobi.cn
 DOMAIN,sdk-log.partner.sm.cn
 DOMAIN,sdk.ad.sfys365.com
 DOMAIN,security.snssdk.com
@@ -224,10 +241,12 @@ DOMAIN,titan-ws.pinduoduo.com
 DOMAIN,titan.pinduoduo.com
 DOMAIN,titan.yangkeduo.com
 DOMAIN,tmeadquic.y.qq.com
+DOMAIN,tong.8888888888.bid
 DOMAIN,tongji.0571ai.cn
 DOMAIN,tpns.qq.com
 DOMAIN,trackapp.guahao.cn
 DOMAIN,trackercollect.ddxq.mobi
+DOMAIN,tracking.adx.xlqeai.com
 DOMAIN,ttnet-dig.feishu.cn
 DOMAIN,ttnet-doh.feishu.cn
 DOMAIN,ucdc-upaas.uc.cn
@@ -235,14 +254,13 @@ DOMAIN,ucdc.upaas.quark.cn
 DOMAIN,ug-sinfonlinea.bytedance.com
 DOMAIN,umessage-online-zb.uc.cn
 DOMAIN,union-httpdns.gslb.yy.com
-DOMAIN,ut.taobao.com
 DOMAIN,v6-novelapp.ixigua.com
 DOMAIN,vas.snssdk.com
+DOMAIN,vdo.api.moji.com
 DOMAIN,vip.bz.mgtv.com
 DOMAIN,voice-service.uc.cn
 DOMAIN,wallpaper-1258344696.file.myqcloud.com
 DOMAIN,webcast-open.douyin.com
-DOMAIN,webproxy-advp.iad-apple.com
 DOMAIN,webproxy-advp.iad-apple.com.akadns.net
 DOMAIN,wolong-dsp.sm.cn
 DOMAIN,wxsmsdy.video.qq.com
@@ -480,6 +498,7 @@ DOMAIN-SUFFIX,ads.didiglobal.com
 DOMAIN-SUFFIX,ads.doit.com.cn
 DOMAIN-SUFFIX,ads.game.iqiyi.com
 DOMAIN-SUFFIX,ads.huawei.com
+DOMAIN-SUFFIX,ads.internal.unity3d.com
 DOMAIN-SUFFIX,ads.iqoo.com
 DOMAIN-SUFFIX,ads.jd.com
 DOMAIN-SUFFIX,ads.kuaishouad.com
@@ -640,6 +659,7 @@ DOMAIN-SUFFIX,agt.p.360.cn
 DOMAIN-SUFFIX,aid.m.taobao.com
 DOMAIN-SUFFIX,aidemsrv.com
 DOMAIN-SUFFIX,airpushmarketing.s3.amazonaws.com
+DOMAIN-SUFFIX,aishuttler.com
 DOMAIN-SUFFIX,akn.safe.360.cn
 DOMAIN-SUFFIX,alissl.ucdl.pp.uc.cn
 DOMAIN-SUFFIX,aliunion.cn.yahoo.com
@@ -899,7 +919,6 @@ DOMAIN-SUFFIX,gtglobal.intl.miui.com
 DOMAIN-SUFFIX,gu.qlogo.cn
 DOMAIN-SUFFIX,guang.lesports.com
 DOMAIN-SUFFIX,guard-child-prd.vivo.com
-DOMAIN-SUFFIX,h-adashx4bc.ut.taobao.com
 DOMAIN-SUFFIX,h.safe.360.cn
 DOMAIN-SUFFIX,halomobi.com
 DOMAIN-SUFFIX,hao.uc.cn
@@ -927,6 +946,7 @@ DOMAIN-SUFFIX,hzjizhun.com
 DOMAIN-SUFFIX,i-lq.snssdk.com
 DOMAIN-SUFFIX,i.sng.link
 DOMAIN-SUFFIX,i.snssdk.com
+DOMAIN-SUFFIX,iad-apple.com
 DOMAIN-SUFFIX,iad0ssl.pcauto.com.cn
 DOMAIN-SUFFIX,iad0ssl.pconline.com.cn
 DOMAIN-SUFFIX,iaddata.com
@@ -1358,6 +1378,8 @@ DOMAIN-SUFFIX,upl.baidu.com
 DOMAIN-SUFFIX,upos-app.ximalaya.com
 DOMAIN-SUFFIX,uss-pid.lenovomm.com
 DOMAIN-SUFFIX,ut.ele.me
+DOMAIN-SUFFIX,ut.taobao.com
+DOMAIN-SUFFIX,v.smtcdns.com
 DOMAIN-SUFFIX,v2.hunantv.com
 DOMAIN-SUFFIX,v85968.cn
 DOMAIN-SUFFIX,vas-lf-x.snssdk.com
@@ -1369,6 +1391,7 @@ DOMAIN-SUFFIX,video.intl.xiaomi.com
 DOMAIN-SUFFIX,vip-api.360game.360.cn
 DOMAIN-SUFFIX,vip-gamec.kuaishou.com
 DOMAIN-SUFFIX,vod-settings.bytedanceapi.com
+DOMAIN-SUFFIX,vsdrwee.com
 DOMAIN-SUFFIX,w.homes.yahoo.net
 DOMAIN-SUFFIX,wallpaper.360.cn
 DOMAIN-SUFFIX,wallpaper.apc.360.cn
@@ -1417,8 +1440,10 @@ DOMAIN-SUFFIX,zhaozecheng.cn
 DOMAIN-SUFFIX,zhwnlapi.etouch.cn
 DOMAIN-SUFFIX,zlink.toutiao.com
 DOMAIN-SUFFIX,zryydi.com
+DOMAIN-KEYWORD,-ad
 DOMAIN-KEYWORD,-ad-sign.byteimg.com
 DOMAIN-KEYWORD,-ad.byteoversea.com
+DOMAIN-KEYWORD,-adsystem.com
 DOMAIN-KEYWORD,a.wkanx.com
 DOMAIN-KEYWORD,a3.bytecdn.cn
 DOMAIN-KEYWORD,ad-union-sdk
@@ -1427,6 +1452,7 @@ DOMAIN-KEYWORD,adash.man.aliyuncs.com
 DOMAIN-KEYWORD,adform
 DOMAIN-KEYWORD,adm3.autoimg.cn
 DOMAIN-KEYWORD,adproxy.autohome.com
+DOMAIN-KEYWORD,ads.g.doubleclick
 DOMAIN-KEYWORD,adservice.kugou.com
 DOMAIN-KEYWORD,adsfilebssdlbig.ali.kugou.com
 DOMAIN-KEYWORD,adshare.toutiao.com
@@ -1473,7 +1499,9 @@ DOMAIN-KEYWORD,mpos-pic.helipay.com
 DOMAIN-KEYWORD,nbcollect.kugou.com
 DOMAIN-KEYWORD,nbcollectretry.kugou.com
 DOMAIN-KEYWORD,ossp.voicecloud.cn
+DOMAIN-KEYWORD,pangolin-dsp-toutiao
 DOMAIN-KEYWORD,pangolin-sdk-toutiao
+DOMAIN-KEYWORD,pangolin.snssdk.com
 DOMAIN-KEYWORD,panplayable-toutiao
 DOMAIN-KEYWORD,paradisestatic.vivo.com.cn
 DOMAIN-KEYWORD,pc.suishenyun.net
