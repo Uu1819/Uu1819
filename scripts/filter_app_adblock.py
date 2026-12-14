@@ -205,8 +205,8 @@ def extract_domainset(path, groups):
 def ads_domestic(domain):
     if domain in ADS_BRAND_SUFFIXES or domain == "umeng.cn":
         return False  # 品牌主域整域不拦, 只取其广告子域
-    if domain.endswith(".cn"):
-        return True
+    # 2026-12-14 折中: 不再整取 .cn 长尾 (约1400条含403整站垃圾域),
+    # 只留国内大厂品牌广告子域
     if any(domain == b or domain.endswith("." + b)
            for b in ADS_BRAND_SUFFIXES):
         return True
@@ -251,7 +251,7 @@ def extract_ads(groups):
             continue
         groups["DOMAIN-SUFFIX"].add(domain)
         kept += 1
-    if total < 200000 or kept < 1000:
+    if total < 200000 or kept < 300:
         print(f"filter_app_adblock: suspicious ADS counts total={total} "
               f"domestic={kept}, aborting", file=sys.stderr)
         sys.exit(1)
