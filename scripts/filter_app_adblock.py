@@ -21,7 +21,8 @@ import urllib.request
 from collections import OrderedDict
 
 BASE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "rules")
-SOURCES = ["Blockads.source.sgmodule", "HongGuo.source.lpx"]
+SOURCES = ["Blockads.source.sgmodule", "HongGuo.source.lpx",
+           "AdUltraMax.source.sgmodule"]
 DOMAINSET_SOURCES = []  # Sukka reject 增量已于 2026-12-11 按用户要求移除
 # 静态补充清单 (人工筛选的 .cn 增量, 见文件头注释)
 EXTRA = os.path.join(os.path.dirname(os.path.abspath(__file__)),
@@ -45,6 +46,28 @@ EXCLUDED = {
     ("DOMAIN-KEYWORD", "be-pack"),
     ("DOMAIN-KEYWORD", "tnc.snssdk"),
 }
+
+# AdUltraMax (yfamilys APP启动页去广告融合) 增量功能域剔除 (2026-12-14 筛选):
+# 只对该源生效, 不动 Blockads 人工部分。含推送/支付/反欺诈/安全浏览/内容
+# CDN/地图与浏览器功能接口/整站主域等; 通用功能词根复用 ADS_EXCLUDED_*。
+ULTRA_EXCLUDED_SUFFIXES = (
+    "safebrowsing.apple", "safebrowsing.googleapis.com", "temu.com",
+    "rumble.com", "iciba.com", "docer.com", "qiyukf.com",
+    "fonts.gstatic.cn", "page.amap.com", "apiinit.amap.com",
+    "lc.map.baidu.com", "open.ximalaya.com", "novelapp.ixigua.com",
+    "default.ixigua.com", "v.uc.cn", "api.open.uc.cn", "tysdk.95516.com",
+    "getui.com", "51y5.net", "biliapi.com", "biliapi.net",
+    "danmu.youku.com", "s3plus.meituan.net", "ossgw.alicdn.com",
+    "hudong.alicdn.com", "ynuf.alipay.com", "ynuf.aliapp.org",
+    "zconfig.alibabausercontent.com", "keplerapi.jd.com", "api.jr.mi.com",
+    "micloud.xiaomi.net", "browser.miui.com", "stun1.qvb.qcloud.com",
+    "vali-ugc.cp31.ott.cibntv.net", "launch.apple.com", "qwapi.apple.com",
+    "sinaalicdn.com", "cdn.soulapp.cn", "cdn.moji.com", "me.api.moji.com",
+)
+ULTRA_EXCLUDED_RE = re.compile(
+    r"safebrowsing|push-service|msg\.push|login\.push|sdk\.open\.talk"
+    r"|(^|\.)stun|danmu|micloud|browser\.miui"
+)
 
 ADS_URL = ("https://raw.githubusercontent.com/xiaolei7172/ADS/master/"
            "data/rules/surge.list")
@@ -140,6 +163,14 @@ def extract(path, groups):
             value = parts[1].lower().rstrip(".")
             if (kind, value) in EXCLUDED or value.endswith("skk.moe"):
                 continue
+            if os.path.basename(path).startswith("AdUltraMax"):
+                if value in DIRECT_EXCEPTIONS:
+                    continue
+                if any(value == x or value.endswith("." + x)
+                       for x in ADS_EXCLUDED_SUFFIXES + ULTRA_EXCLUDED_SUFFIXES):
+                    continue
+                if ADS_EXCLUDED_RE.search(value) or ULTRA_EXCLUDED_RE.search(value):
+                    continue
             groups[kind].add(value)
             count += 1
     return count
