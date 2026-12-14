@@ -141,4 +141,20 @@ else
   fail=1
 fi
 
+# Paperclip 单独模块拆分: 每 48 小时从上游重新拆分一次
+# (状态文件记录上次拆分时间; 未到 48h 的同步直接跳过)
+PC_STATE="scripts/.paperclip_split_last"
+pc_now=$(date +%s)
+pc_last=0
+[ -f "$PC_STATE" ] && pc_last=$(cat "$PC_STATE" 2>/dev/null || echo 0)
+if [ $((pc_now - pc_last)) -ge 172800 ]; then
+  if python3 scripts/split_paperclip.py > /dev/null; then
+    echo "$pc_now" > "$PC_STATE"
+    echo "split: paperclip modules (48h)"
+  else
+    echo "FAILED (kept local copy): paperclip split" >&2
+    fail=1
+  fi
+fi
+
 exit $fail
