@@ -3,8 +3,8 @@
 #          + xiaolei7172/ADS 国内相关增量 (.cn 与国内大厂品牌域, 功能域已筛),
 #          剔除宽泛/高风险条目并减去 adblock-merged.list 已覆盖部分
 # 由 scripts/filter_app_adblock.py 在每次同步时自动生成, 请勿手动编辑
-# DOMAIN: 231, DOMAIN-SUFFIX: 2481, DOMAIN-KEYWORD: 79
-# TOTAL: 2791
+# DOMAIN: 231, DOMAIN-SUFFIX: 2482, DOMAIN-KEYWORD: 79
+# TOTAL: 2792
 DOMAIN,180.76.76.200
 DOMAIN,39d83s.com
 DOMAIN,9ibbcq2d.sina.cn
@@ -2273,6 +2273,7 @@ DOMAIN-SUFFIX,soft.zhifeng-3.cn
 DOMAIN-SUFFIX,sogaha.cn
 DOMAIN-SUFFIX,songlaoban.cn
 DOMAIN-SUFFIX,soorbka.cn
+DOMAIN-SUFFIX,sooyun-hongkong.com.cn
 DOMAIN-SUFFIX,sooyun-yun.com.cn
 DOMAIN-SUFFIX,sortlink.xmnth.cn
 DOMAIN-SUFFIX,soul-ad.soulapp.cn
