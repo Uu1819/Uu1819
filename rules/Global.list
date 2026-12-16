@@ -2,11 +2,11 @@
 # AUTHOR: MultiClientProxyCore
 # REPO: https://github.com/Valiumlove/MultiClientProxyCore
 # SITE: https://lanxu-space.pages.dev
-# UPDATED: 2026-12-15 19:38:33
+# UPDATED: 2026-12-16 11:47:43
 # SOURCES: https://raw.githubusercontent.com/Hackl0us/SS-Rule-Snippet/master/Rulesets/Surge/Basic/foreign.list https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/proxy.txt https://raw.githubusercontent.com/sve1r/Rules-For-Quantumult-X/develop/Rules/Region/Global.list https://ruleset.skk.moe/List/domainset/cdn.conf https://ruleset.skk.moe/List/non_ip/apple_services.conf https://ruleset.skk.moe/List/non_ip/cdn.conf https://ruleset.skk.moe/List/non_ip/global.conf https://ruleset.skk.moe/List/non_ip/microsoft.conf
 # LICENSE: AGPL-3.0 / CC BY-NC-SA 4.0（声明冲突）; GPL-3.0; MIT; AGPL-3.0
 # DOMAIN: 1825
-# DOMAIN-SUFFIX: 22483
+# DOMAIN-SUFFIX: 22486
 # DOMAIN-KEYWORD: 44
 # DOMAIN-WILDCARD: 61
 # USER-AGENT: 2
@@ -21032,6 +21032,7 @@ DOMAIN-SUFFIX,timesofindia.indiatimes.com
 DOMAIN-SUFFIX,timestalks.com
 DOMAIN-SUFFIX,timeweb.cloud
 DOMAIN-SUFFIX,timeweb.com
+DOMAIN-SUFFIX,timeweb.org
 DOMAIN-SUFFIX,timeweb.tech
 DOMAIN-SUFFIX,timewebcloud.kz
 DOMAIN-SUFFIX,timi1.me
@@ -21457,6 +21458,7 @@ DOMAIN-SUFFIX,twapperkeeper.com
 DOMAIN-SUFFIX,twaud.io
 DOMAIN-SUFFIX,twavking.com
 DOMAIN-SUFFIX,twblogger.com
+DOMAIN-SUFFIX,twc1.net
 DOMAIN-SUFFIX,twcomix.com
 DOMAIN-SUFFIX,tweakadmin.com
 DOMAIN-SUFFIX,tweakfilms.com
@@ -23974,6 +23976,7 @@ DOMAIN-SUFFIX,youtooz.com
 DOMAIN-SUFFIX,youtrack.cloud
 DOMAIN-SUFFIX,youtrannytube.com
 DOMAIN-SUFFIX,youtube
+DOMAIN-SUFFIX,youtube-3rd-party.com
 DOMAIN-SUFFIX,youtube-nocookie.com
 DOMAIN-SUFFIX,youtube.ae
 DOMAIN-SUFFIX,youtube.al

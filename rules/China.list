@@ -2,7 +2,7 @@
 # AUTHOR: MultiClientProxyCore
 # REPO: https://github.com/Valiumlove/MultiClientProxyCore
 # SITE: https://lanxu-space.pages.dev
-# UPDATED: 2026-12-15 19:38:33
+# UPDATED: 2026-12-16 11:47:43
 # SOURCES: https://github.com/v2fly/domain-list-community https://raw.githubusercontent.com/GeQ1an/Rules/master/QuantumultX/Filter/Mainland.list https://raw.githubusercontent.com/Hackl0us/SS-Rule-Snippet/master/Rulesets/Surge/Basic/CN.list https://raw.githubusercontent.com/dler-io/Rules/main/Clash/Provider/Domestic.yaml https://raw.githubusercontent.com/sve1r/Rules-For-Quantumult-X/develop/Rules/Region/China.list https://ruleset.skk.moe/List/ip/china_ip.conf https://ruleset.skk.moe/List/ip/domestic.conf https://ruleset.skk.moe/List/non_ip/domestic.conf
 # LICENSE: MIT; 未声明许可证; AGPL-3.0 / CC BY-NC-SA 4.0（声明冲突）; AGPL-3.0
 # DOMAIN: 21
@@ -7096,7 +7096,7 @@ IP-CIDR,103.240.36.0/22,no-resolve
 IP-CIDR,103.240.84.0/22,no-resolve
 IP-CIDR,103.241.220.0/22,no-resolve
 IP-CIDR,103.241.95.0/24,no-resolve
-IP-CIDR,103.242.128.0/24,no-resolve
+IP-CIDR,103.242.128.0/23,no-resolve
 IP-CIDR,103.242.168.0/23,no-resolve
 IP-CIDR,103.242.172.0/22,no-resolve
 IP-CIDR,103.242.212.0/22,no-resolve
@@ -8956,6 +8956,7 @@ IP-CIDR,202.170.216.0/21,no-resolve
 IP-CIDR,202.173.14.0/23,no-resolve
 IP-CIDR,202.173.224.0/19,no-resolve
 IP-CIDR,202.173.8.0/22,no-resolve
+IP-CIDR,202.179.240.0/20,no-resolve
 IP-CIDR,202.181.120.0/21,no-resolve
 IP-CIDR,202.181.28.0/24,no-resolve
 IP-CIDR,202.189.16.0/21,no-resolve
@@ -10383,7 +10384,6 @@ IP-CIDR,59.111.24.0/22,no-resolve
 IP-CIDR,59.111.242.0/24,no-resolve
 IP-CIDR,59.111.244.0/24,no-resolve
 IP-CIDR,59.111.248.0/21,no-resolve
-IP-CIDR,59.111.32.0/24,no-resolve
 IP-CIDR,59.111.35.0/24,no-resolve
 IP-CIDR,59.111.40.0/21,no-resolve
 IP-CIDR,59.111.64.0/19,no-resolve
