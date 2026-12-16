@@ -1,0 +1,11 @@
+#!name=星星充电签到
+#!desc=每日 08:50 自动签到与任务。先打开星星充电小程序任意页面抓取授权(通知凭证已保存)。
+#!author=ZenmoFeiShi (Surge 适配: Uu1819)
+#!category=签到
+
+[Script]
+星星充电抓取 = type=http-request,pattern=^https:\/\/gateway\.(sccncdn\.com|starcharge\.com)\/apph5\/.*,requires-body=false,script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/xxcd_checkin.js
+星星充电签到 = type=cron,cronexp="50 8 * * *",timeout=300,wake-system=1,script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/xxcd_checkin.js
+
+[MITM]
+hostname = %APPEND% gateway.starcharge.com, gateway.sccncdn.com
