@@ -14,6 +14,7 @@ const UA =
   "leadeon/12.5.2/CMCCIT";
 const KEY_CRED = "cmcc_cred";
 const KEY_JWT = "cmcc_jwt";
+const KEY_COOKIE = "cmcc_cookie";
 
 function notify(title, body) {
   $notification.post(title, "", body);
@@ -48,6 +49,20 @@ function parseJSON(text) {
 // ---------------- 抓取票据 ----------------
 function capture() {
   try {
+    // 备用抓取: App 会话缓存时不走 appTokenLogin, 直接存签到页请求的会话 Cookie
+    if (/\/qwhdhub\/api\/mark\//.test($request.url)) {
+      const h = $request.headers || {};
+      const cookie = h.Cookie || h.cookie || "";
+      const m = cookie.match(/([A-Za-z0-9_]*SESSION_TOKEN)=([^;\s]+)/);
+      if (m) {
+        const val = `${m[1]}=${m[2]}`;
+        const old = $persistentStore.read(KEY_COOKIE);
+        $persistentStore.write(val, KEY_COOKIE);
+        if (old !== val) notify("中国移动签到", "获取会话 Cookie: 成功 (备用抓取)");
+      }
+      $done({});
+      return;
+    }
     const data = parseJSON($request.body || "");
     // token 为空是 jwt 续期请求 (含本脚本自己的), 不覆盖已存票据
     if (data && data.token) {
@@ -218,7 +233,8 @@ async function claimAwards(referer, cookie, statusData) {
 
 async function checkin() {
   const cred = parseJSON($persistentStore.read(KEY_CRED) || "");
-  if (!cred || !cred.token) {
+  const savedCookie = $persistentStore.read(KEY_COOKIE);
+  if ((!cred || !cred.token) && !savedCookie) {
     notify("中国移动签到", "尚未抓取票据, 请打开中国移动 App 进入「签到领流量」页面一次");
     return;
   }
@@ -230,13 +246,25 @@ async function checkin() {
 
   // 会话异常时重建重试一次 (与原脚本一致)
   let session, statusData;
-  for (let attempt = 1; attempt <= 2; attempt++) {
+  // 先试备用抓取的会话 Cookie, 失效再走票据兑换
+  if (savedCookie) {
     try {
-      session = await exchangeSession(cred);
+      session = { referer: ACT_URL, cookie: savedCookie };
       statusData = await queryStatus(session.referer, session.cookie);
-      break;
     } catch (e) {
-      if (attempt === 2) throw e;
+      session = null;
+    }
+  }
+  if (!session) {
+    if (!cred || !cred.token) throw new Error("会话 Cookie 已失效且无票据, 请打开签到页重新抓取");
+    for (let attempt = 1; attempt <= 2; attempt++) {
+      try {
+        session = await exchangeSession(cred);
+        statusData = await queryStatus(session.referer, session.cookie);
+        break;
+      } catch (e) {
+        if (attempt === 2) throw e;
+      }
     }
   }
   const { referer, cookie } = session;
