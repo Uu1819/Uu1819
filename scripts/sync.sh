@@ -157,4 +157,13 @@ if [ $((pc_now - pc_last)) -ge 172800 ]; then
   fi
 fi
 
+# QQ音乐合并模块: 每小时拉 ZenmoFeiShi 上游脚本重新套适配层,
+# 并按 Paperclip 拆分版 (48h 重拆) 重新生成合并模块
+if python3 scripts/merge_qqmusic.py; then
+  echo "merged: qqmusic module"
+else
+  echo "FAILED (kept local copy): qqmusic merge" >&2
+  fail=1
+fi
+
 exit $fail

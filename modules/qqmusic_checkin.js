@@ -1,6 +1,7 @@
 // QQ音乐签到与全部金币任务 (Surge/Loon 适配版)
-// 原脚本: ZenmoFeiShi/Qx qqmusic.js (2026-12-17), 业务逻辑原样保留,
+// 原脚本: ZenmoFeiShi/Qx qqmusic.js, 业务逻辑原样保留,
 // 仅加适配层把 QX API ($prefs/$notify/$task.fetch) 映射到 Surge/Loon。
+// 由 scripts/merge_qqmusic.py 随上游自动更新, 请勿手改。
 const $prefs = {
   valueForKey: k => $persistentStore.read(k),
   setValueForKey: (v, k) => $persistentStore.write(v, k),

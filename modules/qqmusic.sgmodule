@@ -1,12 +1,18 @@
-#!name=QQ音乐签到
-#!desc=签到与全部金币任务，每 5 分钟跑一轮。先打开 QQ 音乐金币签到页和视频任务页各一次抓取凭证与广告模板。
-#!author=ZenmoFeiShi (Surge 适配: Uu1819)
+#!name=QQ音乐签到(合并)
+#!desc=Paperclip 版(每日任务/定时金币/红包雨) + ZenmoFeiShi 版(全部金币任务, 每 5 分钟)。先打开金币签到页和视频任务页各一次抓取。capture 改成 # 可关 Paperclip 抓取。
+#!author=MaYIHEI + ZenmoFeiShi (合并/适配: Uu1819)
 #!category=签到
+#!arguments=capture:""
+#!arguments-desc=capture: 空=抓取开; #=关 Paperclip 抓取与 MITM, 定时签到不受影响
 
 [Script]
+QQ 音乐 每日任务 = type=cron,cronexp="30 7 * * *",timeout=120,script-path=https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/qqmusic/qqmusic.js,argument="merge=false"
+QQ 音乐 定时金币 = type=cron,cronexp="* 9-10 * * *",timeout=120,script-path=https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/qqmusic/qqmusic.js,argument="merge=false"
+QQ 音乐 红包雨 = type=cron,cronexp="5 0,8,12,16,20,22 * * *",timeout=120,script-path=https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/qqmusic/qqmusic.js,argument="merge=false"
+{{{capture}}}QQ 音乐 Cookie = type=http-request,pattern=^https:\/\/u6\.y\.qq\.com\/cgi-bin\/musics\.fcg\?.*(EveryDaySignLvzScore|GetSignInSummary),requires-body=true,script-path=https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/qqmusic/qqmusic.js
 QQ音乐抓取 = type=http-request,pattern=^https:\/\/u6\.y\.qq\.com\/cgi-bin\/musics\.fcg\?.*_webcgikey=(?:GetSignInSummary|TaskActDataReport).*,requires-body=true,script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/qqmusic_checkin.js
 QQ音乐广告模板 = type=http-request,pattern=^https:\/\/tmead\.y\.qq\.com\/maproxy\/getInfo,requires-body=true,script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/qqmusic_checkin.js
-QQ音乐任务 = type=cron,cronexp="*/5 * * * *",timeout=300,wake-system=1,script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/qqmusic_checkin.js
+QQ音乐金币任务 = type=cron,cronexp="*/5 * * * *",timeout=300,wake-system=1,script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/qqmusic_checkin.js
 
 [MITM]
 hostname = %APPEND% u6.y.qq.com, tmead.y.qq.com
