@@ -1,0 +1,12 @@
+#!name=QQ音乐签到
+#!desc=签到与全部金币任务，每 5 分钟跑一轮。先打开 QQ 音乐金币签到页和视频任务页各一次抓取凭证与广告模板。
+#!author=ZenmoFeiShi (Surge 适配: Uu1819)
+#!category=签到
+
+[Script]
+QQ音乐抓取 = type=http-request,pattern=^https:\/\/u6\.y\.qq\.com\/cgi-bin\/musics\.fcg\?.*_webcgikey=(?:GetSignInSummary|TaskActDataReport).*,requires-body=true,script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/qqmusic_checkin.js
+QQ音乐广告模板 = type=http-request,pattern=^https:\/\/tmead\.y\.qq\.com\/maproxy\/getInfo,requires-body=true,script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/qqmusic_checkin.js
+QQ音乐任务 = type=cron,cronexp="*/5 * * * *",timeout=300,wake-system=1,script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/qqmusic_checkin.js
+
+[MITM]
+hostname = %APPEND% u6.y.qq.com, tmead.y.qq.com
