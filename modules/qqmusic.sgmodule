@@ -3,7 +3,7 @@
 #!author=MaYIHEI + ZenmoFeiShi (合并/适配: Uu1819)
 #!category=签到
 #!arguments=capture:""
-#!arguments-desc=capture: 空=抓取开; #=关 Paperclip 抓取与 MITM, 定时签到不受影响
+#!arguments-desc=capture: 空=抓取开; #=只关 Paperclip 抓取 (ZenmoFeiShi 抓取与 MITM 域名仍保留), 定时签到不受影响
 
 [Script]
 QQ 音乐 每日任务 = type=cron,cronexp="30 7 * * *",timeout=120,script-path=https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/qqmusic/qqmusic.js,argument="merge=false"

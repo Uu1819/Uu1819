@@ -66,7 +66,7 @@ def main():
 #!author=MaYIHEI + ZenmoFeiShi (合并/适配: Uu1819)
 #!category=签到
 #!arguments=capture:""
-#!arguments-desc=capture: 空=抓取开; #=关 Paperclip 抓取与 MITM, 定时签到不受影响
+#!arguments-desc=capture: 空=抓取开; #=只关 Paperclip 抓取 (ZenmoFeiShi 抓取与 MITM 域名仍保留), 定时签到不受影响
 
 [Script]
 ''' + '\n'.join(pc_scripts + zenmo_surge) + '''
@@ -81,7 +81,7 @@ hostname = %APPEND% u6.y.qq.com, tmead.y.qq.com
         name = l2.split(' = ')[0]
         cron_m2 = re.search(r'cronexp="([^"]+)"', l2)
         pat_m = re.search(r'pattern=([^,]+(?:,[^=]+)*?),requires-body', l2)
-        path = re.search(r'script-path=(\S+)', l2).group(1)
+        path = re.search(r'script-path=([^,]+)', l2).group(1)
         arg = re.search(r'argument="([^"]+)"', l2)
         if cron_m2:
             loon_lines.append(f'cron "{cron_m2.group(1)}" script-path={path}, tag={name}, timeout=120' + (f', argument={arg.group(1)}' if arg else ''))
