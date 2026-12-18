@@ -2,18 +2,17 @@
 # AUTHOR: MultiClientProxyCore
 # REPO: https://github.com/Valiumlove/MultiClientProxyCore
 # SITE: https://lanxu-space.pages.dev
-# UPDATED: 2026-12-17 06:01:59
+# UPDATED: 2026-12-18 05:32:14
 # SOURCES: https://github.com/v2fly/domain-list-community https://raw.githubusercontent.com/GeQ1an/Rules/master/QuantumultX/Filter/Mainland.list https://raw.githubusercontent.com/Hackl0us/SS-Rule-Snippet/master/Rulesets/Surge/Basic/CN.list https://raw.githubusercontent.com/dler-io/Rules/main/Clash/Provider/Domestic.yaml https://raw.githubusercontent.com/sve1r/Rules-For-Quantumult-X/develop/Rules/Region/China.list https://ruleset.skk.moe/List/ip/china_ip.conf https://ruleset.skk.moe/List/ip/domestic.conf https://ruleset.skk.moe/List/non_ip/domestic.conf
 # LICENSE: MIT; 未声明许可证; AGPL-3.0 / CC BY-NC-SA 4.0（声明冲突）; AGPL-3.0
-# DOMAIN: 21
+# DOMAIN: 20
 # DOMAIN-SUFFIX: 6562
 # DOMAIN-KEYWORD: 10
 # DOMAIN-WILDCARD: 2
 # USER-AGENT: 31
-# IP-CIDR: 3863
+# IP-CIDR: 3862
 # IP-CIDR6: 4
 
-DOMAIN,7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe
 DOMAIN,api.blipsandchitz.me
 DOMAIN,client.amplifi.com
 DOMAIN,cn.download.nvidia.com
@@ -6736,9 +6735,8 @@ IP-CIDR,101.34.0.0/15,no-resolve
 IP-CIDR,101.36.128.0/17,no-resolve
 IP-CIDR,101.36.64.0/20,no-resolve
 IP-CIDR,101.37.0.0/16,no-resolve
-IP-CIDR,101.39.0.0/16,no-resolve
+IP-CIDR,101.39.224.0/20,no-resolve
 IP-CIDR,101.4.0.0/14,no-resolve
-IP-CIDR,101.40.0.0/16,no-resolve
 IP-CIDR,101.42.0.0/15,no-resolve
 IP-CIDR,101.49.148.0/23,no-resolve
 IP-CIDR,101.49.206.0/23,no-resolve
@@ -6773,6 +6771,7 @@ IP-CIDR,101.96.142.0/23,no-resolve
 IP-CIDR,101.96.144.0/20,no-resolve
 IP-CIDR,101.96.192.0/18,no-resolve
 IP-CIDR,102.141.200.0/24,no-resolve
+IP-CIDR,102.220.89.0/24,no-resolve
 IP-CIDR,102.220.90.0/24,no-resolve
 IP-CIDR,103.1.168.0/22,no-resolve
 IP-CIDR,103.1.20.0/22,no-resolve
@@ -9426,7 +9425,6 @@ IP-CIDR,211.153.0.0/16,no-resolve
 IP-CIDR,211.154.0.0/19,no-resolve
 IP-CIDR,211.154.128.0/17,no-resolve
 IP-CIDR,211.154.64.0/19,no-resolve
-IP-CIDR,211.155.128.0/19,no-resolve
 IP-CIDR,211.155.16.0/20,no-resolve
 IP-CIDR,211.155.160.0/20,no-resolve
 IP-CIDR,211.155.176.0/22,no-resolve
