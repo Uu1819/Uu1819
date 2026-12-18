@@ -1,0 +1,11 @@
+#!name=汤小嘟养成记
+#!desc=多账号状态监测+自动互动/收猪/开盲盒，每天07:00。打开汤小嘟小程序自动抓取账号。
+#!author=Xhy333 (Loon 适配: Uu1819)
+
+[Script]
+http-request ^https?:\/\/.*\/h5\/ script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/tangdaren_checkin.js, requires-body=true, tag=汤小嘟抓取
+http-response ^https?:\/\/.*\/h5\/ script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/tangdaren_checkin.js, requires-body=true, tag=汤小嘟抓取响应
+cron "0 7 * * *" script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/tangdaren_checkin.js, tag=汤小嘟任务, timeout=300
+
+[Mitm]
+hostname = *.weimobcloud.com, *.weimob.com, *.weimobwmc.com, weimobcloud.com, weimob.com

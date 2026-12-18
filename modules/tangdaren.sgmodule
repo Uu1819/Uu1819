@@ -1,0 +1,12 @@
+#!name=汤小嘟养成记
+#!desc=多账号状态监测+自动互动/收猪/开盲盒，每天07:00。打开汤小嘟小程序自动抓取账号。
+#!author=Xhy333 (Surge 适配: Uu1819)
+#!category=签到
+
+[Script]
+汤小嘟抓取 = type=http-request,pattern=^https?:\/\/.*\/h5\/,requires-body=true,script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/tangdaren_checkin.js
+汤小嘟抓取响应 = type=http-response,pattern=^https?:\/\/.*\/h5\/,requires-body=true,script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/tangdaren_checkin.js
+汤小嘟任务 = type=cron,cronexp="0 7 * * *",timeout=300,wake-system=1,script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/tangdaren_checkin.js
+
+[MITM]
+hostname = %APPEND% *.weimobcloud.com, *.weimob.com, *.weimobwmc.com, weimobcloud.com, weimob.com
