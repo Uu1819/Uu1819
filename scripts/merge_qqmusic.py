@@ -38,8 +38,8 @@ def main():
     # 抓取 pattern 从上游头注释提取
     pats = re.findall(r'^\^https:.*url script-request-body', src, re.M)
     pats = [p.replace(' url script-request-body', '') for p in pats]
-    if len(pats) != 2:
-        sys.exit(f'expected 2 capture patterns, got {len(pats)}')
+    if not pats:
+        sys.exit('no capture patterns found')
     cron_m = re.search(r'^\[task_local\]\n(\S+(?: \S+){4}) ', src, re.M)
     cron = cron_m.group(1) if cron_m else '*/5 * * * *'
     # QX cron 是 6 段(秒 分 时 日 月 周)或 5 段; Surge 用 5 段
@@ -57,10 +57,9 @@ def main():
         sys.exit('paperclip qqmusic module looks wrong')
 
     zenmo_surge = [
-        f'QQ音乐抓取 = type=http-request,pattern={pats[0]},requires-body=true,script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/qqmusic_checkin.js',
-        f'QQ音乐广告模板 = type=http-request,pattern={pats[1]},requires-body=true,script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/qqmusic_checkin.js',
-        f'QQ音乐金币任务 = type=cron,cronexp="{cron}",timeout=300,wake-system=1,script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/qqmusic_checkin.js',
-    ]
+        f'QQ音乐抓取{i+1 if len(pats)>1 else ""} = type=http-request,pattern={p},requires-body=true,script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/qqmusic_checkin.js'
+        for i, p in enumerate(pats)
+    ] + [f'QQ音乐金币任务 = type=cron,cronexp="{cron}",timeout=300,wake-system=1,script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/qqmusic_checkin.js']
     surge = f'''#!name=QQ音乐签到(合并)
 #!desc=Paperclip 版(每日任务/定时金币/红包雨) + ZenmoFeiShi 版(全部金币任务, 每 5 分钟)。先打开金币签到页和视频任务页各一次抓取。capture 改成 # 可关 Paperclip 抓取。
 #!author=MaYIHEI + ZenmoFeiShi (合并/适配: Uu1819)
@@ -88,10 +87,9 @@ hostname = %APPEND% u6.y.qq.com, tmead.y.qq.com
         elif pat_m:
             loon_lines.append(f'http-request {pat_m.group(1)} script-path={path}, requires-body=true, tag={name}')
     loon_lines += [
-        f'http-request {pats[0]} script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/qqmusic_checkin.js, requires-body=true, tag=QQ音乐抓取',
-        f'http-request {pats[1]} script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/qqmusic_checkin.js, requires-body=true, tag=QQ音乐广告模板',
-        f'cron "{cron}" script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/qqmusic_checkin.js, tag=QQ音乐金币任务, timeout=300',
-    ]
+        f'http-request {p} script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/qqmusic_checkin.js, requires-body=true, tag=QQ音乐抓取{i+1 if len(pats)>1 else ""}'
+        for i, p in enumerate(pats)
+    ] + [f'cron "{cron}" script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/qqmusic_checkin.js, tag=QQ音乐金币任务, timeout=300']
     loon = f'''#!name=QQ音乐签到(合并)
 #!desc=Paperclip 版(每日任务/定时金币/红包雨) + ZenmoFeiShi 版(全部金币任务, 每 5 分钟)。先打开金币签到页和视频任务页各一次抓取。
 #!author=MaYIHEI + ZenmoFeiShi (合并/适配: Uu1819)
