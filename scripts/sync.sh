@@ -184,4 +184,15 @@ else
   fail=1
 fi
 
+# 蛋蛋不语镜像: 每小时从上游拉脚本与规则集
+for pair in "https://raw.githubusercontent.com/mickeu/surge/main/Scripts/DanDan/dandanvip_unlock.js modules/dandan/dandanvip_unlock.js" "https://raw.githubusercontent.com/mickeu/surge/main/Rulesets/DanDan.list rules/DanDan.list"; do
+  set -- $pair
+  tmp="$(mktemp)"
+  if curl -fsSL --max-time 60 "$1" -o "$tmp" && [ -s "$tmp" ]; then
+    if ! cmp -s "$tmp" "$2" 2>/dev/null; then mv "$tmp" "$2"; echo "updated: $2"; else rm -f "$tmp"; fi
+  else
+    rm -f "$tmp"; echo "FAILED (kept local copy): $2" >&2; fail=1
+  fi
+done
+
 exit $fail
