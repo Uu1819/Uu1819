@@ -176,4 +176,12 @@ for f in kugou_vip kugou_cookie kugou_ad mediadownload; do
   fi
 done
 
+# 拼多多打卡脚本: 每小时随上游更新
+if python3 scripts/sync_pdddk.py; then
+  echo "synced: pdddk"
+else
+  echo "FAILED (kept local copy): pdddk" >&2
+  fail=1
+fi
+
 exit $fail
