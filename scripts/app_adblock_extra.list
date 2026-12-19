@@ -123,3 +123,15 @@ DOMAIN-SUFFIX,gdtqq.cn
 DOMAIN-SUFFIX,bytedanceengine.top
 # 阿里妈妈接口 (2026-12-14; 同族 afpeng/afpssp/afptrack 主名单已有, 唯缺此条)
 DOMAIN-SUFFIX,afpapi.alimama.com
+
+# 中国移动 App APM 埋点/开屏广告 (2026-12-19 用户提供, 实测主表与 AppAdblock 均未覆盖)
+DOMAIN-SUFFIX,cmicapm.com
+DOMAIN-SUFFIX,dc.cmicapm.com
+DOMAIN-SUFFIX,jiguang.coc.10086.cn
+DOMAIN-SUFFIX,uba.cmft.com.cn
+DOMAIN-SUFFIX,yxfk.market.chinamobile.com
+DOMAIN-SUFFIX,da.mmarket.com
+DOMAIN-SUFFIX,dfp.cmft.com.cn
+DOMAIN-SUFFIX,mtm.online-cmcc.cn
+DOMAIN,ad.mcloud.139.com
+DOMAIN-SUFFIX,bytegoofy.com

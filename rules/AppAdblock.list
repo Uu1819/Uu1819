@@ -3,8 +3,8 @@
 #          + xiaolei7172/ADS 国内相关增量 (.cn 与国内大厂品牌域, 功能域已筛),
 #          剔除宽泛/高风险条目并减去 adblock-merged.list 已覆盖部分
 # 由 scripts/filter_app_adblock.py 在每次同步时自动生成, 请勿手动编辑
-# DOMAIN: 218, DOMAIN-SUFFIX: 1094, DOMAIN-KEYWORD: 77
-# TOTAL: 1389
+# DOMAIN: 219, DOMAIN-SUFFIX: 1102, DOMAIN-KEYWORD: 77
+# TOTAL: 1398
 DOMAIN,1194c00001-0.m.ctrmi.cn
 DOMAIN,180.76.76.200
 DOMAIN,39d83s.com
@@ -21,6 +21,7 @@ DOMAIN,ad.21cn.com
 DOMAIN,ad.chelaile.net.cn
 DOMAIN,ad.k.21cn.com
 DOMAIN,ad.lovefree.cc
+DOMAIN,ad.mcloud.139.com
 DOMAIN,ad.myfriday.cn
 DOMAIN,ad.snailsleep.net
 DOMAIN,ad.tencentvideo.com
@@ -692,6 +693,7 @@ DOMAIN-SUFFIX,browser.gwdang.com
 DOMAIN-SUFFIX,bsb.baidu.com
 DOMAIN-SUFFIX,bscloudcdncmnet.inter.iqiyi.com
 DOMAIN-SUFFIX,bytedanceengine.top
+DOMAIN-SUFFIX,bytegoofy.com
 DOMAIN-SUFFIX,byteorge.com
 DOMAIN-SUFFIX,c.bxb.oupeng.com
 DOMAIN-SUFFIX,c.ssp.360.cn
@@ -722,6 +724,7 @@ DOMAIN-SUFFIX,cm.ad.gifshow.com
 DOMAIN-SUFFIX,cm.downloader.commercial.kuaishou.com
 DOMAIN-SUFFIX,cm.kwad.com
 DOMAIN-SUFFIX,cm.p4p.cn.yahoo.com
+DOMAIN-SUFFIX,cmicapm.com
 DOMAIN-SUFFIX,cmonitor.iqiyi.com
 DOMAIN-SUFFIX,cms.sec.miui.com
 DOMAIN-SUFFIX,conf.wsm.360.cn
@@ -745,6 +748,7 @@ DOMAIN-SUFFIX,d6.sina.com.cn
 DOMAIN-SUFFIX,d7.sina.com.cn
 DOMAIN-SUFFIX,d8.sina.com.cn
 DOMAIN-SUFFIX,d9.sina.com.cn
+DOMAIN-SUFFIX,da.mmarket.com
 DOMAIN-SUFFIX,daikuan.360.cn
 DOMAIN-SUFFIX,das.mobile.youku.com
 DOMAIN-SUFFIX,data-collector.soulapp.cn
@@ -757,6 +761,7 @@ DOMAIN-SUFFIX,datahub.zhihu.com
 DOMAIN-SUFFIX,dbba.cn
 DOMAIN-SUFFIX,dd.mgame.360.cn
 DOMAIN-SUFFIX,dev.api.zhuti.n.xiaomi.com
+DOMAIN-SUFFIX,dfp.cmft.com.cn
 DOMAIN-SUFFIX,dis.crieto.com
 DOMAIN-SUFFIX,dl.360safe.com
 DOMAIN-SUFFIX,dm-lq.toutiao.com
@@ -914,6 +919,7 @@ DOMAIN-SUFFIX,j.wan.liebao.cn
 DOMAIN-SUFFIX,j5s9b.cn
 DOMAIN-SUFFIX,jddebug.com
 DOMAIN-SUFFIX,jdqd.jd.com
+DOMAIN-SUFFIX,jiguang.coc.10086.cn
 DOMAIN-SUFFIX,jinrong.360.cn
 DOMAIN-SUFFIX,jmy-pic.baidu.com
 DOMAIN-SUFFIX,jr.if.iqiyi.com
@@ -1009,6 +1015,7 @@ DOMAIN-SUFFIX,mssdk3-normal.zijieapi.com
 DOMAIN-SUFFIX,mssdk5-normal-lf.zijieapi.com
 DOMAIN-SUFFIX,mssdk5-normal-lq.zijieapi.com
 DOMAIN-SUFFIX,mssdk5-normal.zijieapi.com
+DOMAIN-SUFFIX,mtm.online-cmcc.cn
 DOMAIN-SUFFIX,multi-az-ad.kuaishou.cn
 DOMAIN-SUFFIX,multi-az-ad.kuaishou.com
 DOMAIN-SUFFIX,mus-nettech.youku.com
@@ -1244,6 +1251,7 @@ DOMAIN-SUFFIX,ttayy.cn
 DOMAIN-SUFFIX,tuiguang.178.com
 DOMAIN-SUFFIX,tw13b093.sandai.net
 DOMAIN-SUFFIX,u3.ucweb.com
+DOMAIN-SUFFIX,uba.cmft.com.cn
 DOMAIN-SUFFIX,uc-track-ru.oneplus.com
 DOMAIN-SUFFIX,uczzd.cn
 DOMAIN-SUFFIX,ud.click.taobao.com
@@ -1313,6 +1321,7 @@ DOMAIN-SUFFIX,youshiad.cn
 DOMAIN-SUFFIX,youxi.baidu.com
 DOMAIN-SUFFIX,yunxinfw.com
 DOMAIN-SUFFIX,yx.lenovomm.com
+DOMAIN-SUFFIX,yxfk.market.chinamobile.com
 DOMAIN-SUFFIX,zhaozecheng.cn
 DOMAIN-SUFFIX,zhwnlapi.etouch.cn
 DOMAIN-SUFFIX,zlink.toutiao.com

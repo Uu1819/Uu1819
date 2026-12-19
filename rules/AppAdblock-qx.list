@@ -1,6 +1,6 @@
 # NAME: App Adblock (Quantumult X)
 # 由 scripts/convert_app_adblock_qx.py 从 AppAdblock.list 自动生成, 请勿手动编辑
-# TOTAL: 1389
+# TOTAL: 1398
 host, 1194c00001-0.m.ctrmi.cn, reject
 host, 180.76.76.200, reject
 host, 39d83s.com, reject
@@ -17,6 +17,7 @@ host, ad.21cn.com, reject
 host, ad.chelaile.net.cn, reject
 host, ad.k.21cn.com, reject
 host, ad.lovefree.cc, reject
+host, ad.mcloud.139.com, reject
 host, ad.myfriday.cn, reject
 host, ad.snailsleep.net, reject
 host, ad.tencentvideo.com, reject
@@ -688,6 +689,7 @@ host-suffix, browser.gwdang.com, reject
 host-suffix, bsb.baidu.com, reject
 host-suffix, bscloudcdncmnet.inter.iqiyi.com, reject
 host-suffix, bytedanceengine.top, reject
+host-suffix, bytegoofy.com, reject
 host-suffix, byteorge.com, reject
 host-suffix, c.bxb.oupeng.com, reject
 host-suffix, c.ssp.360.cn, reject
@@ -718,6 +720,7 @@ host-suffix, cm.ad.gifshow.com, reject
 host-suffix, cm.downloader.commercial.kuaishou.com, reject
 host-suffix, cm.kwad.com, reject
 host-suffix, cm.p4p.cn.yahoo.com, reject
+host-suffix, cmicapm.com, reject
 host-suffix, cmonitor.iqiyi.com, reject
 host-suffix, cms.sec.miui.com, reject
 host-suffix, conf.wsm.360.cn, reject
@@ -741,6 +744,7 @@ host-suffix, d6.sina.com.cn, reject
 host-suffix, d7.sina.com.cn, reject
 host-suffix, d8.sina.com.cn, reject
 host-suffix, d9.sina.com.cn, reject
+host-suffix, da.mmarket.com, reject
 host-suffix, daikuan.360.cn, reject
 host-suffix, das.mobile.youku.com, reject
 host-suffix, data-collector.soulapp.cn, reject
@@ -753,6 +757,7 @@ host-suffix, datahub.zhihu.com, reject
 host-suffix, dbba.cn, reject
 host-suffix, dd.mgame.360.cn, reject
 host-suffix, dev.api.zhuti.n.xiaomi.com, reject
+host-suffix, dfp.cmft.com.cn, reject
 host-suffix, dis.crieto.com, reject
 host-suffix, dl.360safe.com, reject
 host-suffix, dm-lq.toutiao.com, reject
@@ -910,6 +915,7 @@ host-suffix, j.wan.liebao.cn, reject
 host-suffix, j5s9b.cn, reject
 host-suffix, jddebug.com, reject
 host-suffix, jdqd.jd.com, reject
+host-suffix, jiguang.coc.10086.cn, reject
 host-suffix, jinrong.360.cn, reject
 host-suffix, jmy-pic.baidu.com, reject
 host-suffix, jr.if.iqiyi.com, reject
@@ -1005,6 +1011,7 @@ host-suffix, mssdk3-normal.zijieapi.com, reject
 host-suffix, mssdk5-normal-lf.zijieapi.com, reject
 host-suffix, mssdk5-normal-lq.zijieapi.com, reject
 host-suffix, mssdk5-normal.zijieapi.com, reject
+host-suffix, mtm.online-cmcc.cn, reject
 host-suffix, multi-az-ad.kuaishou.cn, reject
 host-suffix, multi-az-ad.kuaishou.com, reject
 host-suffix, mus-nettech.youku.com, reject
@@ -1240,6 +1247,7 @@ host-suffix, ttayy.cn, reject
 host-suffix, tuiguang.178.com, reject
 host-suffix, tw13b093.sandai.net, reject
 host-suffix, u3.ucweb.com, reject
+host-suffix, uba.cmft.com.cn, reject
 host-suffix, uc-track-ru.oneplus.com, reject
 host-suffix, uczzd.cn, reject
 host-suffix, ud.click.taobao.com, reject
@@ -1309,6 +1317,7 @@ host-suffix, youshiad.cn, reject
 host-suffix, youxi.baidu.com, reject
 host-suffix, yunxinfw.com, reject
 host-suffix, yx.lenovomm.com, reject
+host-suffix, yxfk.market.chinamobile.com, reject
 host-suffix, zhaozecheng.cn, reject
 host-suffix, zhwnlapi.etouch.cn, reject
 host-suffix, zlink.toutiao.com, reject
