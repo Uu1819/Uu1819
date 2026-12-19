@@ -1,0 +1,10 @@
+#!name=QQ音乐金币任务(ZenmoFeiShi)
+#!desc=每5分钟自动做金币任务。打开QQ音乐金币签到页抓取登录态。
+#!author=ZenmoFeiShi (Loon 适配: Uu1819)
+
+[Script]
+http-request ^https:\/\/u6\.y\.qq\.com\/cgi-bin\/musics\.fcg\?(?:[^&]*&)*_webcgikey=GetSignInSummary(?:_[A-Za-z0-9_]+)?(?:&|$) script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/qqmusic_checkin.js, requires-body=true, tag=QQ音乐抓取
+cron "*/5 * * * *" script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/qqmusic_checkin.js, tag=QQ音乐金币任务, timeout=300
+
+[Mitm]
+hostname = u6.y.qq.com
