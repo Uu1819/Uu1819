@@ -18,7 +18,7 @@ const $task = {
   })
 };
 
-const VERSION = '2.0.0';
+const VERSION = '2.0.1';
 const INTERVAL = 2000;
 const WINDOW_MS = 50000;
 const LOCK = 'qqmusic_qx_lock';
@@ -377,8 +377,8 @@ function sources() {
             Release:1, PageID:'18NtBy', PersonalityMode:1, FloorIDs:[id]
         },{ct:1,cv:200305,mesh:'DevopsCoinCenter3'});
     }
-    const modules = [['Z1NRf2o','ZGp4ja'],['1nsAQf','Z1jtHy7'],['BwSXf','Z2nBCLV'],['VdPm8','Z2nBCLV']];
-    modules.forEach(([act,id],i) => add('活动列表' + (i+1), act, 'music.activeCenter.ActTaskNewSvr', 'GetTaskModules', {actID:act,taskModuleIDs:[id]}));
+    const modules = [['定时宝箱','Z1NRf2o','ZGp4ja'],['音响力','1nsAQf','Z1jtHy7']];
+    modules.forEach(([label,act,id]) => add(label, act, 'music.activeCenter.ActTaskNewSvr', 'GetTaskModules', {actID:act,taskModuleIDs:[id]}));
     for (const method of ['EatMainPage','SleepMainPage']) add(method === 'EatMainPage' ? '吃饭页' : '睡觉页','GHs5y','music.actCenter.CoinsActiveSvr',method,{PageID:''});
     return list;
 }
@@ -548,9 +548,10 @@ function summarize(stats) {
     for (const [k,t] of stats.tasks) {
         const kind = stats.paid.has(k) ? 'done' : classify(t);
         if (tier(t)) {
-            const group = tiers.get(t._actID) || {progress:0,total:0};
-            group.progress = Math.max(group.progress, number(t.Progress) || 0);
-            group.total = Math.max(group.total, number(t.TargetNum) || 0);
+            const group = tiers.get(t._actID) || {progress:null,total:null};
+            const progress = number(t.Progress), target = number(t.TargetNum);
+            if (Number.isSafeInteger(progress) && progress >= 0 && (group.progress === null || progress > group.progress)) group.progress = progress;
+            if (Number.isSafeInteger(target) && target > 0 && (group.total === null || target > group.total)) group.total = target;
             tiers.set(t._actID,group);
             if (kind !== 'ready') continue;
         }
@@ -562,7 +563,11 @@ function summarize(stats) {
     if (stats.balance !== null) parts.push('余额 ' + stats.balance);
     if (stats.tasks.size) {
         parts.push('待完成 ' + counts.pending + ' · 待计时 ' + counts.timer + ' · 其他视频 ' + counts.video);
-        for (const g of tiers.values()) if (g.total) parts.push('累计视频 ' + g.progress + '/' + g.total);
+        if (!tiers.size) parts.push('累计视频 进度未知');
+        for (const g of tiers.values()) {
+            if (g.progress === null) parts.push('累计视频 进度未知' + (g.total === null ? '' : '（共 ' + g.total + ' 档）'));
+            else parts.push('累计视频 ' + g.progress + '/' + (g.total === null ? '未知' : g.total));
+        }
         qlog('状态', '已完成/已领（不含累计视频）' + counts.done + ' · 未开放或状态未知 ' + counts.inactive + ' · 已排除 ' + counts.excluded);
     }
     if (counts.ready) parts.push('留待下轮复查 ' + counts.ready + ' 项');

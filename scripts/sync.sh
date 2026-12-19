@@ -167,7 +167,7 @@ else
 fi
 
 # 酷狗概念版脚本镜像: 每小时从上游 gist 拉取 (混淆脚本原样镜像)
-for f in kugou_vip kugou_cookie kugou_ad mediadownload; do
+for f in kugou_vip kugou_cookie; do
   tmp="$(mktemp)"
   if curl -fsSL --max-time 60 "https://gist.githubusercontent.com/Alex0510/8b958bcf53ed1271e03bb5130b2206ec/raw/$f.js" -o "$tmp" && [ -s "$tmp" ]; then
     if ! cmp -s "$tmp" "modules/kugou/$f.js" 2>/dev/null; then mv "$tmp" "modules/kugou/$f.js"; echo "updated: kugou/$f.js"; else rm -f "$tmp"; fi
