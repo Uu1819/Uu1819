@@ -1,6 +1,6 @@
 # NAME: App Adblock (Quantumult X)
 # 由 scripts/convert_app_adblock_qx.py 从 AppAdblock.list 自动生成, 请勿手动编辑
-# TOTAL: 1397
+# TOTAL: 1401
 host, 1194c00001-0.m.ctrmi.cn, reject
 host, 180.76.76.200, reject
 host, 39d83s.com, reject
@@ -311,6 +311,7 @@ host-suffix, ad.weshineapp.com, reject
 host-suffix, ad.xiaohongshu.com, reject
 host-suffix, ad.xueqiu.com, reject
 host-suffix, ad.yunzhijia.com, reject
+host-suffix, ad.zhihu.com, reject
 host-suffix, ad_core.cctv.com, reject
 host-suffix, ad_m.cctv.com, reject
 host-suffix, adapi.adashx4yt.taobao.com, reject
@@ -348,7 +349,6 @@ host-suffix, adcache.kuaishougame.com, reject
 host-suffix, adcache.mi.qq.com, reject
 host-suffix, adcache.sina.com.cn, reject
 host-suffix, adchina.io, reject
-host-suffix, adclick.ad.zhihu.com, reject
 host-suffix, adclick.ads.vivo.com, reject
 host-suffix, adclick.g.doublecklick.net, reject
 host-suffix, adclick.iqoo.com, reject
@@ -527,6 +527,7 @@ host-suffix, ads8-normal-hl.zijieapi.com, reject
 host-suffix, ads8-normal.zijieapi.com, reject
 host-suffix, ads9-normal-lf.zijieapi.com, reject
 host-suffix, ads9-normal.zijieapi.com, reject
+host-suffix, adsclick.youku.com, reject
 host-suffix, adsdk.iqoo.com, reject
 host-suffix, adsdk.kuaishouad.com, reject
 host-suffix, adsdk.kuaishouapp.com, reject
@@ -655,6 +656,7 @@ host-suffix, app.migc.xiaomi.com, reject
 host-suffix, app.miui.com, reject
 host-suffix, app01.nodes.gslb.mi-idc.com, reject
 host-suffix, app02.nodes.gslb.mi-idc.com, reject
+host-suffix, applog.bytedance.net, reject
 host-suffix, apps.outfit7.com, reject
 host-suffix, apps2.outfit7.com, reject
 host-suffix, appsdk.com.cn, reject
@@ -1191,6 +1193,7 @@ host-suffix, t.collect.yinyuetai.com, reject
 host-suffix, t1.58cdn.com.cn, reject
 host-suffix, t2.58cdn.com.cn, reject
 host-suffix, t3.58cdn.com.cn, reject
+host-suffix, tad.tencent.com, reject
 host-suffix, tagtic.cn, reject
 host-suffix, taoquan.taobao.com, reject
 host-suffix, testit.miui.com, reject
@@ -1221,6 +1224,7 @@ host-suffix, tnc5-bjlgy.zijieapi.com, reject
 host-suffix, toots-a.akamaihd.net, reject
 host-suffix, tosv.boe.byted.org, reject
 host-suffix, tosv.byted.org, reject
+host-suffix, tosv.bytedance.com, reject
 host-suffix, total.xinmin.cn, reject
 host-suffix, tpns.tencent.com, reject
 host-suffix, track.toutiao.com, reject

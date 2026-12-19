@@ -3,8 +3,8 @@
 #          + xiaolei7172/ADS 国内相关增量 (.cn 与国内大厂品牌域, 功能域已筛),
 #          剔除宽泛/高风险条目并减去 adblock-merged.list 已覆盖部分
 # 由 scripts/filter_app_adblock.py 在每次同步时自动生成, 请勿手动编辑
-# DOMAIN: 219, DOMAIN-SUFFIX: 1101, DOMAIN-KEYWORD: 77
-# TOTAL: 1397
+# DOMAIN: 219, DOMAIN-SUFFIX: 1105, DOMAIN-KEYWORD: 77
+# TOTAL: 1401
 DOMAIN,1194c00001-0.m.ctrmi.cn
 DOMAIN,180.76.76.200
 DOMAIN,39d83s.com
@@ -315,6 +315,7 @@ DOMAIN-SUFFIX,ad.weshineapp.com
 DOMAIN-SUFFIX,ad.xiaohongshu.com
 DOMAIN-SUFFIX,ad.xueqiu.com
 DOMAIN-SUFFIX,ad.yunzhijia.com
+DOMAIN-SUFFIX,ad.zhihu.com
 DOMAIN-SUFFIX,ad_core.cctv.com
 DOMAIN-SUFFIX,ad_m.cctv.com
 DOMAIN-SUFFIX,adapi.adashx4yt.taobao.com
@@ -352,7 +353,6 @@ DOMAIN-SUFFIX,adcache.kuaishougame.com
 DOMAIN-SUFFIX,adcache.mi.qq.com
 DOMAIN-SUFFIX,adcache.sina.com.cn
 DOMAIN-SUFFIX,adchina.io
-DOMAIN-SUFFIX,adclick.ad.zhihu.com
 DOMAIN-SUFFIX,adclick.ads.vivo.com
 DOMAIN-SUFFIX,adclick.g.doublecklick.net
 DOMAIN-SUFFIX,adclick.iqoo.com
@@ -531,6 +531,7 @@ DOMAIN-SUFFIX,ads8-normal-hl.zijieapi.com
 DOMAIN-SUFFIX,ads8-normal.zijieapi.com
 DOMAIN-SUFFIX,ads9-normal-lf.zijieapi.com
 DOMAIN-SUFFIX,ads9-normal.zijieapi.com
+DOMAIN-SUFFIX,adsclick.youku.com
 DOMAIN-SUFFIX,adsdk.iqoo.com
 DOMAIN-SUFFIX,adsdk.kuaishouad.com
 DOMAIN-SUFFIX,adsdk.kuaishouapp.com
@@ -659,6 +660,7 @@ DOMAIN-SUFFIX,app.migc.xiaomi.com
 DOMAIN-SUFFIX,app.miui.com
 DOMAIN-SUFFIX,app01.nodes.gslb.mi-idc.com
 DOMAIN-SUFFIX,app02.nodes.gslb.mi-idc.com
+DOMAIN-SUFFIX,applog.bytedance.net
 DOMAIN-SUFFIX,apps.outfit7.com
 DOMAIN-SUFFIX,apps2.outfit7.com
 DOMAIN-SUFFIX,appsdk.com.cn
@@ -1195,6 +1197,7 @@ DOMAIN-SUFFIX,t.collect.yinyuetai.com
 DOMAIN-SUFFIX,t1.58cdn.com.cn
 DOMAIN-SUFFIX,t2.58cdn.com.cn
 DOMAIN-SUFFIX,t3.58cdn.com.cn
+DOMAIN-SUFFIX,tad.tencent.com
 DOMAIN-SUFFIX,tagtic.cn
 DOMAIN-SUFFIX,taoquan.taobao.com
 DOMAIN-SUFFIX,testit.miui.com
@@ -1225,6 +1228,7 @@ DOMAIN-SUFFIX,tnc5-bjlgy.zijieapi.com
 DOMAIN-SUFFIX,toots-a.akamaihd.net
 DOMAIN-SUFFIX,tosv.boe.byted.org
 DOMAIN-SUFFIX,tosv.byted.org
+DOMAIN-SUFFIX,tosv.bytedance.com
 DOMAIN-SUFFIX,total.xinmin.cn
 DOMAIN-SUFFIX,tpns.tencent.com
 DOMAIN-SUFFIX,track.toutiao.com
