@@ -3,8 +3,8 @@
 #          + xiaolei7172/ADS 国内相关增量 (.cn 与国内大厂品牌域, 功能域已筛),
 #          剔除宽泛/高风险条目并减去 adblock-merged.list 已覆盖部分
 # 由 scripts/filter_app_adblock.py 在每次同步时自动生成, 请勿手动编辑
-# DOMAIN: 219, DOMAIN-SUFFIX: 1102, DOMAIN-KEYWORD: 77
-# TOTAL: 1398
+# DOMAIN: 219, DOMAIN-SUFFIX: 1101, DOMAIN-KEYWORD: 77
+# TOTAL: 1397
 DOMAIN,1194c00001-0.m.ctrmi.cn
 DOMAIN,180.76.76.200
 DOMAIN,39d83s.com
@@ -693,7 +693,6 @@ DOMAIN-SUFFIX,browser.gwdang.com
 DOMAIN-SUFFIX,bsb.baidu.com
 DOMAIN-SUFFIX,bscloudcdncmnet.inter.iqiyi.com
 DOMAIN-SUFFIX,bytedanceengine.top
-DOMAIN-SUFFIX,bytegoofy.com
 DOMAIN-SUFFIX,byteorge.com
 DOMAIN-SUFFIX,c.bxb.oupeng.com
 DOMAIN-SUFFIX,c.ssp.360.cn
