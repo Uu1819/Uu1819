@@ -1,6 +1,6 @@
 # NAME: App Adblock (Quantumult X)
 # 由 scripts/convert_app_adblock_qx.py 从 AppAdblock.list 自动生成, 请勿手动编辑
-# TOTAL: 1401
+# TOTAL: 1397
 host, 1194c00001-0.m.ctrmi.cn, reject
 host, 180.76.76.200, reject
 host, 39d83s.com, reject
@@ -121,8 +121,6 @@ host, lf-normal-gr-sourcecdn.bytegecko.com, reject
 host, lf-webcast-gr-sourcecdn.bytegecko.com, reject
 host, lf9-cdn-tos.bytegecko.com, reject
 host, livewebbs2.msstatic.com, reject
-host, log3-applog.fqnovel.com, reject
-host, log5-applog.fqnovel.com, reject
 host, m.adyounger.com, reject
 host, ma.zijieapi.com, reject
 host, mall-dsp2.qinlinkeji.com, reject
@@ -165,8 +163,6 @@ host, richmanmain.jxedt.com, reject
 host, richmanrules.jxedt.com, reject
 host, rprain.bz.mgtv.com, reject
 host, rpt.hpplay.cn, reject
-host, rtlog3-applog.fqnovel.com, reject
-host, rtlog5-applog.fqnovel.com, reject
 host, rttrack.ddxq.mobi, reject
 host, s3plus.meituan.net, reject
 host, safe.ucweb.com, reject
