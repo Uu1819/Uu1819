@@ -5,7 +5,6 @@
 
 [Script]
 莱充抓取 = type=http-request,pattern=^https:\/\/saas\.laichon\.com\/api\/app\/.*,requires-body=false,script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/laichong_checkin.js
-莱充手动签到 = type=generic,script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/laichong_checkin.js
 莱充签到 = type=cron,cronexp="45 8 * * *",timeout=300,wake-system=1,script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/laichong_checkin.js
 
 [MITM]
