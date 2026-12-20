@@ -2,11 +2,11 @@
 # AUTHOR: MultiClientProxyCore
 # REPO: https://github.com/Valiumlove/MultiClientProxyCore
 # SITE: https://lanxu-space.pages.dev
-# UPDATED: 2026-12-19 05:23:58
+# UPDATED: 2026-12-20 05:13:39
 # SOURCES: https://raw.githubusercontent.com/Hackl0us/SS-Rule-Snippet/master/Rulesets/Surge/Basic/foreign.list https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/proxy.txt https://raw.githubusercontent.com/sve1r/Rules-For-Quantumult-X/develop/Rules/Region/Global.list https://ruleset.skk.moe/List/domainset/cdn.conf https://ruleset.skk.moe/List/non_ip/apple_services.conf https://ruleset.skk.moe/List/non_ip/cdn.conf https://ruleset.skk.moe/List/non_ip/global.conf https://ruleset.skk.moe/List/non_ip/microsoft.conf
 # LICENSE: AGPL-3.0 / CC BY-NC-SA 4.0（声明冲突）; GPL-3.0; MIT; AGPL-3.0
 # DOMAIN: 1826
-# DOMAIN-SUFFIX: 22526
+# DOMAIN-SUFFIX: 22537
 # DOMAIN-KEYWORD: 44
 # DOMAIN-WILDCARD: 61
 # USER-AGENT: 2
@@ -10832,6 +10832,7 @@ DOMAIN-SUFFIX,gopetition.com
 DOMAIN-SUFFIX,gopivotal.com
 DOMAIN-SUFFIX,gopivotal.net
 DOMAIN-SUFFIX,goporngate.com
+DOMAIN-SUFFIX,goqsystem.com
 DOMAIN-SUFFIX,goragay.com
 DOMAIN-SUFFIX,gordonmoore.com
 DOMAIN-SUFFIX,goreforum.com
@@ -14131,6 +14132,9 @@ DOMAIN-SUFFIX,lordofultima.com
 DOMAIN-SUFFIX,lostbetsgames.com
 DOMAIN-SUFFIX,lotcrap.com
 DOMAIN-SUFFIX,louisvuitton.com
+DOMAIN-SUFFIX,lovable.app
+DOMAIN-SUFFIX,lovable.dev
+DOMAIN-SUFFIX,lovableproject.com
 DOMAIN-SUFFIX,love4porn.com
 DOMAIN-SUFFIX,love6.tv
 DOMAIN-SUFFIX,love7.xyz
@@ -19402,6 +19406,7 @@ DOMAIN-SUFFIX,sh
 DOMAIN-SUFFIX,sh-xuxingda.com
 DOMAIN-SUFFIX,sh83.xyz
 DOMAIN-SUFFIX,shadbase.com
+DOMAIN-SUFFIX,shadcn.com
 DOMAIN-SUFFIX,shadeyouvpn.com
 DOMAIN-SUFFIX,shadowcomplex.com
 DOMAIN-SUFFIX,shadowlaunch.com
@@ -21458,6 +21463,7 @@ DOMAIN-SUFFIX,turbogvideos.com
 DOMAIN-SUFFIX,turbohide.com
 DOMAIN-SUFFIX,turboimg.net
 DOMAIN-SUFFIX,turbopages.org
+DOMAIN-SUFFIX,turborepo.dev
 DOMAIN-SUFFIX,turborepo.org
 DOMAIN-SUFFIX,turbotax.com
 DOMAIN-SUFFIX,turkeyblocks.org
@@ -21867,6 +21873,9 @@ DOMAIN-SUFFIX,uymaarip.com
 DOMAIN-SUFFIX,v-av.com
 DOMAIN-SUFFIX,v-cdn.net
 DOMAIN-SUFFIX,v.recipes
+DOMAIN-SUFFIX,v0.app
+DOMAIN-SUFFIX,v0.com
+DOMAIN-SUFFIX,v0.dev
 DOMAIN-SUFFIX,v2.help
 DOMAIN-SUFFIX,v2ex.co
 DOMAIN-SUFFIX,v2ex.com
@@ -21982,7 +21991,9 @@ DOMAIN-SUFFIX,veporn.com
 DOMAIN-SUFFIX,vepornhd.club
 DOMAIN-SUFFIX,veporno.net
 DOMAIN-SUFFIX,vercel-dns.com
+DOMAIN-SUFFIX,vercel-insights.com
 DOMAIN-SUFFIX,vercel-status.com
+DOMAIN-SUFFIX,vercel-storage.com
 DOMAIN-SUFFIX,vercel.app
 DOMAIN-SUFFIX,vercel.blog
 DOMAIN-SUFFIX,vercel.com

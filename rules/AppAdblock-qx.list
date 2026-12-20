@@ -1,6 +1,6 @@
 # NAME: App Adblock (Quantumult X)
 # 由 scripts/convert_app_adblock_qx.py 从 AppAdblock.list 自动生成, 请勿手动编辑
-# TOTAL: 1397
+# TOTAL: 1400
 host, 1194c00001-0.m.ctrmi.cn, reject
 host, 180.76.76.200, reject
 host, 39d83s.com, reject
@@ -246,9 +246,11 @@ host-suffix, activity.hybrid.xiaomi.com, reject
 host-suffix, acz.youku.com, reject
 host-suffix, ad-analysis.pconline.com.cn, reject
 host-suffix, ad-audit-provider.soulapp.cn, reject
+host-suffix, ad-brand-activity.soulapp.cn, reject
 host-suffix, ad-cdn.cctv.com, reject
 host-suffix, ad-cdn_core.cctv.com, reject
 host-suffix, ad-h5-cdn.soulapp.cn, reject
+host-suffix, ad-h5-fe.soulapp-inc.cn, reject
 host-suffix, ad-h5-station-cdn.soulapp.cn, reject
 host-suffix, ad-r-t.soulapp-inc.cn, reject
 host-suffix, ad-r.soulapp.cn, reject
@@ -1118,6 +1120,7 @@ host-suffix, sapi.sina.cn, reject
 host-suffix, scs-x.iqiyi.com, reject
 host-suffix, sdac.lenovomm.com, reject
 host-suffix, sdb.amazonaws.com, reject
+host-suffix, sdkconfig.ad.rus.xiaomi.com, reject
 host-suffix, sdkconfig.eu.xiaomi.com, reject
 host-suffix, sdkconfig.india.xiaomi.com, reject
 host-suffix, sdkconfig.intl.xiaomi.com, reject
