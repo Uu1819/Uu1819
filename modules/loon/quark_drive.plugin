@@ -1,0 +1,11 @@
+#!name=夸克网盘每日签到
+#!desc=每天09:10自动签到。打开夸克点一次签到存请求。
+#!author=Xiang-0925 (Loon 适配: Uu1819)
+#!category=签到
+
+[Script]
+http-request ^https:\/\/drive-member\.quark\.cn\/1\/clouddrive\/capacity\/growth\/sign script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/quark_drive_checkin.js, requires-body=true, tag=夸克网盘抓取
+cron "10 9 * * *" script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/quark_drive_checkin.js, tag=夸克网盘签到, timeout=60
+
+[MITM]
+hostname = drive-member.quark.cn
