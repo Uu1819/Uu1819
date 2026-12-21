@@ -1,8 +1,8 @@
 # NAME: AI (merged)
 # SOURCES: Valiumlove OpenAI.list + viewer12/OverseasAI.list + Valiumlove Gemini.list + Rabbit-Spec AIGC.list (filtered)
 # 由 scripts/merge_openai.py 在每次同步时自动生成, 请勿手动编辑
-# DOMAIN: 128, DOMAIN-SUFFIX: 482, DOMAIN-KEYWORD: 14, IP-CIDR: 5, IP-CIDR6: 3, IP-ASN: 4, PROCESS-NAME: 7
-# TOTAL: 643
+# DOMAIN: 128, DOMAIN-SUFFIX: 484, DOMAIN-KEYWORD: 14, IP-CIDR: 5, IP-CIDR6: 3, IP-ASN: 4, PROCESS-NAME: 7
+# TOTAL: 645
 DOMAIN,ai-gateway.vercel.sh
 DOMAIN,ai.developer.meta.com
 DOMAIN,ai.google.dev
@@ -402,7 +402,9 @@ DOMAIN-SUFFIX,llamameta.net
 DOMAIN-SUFFIX,lmarena.ai
 DOMAIN-SUFFIX,lmnt.com
 DOMAIN-SUFFIX,lmstudio.ai
+DOMAIN-SUFFIX,lovable.app
 DOMAIN-SUFFIX,lovable.dev
+DOMAIN-SUFFIX,lovableproject.com
 DOMAIN-SUFFIX,lovart.ai
 DOMAIN-SUFFIX,luma.ai
 DOMAIN-SUFFIX,lumalabs.ai
