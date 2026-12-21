@@ -1,0 +1,12 @@
+#!name=T3打车签到
+#!desc=每天09:18自动签到与福气任务。打开T3出行小程序自动获取CK。
+#!author=ZenmoFeiShi (Surge 适配: Uu1819)
+#!category=签到
+
+[Script]
+T3抓取 = type=http-request,pattern=^https:\/\/passenger\.t3go\.cn\/,requires-body=1,script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/t3_checkin.js
+T3抓取响应 = type=http-response,pattern=^https:\/\/passenger\.t3go\.cn\/cua-user-api-c\/api\/passenger\/v1\/wpn\/checkLogin,requires-body=1,script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/t3_checkin.js
+T3打车签到 = type=cron,cronexp="18 9 * * *",timeout=300,wake-system=1,script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/t3_checkin.js
+
+[MITM]
+hostname = %APPEND% passenger.t3go.cn
