@@ -142,6 +142,10 @@ async function lcFinishTask(auth, task, isVideo) {
             result = await lcApi(auth, "/task/complete", { period_id: current.id });
         } catch (e) {
             lastError = lcError(e);
+            if (isVideo && attempts < maxAttempts && /No route to host|timed out|timeout|connection|network|HTTP request to .* failed/i.test(lastError)) {
+                await lcSleep(10000);
+                continue;
+            }
             if (isVideo && (Number(e.code) === 500 || /HTTP 500/.test(lcError(e))) && attempts < maxAttempts) {
                 lastAt = Date.now();
                 continue;
