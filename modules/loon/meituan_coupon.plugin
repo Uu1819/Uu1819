@@ -1,0 +1,11 @@
+#!name=美团每日领券
+#!desc=每天08:30自动领券。首次手动领一次存请求。
+#!author=Nono (Loon 适配: Uu1819)
+#!category=签到
+
+[Script]
+http-request ^https:\/\/market\.waimai\.meituan\.com\/rights\/memberLevelRights\/drawCoupon script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/meituan_coupon_checkin.js, requires-body=true, tag=美团领券抓取
+cron "30 8 * * *" script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/meituan_coupon_checkin.js, tag=美团领券, timeout=60
+
+[MITM]
+hostname = market.waimai.meituan.com

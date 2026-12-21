@@ -1,0 +1,11 @@
+#!name=美团每日领券
+#!desc=每天08:30自动领券。首次手动领一次存请求。
+#!author=Nono (Surge 适配: Uu1819)
+#!category=签到
+
+[Script]
+美团领券抓取 = type=http-request,pattern=^https:\/\/market\.waimai\.meituan\.com\/rights\/memberLevelRights\/drawCoupon,requires-body=1,script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/meituan_coupon_checkin.js
+美团领券 = type=cron,cronexp="30 8 * * *",timeout=60,wake-system=1,script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/meituan_coupon_checkin.js
+
+[MITM]
+hostname = %APPEND% market.waimai.meituan.com
