@@ -186,4 +186,15 @@ fi
 
 # 蛋蛋不语: 上游 2026-12-20 转私库, 本地副本静态保留, 不再同步
 
+# Paperclip Loon 合集镜像: 每小时从上游拉两个 .lpx(不合并)
+for pair in "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/loon/paperclip-checkin/paperclip-checkin.lpx modules/loon/paperclip-checkin.lpx" "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/loon/paperclip-cookie/paperclip-cookie.lpx modules/loon/paperclip-cookie.lpx"; do
+  set -- $pair
+  tmp="$(mktemp)"
+  if curl -fsSL --max-time 60 "$1" -o "$tmp" && [ -s "$tmp" ]; then
+    if ! cmp -s "$tmp" "$2" 2>/dev/null; then mv "$tmp" "$2"; echo "updated: $2"; else rm -f "$tmp"; fi
+  else
+    rm -f "$tmp"; echo "FAILED (kept local copy): $2" >&2; fail=1
+  fi
+done
+
 exit $fail
