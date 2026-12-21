@@ -3,8 +3,8 @@
 #          + xiaolei7172/ADS 国内相关增量 (.cn 与国内大厂品牌域, 功能域已筛),
 #          剔除宽泛/高风险条目并减去 adblock-merged.list 已覆盖部分
 # 由 scripts/filter_app_adblock.py 在每次同步时自动生成, 请勿手动编辑
-# DOMAIN: 215, DOMAIN-SUFFIX: 1108, DOMAIN-KEYWORD: 77
-# TOTAL: 1400
+# DOMAIN: 215, DOMAIN-SUFFIX: 1099, DOMAIN-KEYWORD: 77
+# TOTAL: 1391
 DOMAIN,1194c00001-0.m.ctrmi.cn
 DOMAIN,180.76.76.200
 DOMAIN,39d83s.com
@@ -302,6 +302,7 @@ DOMAIN-SUFFIX,ad.pinduoduo.com
 DOMAIN-SUFFIX,ad.quickapp.hybrid.xiaomi.com
 DOMAIN-SUFFIX,ad.qznovelvod.com
 DOMAIN-SUFFIX,ad.rr.tv
+DOMAIN-SUFFIX,ad.rus.xiaomi.com
 DOMAIN-SUFFIX,ad.s.kuaishou.com
 DOMAIN-SUFFIX,ad.soulapp.cn
 DOMAIN-SUFFIX,ad.taobao.com
@@ -454,11 +455,10 @@ DOMAIN-SUFFIX,ads.taobao.com
 DOMAIN-SUFFIX,ads.tencent.com
 DOMAIN-SUFFIX,ads.xiaohongshu.com
 DOMAIN-SUFFIX,ads.zijieapi.com
-DOMAIN-SUFFIX,ads0-normal-hl.zijieapi.com
 DOMAIN-SUFFIX,ads0-normal-lq.zijieapi.com
-DOMAIN-SUFFIX,ads0-normal.zijieapi.com
 DOMAIN-SUFFIX,ads1-normal-lq.zijieapi.com
 DOMAIN-SUFFIX,ads10-normal-hl.zijieapi.com
+DOMAIN-SUFFIX,ads10-normal-lq.zijieapi.com
 DOMAIN-SUFFIX,ads10-normal.zijieapi.com
 DOMAIN-SUFFIX,ads11-normal-hl.zijieapi.com
 DOMAIN-SUFFIX,ads11-normal-lf.zijieapi.com
@@ -467,69 +467,63 @@ DOMAIN-SUFFIX,ads11-normal.zijieapi.com
 DOMAIN-SUFFIX,ads12-normal-hl.zijieapi.com
 DOMAIN-SUFFIX,ads12-normal-lf.zijieapi.com
 DOMAIN-SUFFIX,ads12-normal-lq.zijieapi.com
-DOMAIN-SUFFIX,ads12-normal.zijieapi.com
-DOMAIN-SUFFIX,ads13-normal-hl.zijieapi.com
 DOMAIN-SUFFIX,ads13-normal-lf.zijieapi.com
 DOMAIN-SUFFIX,ads13-normal-lq.zijieapi.com
+DOMAIN-SUFFIX,ads14-normal-hl.zijieapi.com
 DOMAIN-SUFFIX,ads14-normal-lf.zijieapi.com
-DOMAIN-SUFFIX,ads14-normal-lq.zijieapi.com
 DOMAIN-SUFFIX,ads14-normal.zijieapi.com
 DOMAIN-SUFFIX,ads15-normal-hl.zijieapi.com
-DOMAIN-SUFFIX,ads15-normal-lf.zijieapi.com
 DOMAIN-SUFFIX,ads15-normal-lq.zijieapi.com
+DOMAIN-SUFFIX,ads16-normal-hl.zijieapi.com
 DOMAIN-SUFFIX,ads16-normal-lf.zijieapi.com
-DOMAIN-SUFFIX,ads16-normal-lq.zijieapi.com
+DOMAIN-SUFFIX,ads17-normal-hl.zijieapi.com
 DOMAIN-SUFFIX,ads17-normal-lq.zijieapi.com
 DOMAIN-SUFFIX,ads17-normal.zijieapi.com
+DOMAIN-SUFFIX,ads18-normal-lf.zijieapi.com
 DOMAIN-SUFFIX,ads19-normal-lf.zijieapi.com
 DOMAIN-SUFFIX,ads19-normal-lq.zijieapi.com
-DOMAIN-SUFFIX,ads2-normal-hl.zijieapi.com
 DOMAIN-SUFFIX,ads2-normal-lf.zijieapi.com
 DOMAIN-SUFFIX,ads2-normal-lq.zijieapi.com
 DOMAIN-SUFFIX,ads2-normal.zijieapi.com
-DOMAIN-SUFFIX,ads20-normal-lf.zijieapi.com
-DOMAIN-SUFFIX,ads20-normal-lq.zijieapi.com
 DOMAIN-SUFFIX,ads21-normal-hl.zijieapi.com
 DOMAIN-SUFFIX,ads21-normal-lf.zijieapi.com
-DOMAIN-SUFFIX,ads21-normal-lq.zijieapi.com
 DOMAIN-SUFFIX,ads21-normal.zijieapi.com
 DOMAIN-SUFFIX,ads22-normal-hl.zijieapi.com
 DOMAIN-SUFFIX,ads22-normal-lf.zijieapi.com
+DOMAIN-SUFFIX,ads22-normal-lq.zijieapi.com
 DOMAIN-SUFFIX,ads22-normal.zijieapi.com
-DOMAIN-SUFFIX,ads23-normal-hl.zijieapi.com
 DOMAIN-SUFFIX,ads23-normal-lf.zijieapi.com
-DOMAIN-SUFFIX,ads23-normal.zijieapi.com
+DOMAIN-SUFFIX,ads23-normal-lq.zijieapi.com
 DOMAIN-SUFFIX,ads24-normal-hl.zijieapi.com
 DOMAIN-SUFFIX,ads24-normal-lf.zijieapi.com
+DOMAIN-SUFFIX,ads24-normal-lq.zijieapi.com
+DOMAIN-SUFFIX,ads24-normal.zijieapi.com
 DOMAIN-SUFFIX,ads25-normal-hl.zijieapi.com
-DOMAIN-SUFFIX,ads25-normal-lq.zijieapi.com
 DOMAIN-SUFFIX,ads25-normal.zijieapi.com
 DOMAIN-SUFFIX,ads26-normal-hl.zijieapi.com
 DOMAIN-SUFFIX,ads26-normal-lf.zijieapi.com
 DOMAIN-SUFFIX,ads26-normal.zijieapi.com
-DOMAIN-SUFFIX,ads27-normal-hl.zijieapi.com
 DOMAIN-SUFFIX,ads27-normal-lf.zijieapi.com
-DOMAIN-SUFFIX,ads27-normal.zijieapi.com
+DOMAIN-SUFFIX,ads27-normal-lq.zijieapi.com
 DOMAIN-SUFFIX,ads28-normal-hl.zijieapi.com
 DOMAIN-SUFFIX,ads28-normal.zijieapi.com
+DOMAIN-SUFFIX,ads29-normal-hl.zijieapi.com
 DOMAIN-SUFFIX,ads29-normal-lf.zijieapi.com
 DOMAIN-SUFFIX,ads30-normal-hl.zijieapi.com
 DOMAIN-SUFFIX,ads30-normal-lf.zijieapi.com
 DOMAIN-SUFFIX,ads30-normal-lq.zijieapi.com
 DOMAIN-SUFFIX,ads30-normal.zijieapi.com
 DOMAIN-SUFFIX,ads31-normal-lq.zijieapi.com
-DOMAIN-SUFFIX,ads31-normal.zijieapi.com
+DOMAIN-SUFFIX,ads4-normal-lf.zijieapi.com
 DOMAIN-SUFFIX,ads4-normal-lq.zijieapi.com
 DOMAIN-SUFFIX,ads6-normal-hl.zijieapi.com
-DOMAIN-SUFFIX,ads6-normal-lf.zijieapi.com
+DOMAIN-SUFFIX,ads6-normal.zijieapi.com
 DOMAIN-SUFFIX,ads7-normal-hl.zijieapi.com
 DOMAIN-SUFFIX,ads7-normal-lf.zijieapi.com
 DOMAIN-SUFFIX,ads7-normal.zijieapi.com
-DOMAIN-SUFFIX,ads8-normal-hl.zijieapi.com
 DOMAIN-SUFFIX,ads8-normal.zijieapi.com
 DOMAIN-SUFFIX,ads9-normal-lf.zijieapi.com
 DOMAIN-SUFFIX,ads9-normal.zijieapi.com
-DOMAIN-SUFFIX,adsclick.youku.com
 DOMAIN-SUFFIX,adsdk.iqoo.com
 DOMAIN-SUFFIX,adsdk.kuaishouad.com
 DOMAIN-SUFFIX,adsdk.kuaishouapp.com
@@ -620,10 +614,8 @@ DOMAIN-SUFFIX,analytics.db.miui.com
 DOMAIN-SUFFIX,android-lrcresource.wps.cn
 DOMAIN-SUFFIX,anydeskchina.cn
 DOMAIN-SUFFIX,api-flow.flyme.cn
-DOMAIN-SUFFIX,api-ipv4.browser.miui.com
 DOMAIN-SUFFIX,api-rec.stellar.intl.miui.com
 DOMAIN-SUFFIX,api-t.iqiyi.com
-DOMAIN-SUFFIX,api-ucc.soulapp.cn
 DOMAIN-SUFFIX,api-yuedu.iqiyi.com
 DOMAIN-SUFFIX,api.accelerator.intl.miui.com
 DOMAIN-SUFFIX,api.ads.xiaomi.com
@@ -690,13 +682,13 @@ DOMAIN-SUFFIX,bizhi.360.cn
 DOMAIN-SUFFIX,blaaaa12.googlecode.com
 DOMAIN-SUFFIX,broker.tips2.gz.tencent.com
 DOMAIN-SUFFIX,browser.gwdang.com
+DOMAIN-SUFFIX,browser.miui.com
 DOMAIN-SUFFIX,bsb.baidu.com
 DOMAIN-SUFFIX,bscloudcdncmnet.inter.iqiyi.com
 DOMAIN-SUFFIX,bytedanceengine.top
 DOMAIN-SUFFIX,byteorge.com
 DOMAIN-SUFFIX,c.bxb.oupeng.com
 DOMAIN-SUFFIX,c.ssp.360.cn
-DOMAIN-SUFFIX,c3-cache.browser.miui.com
 DOMAIN-SUFFIX,calopenupdate.comm.miui.com
 DOMAIN-SUFFIX,campaigncdn.m.taobao.com
 DOMAIN-SUFFIX,cc2.sys.miui.com
@@ -741,6 +733,7 @@ DOMAIN-SUFFIX,creport.start.qq.com
 DOMAIN-SUFFIX,cse.avlyun.sec.miui.com
 DOMAIN-SUFFIX,current.sina.com.cn
 DOMAIN-SUFFIX,d.meituan.net
+DOMAIN-SUFFIX,d.xiaomi.com
 DOMAIN-SUFFIX,d0.sina.com.cn
 DOMAIN-SUFFIX,d00.sina.com.cn
 DOMAIN-SUFFIX,d6.sina.com.cn
@@ -898,7 +891,6 @@ DOMAIN-SUFFIX,imgsa.baidu.com
 DOMAIN-SUFFIX,impservicetest.dictapp.youdao.com
 DOMAIN-SUFFIX,in-protect-dev.sec.intl.miui.com
 DOMAIN-SUFFIX,india.miui.com
-DOMAIN-SUFFIX,info.analysis.kp.sec.miui.com
 DOMAIN-SUFFIX,info.sec.miui.com
 DOMAIN-SUFFIX,inhousedsp.com
 DOMAIN-SUFFIX,innoads.cn
@@ -910,7 +902,7 @@ DOMAIN-SUFFIX,int.dpool.sina.com.cn
 DOMAIN-SUFFIX,integralwall.baidu.com
 DOMAIN-SUFFIX,interface.bilibili.com
 DOMAIN-SUFFIX,intl.up.w.xk.miui.com
-DOMAIN-SUFFIX,intl.waptest.taobao.com
+DOMAIN-SUFFIX,intl.wapa.taobao.com
 DOMAIN-SUFFIX,ip-geo.iqiyi.com
 DOMAIN-SUFFIX,iqid.iqiyi.com
 DOMAIN-SUFFIX,ivy.pchouse.com.cn
@@ -965,6 +957,7 @@ DOMAIN-SUFFIX,mapp.360.cn
 DOMAIN-SUFFIX,master.wap.dphub.sandai.net
 DOMAIN-SUFFIX,mbdapp.iqiyi.com
 DOMAIN-SUFFIX,mbrowser.news.so.com
+DOMAIN-SUFFIX,mcc.miui.com
 DOMAIN-SUFFIX,media-service-source.soulapp.cn
 DOMAIN-SUFFIX,media-service.soulapp.cn
 DOMAIN-SUFFIX,meipian7.cn
@@ -1124,7 +1117,6 @@ DOMAIN-SUFFIX,sapi.sina.cn
 DOMAIN-SUFFIX,scs-x.iqiyi.com
 DOMAIN-SUFFIX,sdac.lenovomm.com
 DOMAIN-SUFFIX,sdb.amazonaws.com
-DOMAIN-SUFFIX,sdkconfig.ad.rus.xiaomi.com
 DOMAIN-SUFFIX,sdkconfig.eu.xiaomi.com
 DOMAIN-SUFFIX,sdkconfig.india.xiaomi.com
 DOMAIN-SUFFIX,sdkconfig.intl.xiaomi.com
@@ -1185,11 +1177,11 @@ DOMAIN-SUFFIX,stat.gamedl.qq.com
 DOMAIN-SUFFIX,stat.miui.com
 DOMAIN-SUFFIX,stat.nearme.com.cn
 DOMAIN-SUFFIX,stat.www.xiaomi.com
+DOMAIN-SUFFIX,stat.zhidahao.baidu.com
 DOMAIN-SUFFIX,static-d.iqiyi.com
 DOMAIN-SUFFIX,static-xl9-ssl.xunlei.com
 DOMAIN-SUFFIX,statisticsv2.yinyuetai.com
 DOMAIN-SUFFIX,swan-api.iqiyi.com
-DOMAIN-SUFFIX,sys.intl.xiaomi.com
 DOMAIN-SUFFIX,sys.tv.india.xiaomi.com
 DOMAIN-SUFFIX,t-ads.xiaohongshu.com
 DOMAIN-SUFFIX,t.collect.yinyuetai.com
@@ -1227,7 +1219,6 @@ DOMAIN-SUFFIX,tnc5-bjlgy.zijieapi.com
 DOMAIN-SUFFIX,toots-a.akamaihd.net
 DOMAIN-SUFFIX,tosv.boe.byted.org
 DOMAIN-SUFFIX,tosv.byted.org
-DOMAIN-SUFFIX,tosv.bytedance.com
 DOMAIN-SUFFIX,total.xinmin.cn
 DOMAIN-SUFFIX,tpns.tencent.com
 DOMAIN-SUFFIX,track.toutiao.com

@@ -1,8 +1,8 @@
 # NAME: AI (merged)
 # SOURCES: Valiumlove OpenAI.list + viewer12/OverseasAI.list + Valiumlove Gemini.list + Rabbit-Spec AIGC.list (filtered)
 # 由 scripts/merge_openai.py 在每次同步时自动生成, 请勿手动编辑
-# DOMAIN: 128, DOMAIN-SUFFIX: 484, DOMAIN-KEYWORD: 14, IP-CIDR: 5, IP-CIDR6: 3, IP-ASN: 4, PROCESS-NAME: 7
-# TOTAL: 645
+# DOMAIN: 136, DOMAIN-SUFFIX: 484, DOMAIN-KEYWORD: 14, IP-CIDR: 5, IP-CIDR6: 3, IP-ASN: 4, PROCESS-NAME: 7
+# TOTAL: 653
 DOMAIN,ai-gateway.vercel.sh
 DOMAIN,ai.developer.meta.com
 DOMAIN,ai.google.dev
@@ -48,6 +48,8 @@ DOMAIN,browser-intake-us5-datadoghq.com
 DOMAIN,build.nvidia.com
 DOMAIN,cdn.growthbook.io
 DOMAIN,cdn.usefathom.com
+DOMAIN,cdn.workos.com
+DOMAIN,challenges.cloudflare.com
 DOMAIN,chat.openai.com.cdn.cloudflare.net
 DOMAIN,clau.de
 DOMAIN,claude.site
@@ -69,6 +71,8 @@ DOMAIN,daily-cloudcode-pa.googleapis.com
 DOMAIN,desktop-release.codewhisperer.us-east-1.amazonaws.com
 DOMAIN,developer.meta.com
 DOMAIN,firebaseappcheck.googleapis.com
+DOMAIN,forwarder.workos.com
+DOMAIN,frontend-apps-multi-region.workos.com
 DOMAIN,gateway.ai.cloudflare.com
 DOMAIN,gateway.bingviz.microsoft.net
 DOMAIN,gateway.bingviz.microsoftapp.net
@@ -84,9 +88,11 @@ DOMAIN,http-intake.logs.us5.datadoghq.com
 DOMAIN,identitytoolkit.googleapis.com
 DOMAIN,idetoolkits-hostedfiles.amazonaws.com
 DOMAIN,idetoolkits.amazonwebservices.com
+DOMAIN,images.workoscdn.com
 DOMAIN,imagine.meta.com
 DOMAIN,in.appcenter.ms
 DOMAIN,integrate.api.nvidia.com
+DOMAIN,js.stripe.com
 DOMAIN,jules.google.com
 DOMAIN,labstailwind.pa.googleapis.com
 DOMAIN,llama.developer.meta.com
@@ -122,6 +128,7 @@ DOMAIN,servd-anthropic-website.b-cdn.net
 DOMAIN,server.codeium.com
 DOMAIN,server.self-serve.windsurf.com
 DOMAIN,services.bingapis.com
+DOMAIN,setup.workos.com
 DOMAIN,specs.q.us-east-1.amazonaws.com
 DOMAIN,static.cloudflareinsights.com
 DOMAIN,sydney.bing.com
@@ -130,6 +137,7 @@ DOMAIN,us-central1-xi-labs.cloudfunctions.net
 DOMAIN,waa-pa.clients6.google.com
 DOMAIN,webchannel-alkalimakersuite-pa.clients.google.com
 DOMAIN,webchannel-alkalimakersuite-pa.clients6.google.com
+DOMAIN,workos.imgix.net
 DOMAIN,www.bing.com
 DOMAIN-SUFFIX,abacus.ai
 DOMAIN-SUFFIX,abtestvm-sg.bytedance.com
