@@ -4,7 +4,7 @@
 #!category=签到
 
 [Script]
-淘宝签到抓取 = type=http-request,pattern=^https:\/\/guide-acs\.m\.taobao\.com\/gw\/mtop\.coingame\.collect\.reward,script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/taobao_coin_checkin.js
+淘宝签到抓取 = type=http-request,pattern=^https:\/\/guide-acs\.m\.taobao\.com\/gw\/mtop\.coingame\.,script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/taobao_coin_checkin.js
 淘宝签到 = type=cron,cronexp="40 8 * * *",timeout=60,wake-system=1,script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/taobao_coin_checkin.js
 
 [MITM]
