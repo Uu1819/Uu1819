@@ -1,8 +1,8 @@
 # NAME: AI (merged)
 # SOURCES: Valiumlove OpenAI.list + viewer12/OverseasAI.list + Valiumlove Gemini.list + Rabbit-Spec AIGC.list (filtered)
 # 由 scripts/merge_openai.py 在每次同步时自动生成, 请勿手动编辑
-# DOMAIN: 136, DOMAIN-SUFFIX: 484, DOMAIN-KEYWORD: 14, IP-CIDR: 5, IP-CIDR6: 3, IP-ASN: 4, PROCESS-NAME: 7
-# TOTAL: 653
+# DOMAIN: 149, DOMAIN-SUFFIX: 487, DOMAIN-KEYWORD: 14, IP-CIDR: 5, IP-CIDR6: 3, IP-ASN: 4, PROCESS-NAME: 7
+# TOTAL: 669
 DOMAIN,ai-gateway.vercel.sh
 DOMAIN,ai.developer.meta.com
 DOMAIN,ai.google.dev
@@ -25,6 +25,7 @@ DOMAIN,antigravity.googleapis.com
 DOMAIN,antigravity.static.usercontent.goog
 DOMAIN,api.cloudflare.com
 DOMAIN,api.githubcopilot.com
+DOMAIN,api.inferera.com
 DOMAIN,api.jetbrains.ai
 DOMAIN,api.msn.com
 DOMAIN,api.ngc.nvidia.com
@@ -42,6 +43,7 @@ DOMAIN,auth.grazie.ai
 DOMAIN,auth.meta.com
 DOMAIN,aws-language-servers.us-east-1.amazonaws.com
 DOMAIN,aws-toolkit-language-servers.amazonaws.com
+DOMAIN,bing-shopping.microsoft-falcon.io
 DOMAIN,bridge.claudeusercontent.com
 DOMAIN,browser-intake-datadoghq.com
 DOMAIN,browser-intake-us5-datadoghq.com
@@ -53,6 +55,7 @@ DOMAIN,challenges.cloudflare.com
 DOMAIN,chat.openai.com.cdn.cloudflare.net
 DOMAIN,clau.de
 DOMAIN,claude.site
+DOMAIN,client-api.arkoselabs.com
 DOMAIN,client-telemetry.us-east-1.amazonaws.com
 DOMAIN,cloud.zed.dev
 DOMAIN,cloudaicompanion.googleapis.com
@@ -61,6 +64,7 @@ DOMAIN,coderabbit.gallery.vsassets.io
 DOMAIN,codewhisperer.us-east-1.amazonaws.com
 DOMAIN,content-firebaseappcheck.googleapis.com
 DOMAIN,copilot-proxy.githubusercontent.com
+DOMAIN,copilot-reports.github.com
 DOMAIN,copilot-telemetry-service.githubusercontent.com
 DOMAIN,copilot-telemetry.githubusercontent.com
 DOMAIN,copilot-workspace.githubnext.com
@@ -68,8 +72,10 @@ DOMAIN,copilot.microsoft.com
 DOMAIN,copilotprodattachments.blob.core.windows.net
 DOMAIN,cp4.cloudflare.com
 DOMAIN,daily-cloudcode-pa.googleapis.com
+DOMAIN,default.exp-tas.com
 DOMAIN,desktop-release.codewhisperer.us-east-1.amazonaws.com
 DOMAIN,developer.meta.com
+DOMAIN,edgeservices.bing.com
 DOMAIN,firebaseappcheck.googleapis.com
 DOMAIN,forwarder.workos.com
 DOMAIN,frontend-apps-multi-region.workos.com
@@ -113,10 +119,17 @@ DOMAIN,openaicom-api-bdcpf8c6d2e9atf6.z01.azurefd.net
 DOMAIN,openaicom.imgix.net
 DOMAIN,openaicomproductionae4b.blob.core.windows.net
 DOMAIN,openrouter.ai
+DOMAIN,origin-tracker.githubusercontent.com
 DOMAIN,pay.google.com
 DOMAIN,ppl-ai-file-upload.s3.amazonaws.com
 DOMAIN,pplx-res.cloudinary.com
+DOMAIN,production-copilot-host-austriaeast.webpubsub.azure.com
+DOMAIN,production-copilot-host-centralus-02.webpubsub.azure.com
+DOMAIN,production-copilot-host-centralus.webpubsub.azure.com
+DOMAIN,production-copilot-host-eastasia.webpubsub.azure.com
 DOMAIN,production-copilot-host-westus.webpubsub.azure.com
+DOMAIN,production-copilot-host-westus3.webpubsub.azure.com
+DOMAIN,production-copilot-host.webpubsub.azure.com
 DOMAIN,production-openaicom-storage.azureedge.net
 DOMAIN,q-developer-integration.us-east-1.api.aws
 DOMAIN,q.us-east-1.amazonaws.com
@@ -139,6 +152,7 @@ DOMAIN,webchannel-alkalimakersuite-pa.clients.google.com
 DOMAIN,webchannel-alkalimakersuite-pa.clients6.google.com
 DOMAIN,workos.imgix.net
 DOMAIN,www.bing.com
+DOMAIN-SUFFIX,302.ai
 DOMAIN-SUFFIX,abacus.ai
 DOMAIN-SUFFIX,abtestvm-sg.bytedance.com
 DOMAIN-SUFFIX,agentclientprotocol.com
@@ -153,6 +167,7 @@ DOMAIN-SUFFIX,ai21labs.com
 DOMAIN-SUFFIX,aicode.googleapis.com
 DOMAIN-SUFFIX,aida.googleapis.com
 DOMAIN-SUFFIX,aidemos.meta.com
+DOMAIN-SUFFIX,aihubmix.com
 DOMAIN-SUFFIX,aiplatform.googleapis.com
 DOMAIN-SUFFIX,aisandbox-pa.googleapis.com
 DOMAIN-SUFFIX,aistudio.google.com
@@ -388,6 +403,7 @@ DOMAIN-SUFFIX,kilo.codes
 DOMAIN-SUFFIX,kilocode.ai
 DOMAIN-SUFFIX,kimi.ai
 DOMAIN-SUFFIX,kiro.dev
+DOMAIN-SUFFIX,kling.ai
 DOMAIN-SUFFIX,krea.ai
 DOMAIN-SUFFIX,labs.google
 DOMAIN-SUFFIX,labs.google.com
