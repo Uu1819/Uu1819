@@ -2,11 +2,11 @@
 # AUTHOR: MultiClientProxyCore
 # REPO: https://github.com/Valiumlove/MultiClientProxyCore
 # SITE: https://lanxu-space.pages.dev
-# UPDATED: 2026-12-21 05:50:27
+# UPDATED: 2026-12-22 06:49:29
 # SOURCES: https://raw.githubusercontent.com/Hackl0us/SS-Rule-Snippet/master/Rulesets/Surge/Basic/foreign.list https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/proxy.txt https://raw.githubusercontent.com/sve1r/Rules-For-Quantumult-X/develop/Rules/Region/Global.list https://ruleset.skk.moe/List/domainset/cdn.conf https://ruleset.skk.moe/List/non_ip/apple_services.conf https://ruleset.skk.moe/List/non_ip/cdn.conf https://ruleset.skk.moe/List/non_ip/global.conf https://ruleset.skk.moe/List/non_ip/microsoft.conf
 # LICENSE: AGPL-3.0 / CC BY-NC-SA 4.0（声明冲突）; GPL-3.0; MIT; AGPL-3.0
 # DOMAIN: 1826
-# DOMAIN-SUFFIX: 22565
+# DOMAIN-SUFFIX: 22566
 # DOMAIN-KEYWORD: 44
 # DOMAIN-WILDCARD: 61
 # USER-AGENT: 2
@@ -22405,6 +22405,7 @@ DOMAIN-SUFFIX,vodafone.com
 DOMAIN-SUFFIX,voicettank.org
 DOMAIN-SUFFIX,vokevr.com
 DOMAIN-SUFFIX,vol.moe
+DOMAIN-SUFFIX,volna.top
 DOMAIN-SUFFIX,volvo
 DOMAIN-SUFFIX,volvo.com
 DOMAIN-SUFFIX,volvobrandshop.com
