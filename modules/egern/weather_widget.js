@@ -94,7 +94,7 @@ export default async function (ctx) {
       txt(`体感${Math.round(rt.apparent_temperature)}° 💧${Math.round(rt.humidity*100)}%`, 10, SUB),
     ]),
     txt(`${now.getMonth()+1}月${now.getDate()}日 · 农历${lunar} · 第${weekNum}周`, 10, SUB),
-    { type: 'stack', direction: 'row', justifyContent: 'spaceBetween', children: hours },
+    { type: 'stack', direction: 'row', children: hours.flatMap((h,i) => i ? [{ type: 'spacer' }, h] : [h]) },
   ], 4);
 
   const dayNames = ['周日','周一','周二','周三','周四','周五','周六'];
@@ -110,7 +110,7 @@ export default async function (ctx) {
   }
   const children = [row([left, { type: 'spacer' }, right], 8), row(days, 4)];
   const rain = res.minutely && res.minutely.description;
-  if (rain) children.push({ type: 'stack', direction: 'row', justifyContent: 'center', children: [txt(rain, 10, SUB)] });
+  if (rain) children.push({ type: 'stack', direction: 'row', children: [{ type: 'spacer' }, txt(rain, 10, SUB), { type: 'spacer' }] });
 
   return { type: 'widget', backgroundColor: BG, padding: [12, 14], gap: 8,
     refreshAfter: new Date(Date.now() + 30*60000).toISOString(), children };
