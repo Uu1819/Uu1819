@@ -1004,6 +1004,7 @@ $third-party,xmlhttprequest,domain=opensubtitles.org
 /api/v3/trackSegmentEvent
 /api/video/stats/*$xmlhttprequest
 /api/videos/*/view$xhr,method=post,1p,domain=chaturflix.cam|striphub.cam
+/api/view$method=post,xhr,ping,domain=vidhigh-play.com|vidhigh-player.com|vidhigh-embed.com
 /api/viewcontent.php?
 /api/web/v1/tracker$ping
 /api_adlog.php?
@@ -1726,7 +1727,6 @@ $third-party,xmlhttprequest,domain=opensubtitles.org
 /firm_tracking.js
 /fkounter/counter.js
 /fkounter5/counter.js
-/flags/?v=*&compression=
 /flipptag.js
 /flowplayer.drive-analytics.min.js
 /flushimpressions?
@@ -6176,7 +6176,7 @@ bing.com,microsoft.com,msn.com,web.skype.com##+js(cookie-remover, MicrosoftAppli
 biologianet.com##+js(set-constant, UOLPD, {})
 biologianet.com##+js(set-constant, UOLPD.dataLayer, {})
 biologianet.com##+js(set-constant, __configuredDFPTags, {})
-birdsandblooms.com,familyhandyman.com,foxbusiness.com,foxnews.com,krem.com,nbcsports.com,oregonlive.com,rd.com,thefashionspot.com,thehealthy.com,vancouversun.com,variety.com##+js(abort-current-inline-script, setTimeout, succeedscene.com)
+birdsandblooms.com,familyhandyman.com,foxbusiness.com,foxnews.com,krem.com,nbcsports.com,oregonlive.com,rd.com,tasteofhome.com,thefashionspot.com,thehealthy.com,vancouversun.com,variety.com##+js(abort-current-inline-script, setTimeout, succeedscene.com)
 bitdefender.com##body[style="opacity: 0;"]:style(opacity: 1 !important;)
 bizjournals.com##+js(remove-cookie, /^AMCVS?_/)
 bizjournals.com,businessinsider.de,computerbild.de##+js(remove-cookie, /^(_pc|cX_)/, when, scroll keydown)
@@ -14319,6 +14319,8 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||app.rclb.pl^
 ||app.realnewsnow.com^
 ||app.recruit.caterermail.com^
+||app.refericon.pl/api/campaigns/*/event
+||app.refericon.pl/api/campaigns/*/visit
 ||app.renozee.com^
 ||app.reply.perkinelmer.com^
 ||app.resources.netiq.com^
@@ -15103,9 +15105,11 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||auto.ru/-/ajax/$~xmlhttprequest
 ||auto.ru/cookiesync/
 ||autoaffiliatenetwork.com^$third-party
+||autoanew.com^
 ||autoappearancetraining.com^
 ||autoaudience.com^$third-party
 ||autoblog.com/.api/admiral
+||autoeffort.com^
 ||autohome.com.cn/impress?
 ||autoid.com^$third-party
 ||autoimmunity.thermo.com^
@@ -15124,6 +15128,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||automotive-business.vodafone.com^
 ||automotive.autodeskcommunications.com^
 ||automotive.balluff.com^
+||autoowns.com^
 ||autoscout24.de^$ping
 ||autotrader.com/*/pep?pixallId
 ||autotrader.com/pixall/
@@ -15940,6 +15945,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||bing.com/mouselog
 ||bing.com/notifications/render?
 ||bing.com/rewardsapp/reportActivity?
+||bing.com/web/xlsc.aspx
 ||bing.com^*/GLinkPingPost.aspx$ping,xmlhttprequest
 ||bing.com^*/glinkping.aspx$ping,xmlhttprequest
 ||binocule21c.merriam-webster.com^
@@ -18107,6 +18113,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||coherentpath.com/tracker/
 ||cohesionapps.com^$third-party
 ||cohesive.actonservice.com^
+||cohesivemind.com^
 ||coin-have.com^$third-party
 ||coincarp.com/cdn-cgi/trace
 ||coincarp.com/script/events.js
@@ -21312,6 +21319,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||doeeyeddear.com^
 ||dogbedscentral.com^$redirect=noopjs,script
 ||dogcollarfavourbluff.com^
+||doghunter.net^
 ||doh.cq0.co^
 ||dohmen.actonservice.com^
 ||dojomojo.com^$third-party
@@ -23460,6 +23468,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||exhibitsneeze.com^
 ||eximius.epoise.com^
 ||existholistic.com^
+||existingwell.com^
 ||exitachieve.myre.io^
 ||exitblocked.com^
 ||exitintel.com/log/$third-party
@@ -23549,6 +23558,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||extralocker.com^
 ||extramilefloorcare.ericksonbuilt.com^
 ||extramonies.com^
+||extrataco.com^
 ||extrawatch.com^$third-party
 ||extreme-dm.com^$third-party
 ||extreme-ip-lookup.com^$third-party
@@ -24015,6 +24025,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||flaghit.com^$third-party
 ||flagr.worldstarhiphop.com/api/v1/evaluation
 ||flags.es^$third-party
+||flagsflyforever.com^
 ||flakyfeast.com^
 ||flameuncle.com^
 ||flare-analytics.com^$third-party
@@ -40847,6 +40858,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||r.cdnpure.com/webReport
 ||r.cricbet.co^
 ||r.cvglobal.co^
+||r.freecode.sh^
 ||r.getcopper-dev.com^
 ||r.getcopper.com^
 ||r.guggy.com^
@@ -41216,7 +41228,6 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||referafriend.box.com^
 ||referer.org^$third-party
 ||referforex.com^$third-party
-||refericon.pl^$third-party
 ||referral-ca.mixtiles.com^
 ||referral.50fin.in^
 ||referral.avena.io^
