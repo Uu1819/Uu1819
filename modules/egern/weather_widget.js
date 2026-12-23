@@ -47,10 +47,7 @@ export default async function (ctx) {
         }
       } catch (e) {}
     }
-    if (!lat || !lon) {
-      const known = { '普格': [27.42, 102.54], '普格县': [27.42, 102.54] };
-      if (known[city]) { lat = known[city][0]; lon = known[city][1]; }
-    }
+    if (env.LAT && env.LON) { lat = env.LAT; lon = env.LON; }
     if (!lat || !lon) return fail('定位失败，请填城市名');
   }
   let r;

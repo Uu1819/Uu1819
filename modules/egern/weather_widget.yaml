@@ -5,6 +5,8 @@ icon: cloud.sun.fill
 compat_arguments:
   weatherCity: ''
   caiyunToken: ''
+  lat: ''
+  lon: ''
 compat_arguments_schema:
   weatherCity:
     name: 城市
@@ -13,6 +15,14 @@ compat_arguments_schema:
   caiyunToken:
     name: 彩云天气 Token
     description: 彩云开放平台申请的 token，只存本地
+    default_value: ''
+  lat:
+    name: 纬度（可选）
+    description: 城市查不到坐标时填，只存本地
+    default_value: ''
+  lon:
+    name: 经度（可选）
+    description: 城市查不到坐标时填，只存本地
     default_value: ''
 dns: {}
 # 天气/IP 定位接口直连，不走代理（否则 IP 定位到代理出口）
@@ -35,11 +45,13 @@ rules:
 scriptings:
   - generic:
       name: weather-widget
-      script_url: https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/egern/weather_widget.js?v=16
+      script_url: https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/egern/weather_widget.js?v=17
       timeout: 20
       env:
         CITY: '{{{weatherCity}}}'
         CAIYUN_TOKEN: '{{{caiyunToken}}}'
+        LAT: '{{{lat}}}'
+        LON: '{{{lon}}}'
 widgets:
   - name: 天气日程
     script_name: weather-widget
