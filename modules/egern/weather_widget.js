@@ -3,8 +3,8 @@
 export default async function (ctx) {
   const env = ctx.env || {};
   let city = env.CITY || '福州';
-  let lat = env.LAT || '';
-  let lon = env.LON || '';
+  let lat = '', lon = '';
+  const mode = (env.MODE || 'city').toLowerCase();
   const token = env.CAIYUN_TOKEN || '';
   const C = { light: '#1c1c1e', dark: '#ffffff' };
   const SUB = { light: '#6b7280', dark: '#c7cbd1' };
@@ -18,8 +18,15 @@ export default async function (ctx) {
   const skyText = s => ({CLEAR_DAY:'晴',CLEAR_NIGHT:'晴',PARTLY_CLOUDY_DAY:'多云',PARTLY_CLOUDY_NIGHT:'多云',CLOUDY:'阴',LIGHT_HAZE:'轻雾霾',MODERATE_HAZE:'中雾霾',HEAVY_HAZE:'重雾霾',LIGHT_RAIN:'小雨',MODERATE_RAIN:'中雨',HEAVY_RAIN:'大雨',STORM_RAIN:'暴雨',FOG:'雾',LIGHT_SNOW:'小雪',MODERATE_SNOW:'中雪',HEAVY_SNOW:'大雪',STORM_SNOW:'暴雪',DUST:'浮尘',SAND:'沙尘',WIND:'大风'}[s] || s);
   const skyIcon = s => s.startsWith('CLEAR') ? (s.endsWith('NIGHT')?'moon.stars.fill':'sun.max.fill') : s.startsWith('PARTLY') ? 'cloud.sun.fill' : s==='CLOUDY'?'cloud.fill' : s.includes('SNOW')?'cloud.snow.fill' : s.includes('RAIN')?'cloud.rain.fill' : s==='FOG'||s.includes('HAZE')?'cloud.fog.fill' : 'cloud.fill';
 
-  // 只填城市名时自动查坐标 (Open-Meteo 地理编码, 免 Key)
+  if (mode === 'ip') {
+    // IP 自动定位 (开代理时为节点城市)
+    try {
+      const ip = await (await ctx.http.get('https://ipapi.co/json/')).json();
+      if (ip && ip.latitude) { lat = ip.latitude; lon = ip.longitude; city = ip.city || city; }
+    } catch (e) {}
+  }
   if (!lat || !lon) {
+    // 按城市名查坐标 (Open-Meteo 地理编码, 免 Key)
     try {
       const g = await (await ctx.http.get('https://geocoding-api.open-meteo.com/v1/search?name=' + encodeURIComponent(city) + '&count=1&language=zh')).json();
       if (g && g.results && g.results[0]) { lat = g.results[0].latitude; lon = g.results[0].longitude; }

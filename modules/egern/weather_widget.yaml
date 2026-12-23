@@ -7,12 +7,10 @@ env_schema:
   CITY:
     name: 城市名
     default_value: "福州"
-  LAT:
-    name: 纬度（留空按城市名自动查）
-    default_value: ""
-  LON:
-    name: 经度（留空按城市名自动查）
-    default_value: ""
+  MODE:
+    name: 定位方式
+    description: city=按城市名，ip=IP自动定位
+    default_value: "city"
   CAIYUN_TOKEN:
     name: 彩云天气 Token
     description: 彩云开放平台申请的 token，只存本地
@@ -29,6 +27,5 @@ widgets:
     script_name: weather-widget
     env:
       CITY: "福州"
-      LAT: ""
-      LON: ""
+      MODE: "city"
       CAIYUN_TOKEN: ""
