@@ -71,7 +71,7 @@ export default async function (ctx) {
     return { n, m, d, days: Math.round((t - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 86400000) };
   }).sort((a,b) => a.days - b.days).slice(0,3);
 
-  const aqi = rt.air_quality && rt.air_quality.aqi ? rt.air_quality.aqi.chn : null;
+  const aqi = rt.air_quality && rt.air_quality.aqi ? rt.air_quality.aqi.usa : null;
   const aqiText = aqi == null ? '' : `AQI ${Math.round(aqi)} ${aqi<=50?'优':aqi<=100?'良':aqi<=150?'轻度':aqi<=200?'中度':'重度'}`;
   const left = col([
     row([txt(city, 13, C, 'semibold'), aqiText ? txt(aqiText, 10, '#f59e0b', 'semibold') : txt('',10)]),
