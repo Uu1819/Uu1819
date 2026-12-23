@@ -220,6 +220,14 @@ else
   fail=1
 fi
 
+# 特来电签到脚本: 每小时随上游更新
+if python3 scripts/sync_teld.py; then
+  echo "synced: teld"
+else
+  echo "FAILED (kept local copy): teld" >&2
+  fail=1
+fi
+
 # 蛋蛋不语: 上游 2026-12-20 转私库, 本地副本静态保留, 不再同步
 
 exit $fail
