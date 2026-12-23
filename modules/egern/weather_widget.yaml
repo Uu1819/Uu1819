@@ -2,30 +2,38 @@ name: 天气日程
 description: 天气/农历/节气倒计时/AQI/逐小时+五日预报小组件 (彩云天气, 需自备 token)
 author: Uu1819
 icon: cloud.sun.fill
-
-env_schema:
-  CITY:
-    name: 城市名
-    default_value: "福州"
-  MODE:
-    name: 定位方式
-    description: city=按城市名，ip=IP自动定位
-    default_value: "city"
-  CAIYUN_TOKEN:
+compat_arguments:
+  weatherCity: ''
+  caiyunToken: ''
+compat_arguments_schema:
+  weatherCity:
+    name: 城市
+    description: 要查询的城市，例如 福州、北京、上海；留空或填"自动"则按 IP 自动定位（模块自带直连规则）
+    default_value: ''
+  caiyunToken:
     name: 彩云天气 Token
     description: 彩云开放平台申请的 token，只存本地
-    default_value: ""
-
+    default_value: ''
+dns: {}
+# 天气/IP 定位接口直连，不走代理（否则 IP 定位到代理出口）
+rules:
+  - domain_suffix:
+      match: "caiyunapp.com"
+      policy: DIRECT
+  - domain_suffix:
+      match: "ipapi.co"
+      policy: DIRECT
+  - domain_suffix:
+      match: "open-meteo.com"
+      policy: DIRECT
 scriptings:
   - generic:
       name: weather-widget
       script_url: https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/egern/weather_widget.js
       timeout: 20
-
+      env:
+        CITY: '{{{weatherCity}}}'
+        CAIYUN_TOKEN: '{{{caiyunToken}}}'
 widgets:
   - name: 天气日程
     script_name: weather-widget
-    env:
-      CITY: "福州"
-      MODE: "city"
-      CAIYUN_TOKEN: ""

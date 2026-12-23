@@ -2,9 +2,10 @@
 // env: CITY 城市名, LAT 纬度, LON 经度, CAIYUN_TOKEN 彩云 token
 export default async function (ctx) {
   const env = ctx.env || {};
-  let city = env.CITY || '福州';
+  let city = (env.CITY || '').trim();
   let lat = '', lon = '';
-  const mode = (env.MODE || 'city').toLowerCase();
+  const mode = (!city || city === '自动') ? 'ip' : 'city';
+  if (!city || city === '自动') city = '福州';
   const token = env.CAIYUN_TOKEN || '';
   const C = { light: '#1c1c1e', dark: '#ffffff' };
   const SUB = { light: '#6b7280', dark: '#c7cbd1' };
