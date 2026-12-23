@@ -26,6 +26,9 @@ rules:
   - domain_suffix:
       match: "open-meteo.com"
       policy: DIRECT
+  - domain_suffix:
+      match: "freeipapi.com"
+      policy: DIRECT
 scriptings:
   - generic:
       name: weather-widget

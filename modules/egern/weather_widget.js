@@ -25,6 +25,12 @@ export default async function (ctx) {
       const ip = await (await ctx.http.get('https://ipapi.co/json/')).json();
       if (ip && ip.latitude) { lat = ip.latitude; lon = ip.longitude; city = ip.city || city; }
     } catch (e) {}
+    if (!lat) {
+      try {
+        const ip2 = await (await ctx.http.get('https://freeipapi.com/api/json')).json();
+        if (ip2 && ip2.latitude) { lat = ip2.latitude; lon = ip2.longitude; city = ip2.cityName || city; }
+      } catch (e) {}
+    }
   }
   if (!lat || !lon) {
     // 按城市名查坐标 (Open-Meteo 地理编码, 免 Key)
@@ -32,7 +38,7 @@ export default async function (ctx) {
       const g = await (await ctx.http.get('https://geocoding-api.open-meteo.com/v1/search?name=' + encodeURIComponent(city) + '&count=1&language=zh')).json();
       if (g && g.results && g.results[0]) { lat = g.results[0].latitude; lon = g.results[0].longitude; }
     } catch (e) {}
-    if (!lat || !lon) { lat = '26.08'; lon = '119.30'; }
+    if (!lat || !lon) return fail('定位失败，请填城市名');
   }
   let r;
   try {
