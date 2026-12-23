@@ -102,13 +102,13 @@ export default async function (ctx) {
   const dt = res.daily.temperature, ds = res.daily.skycon;
   for (let i = 0; i < Math.min(5, dt.length); i++) {
     const d = new Date(dt[i].date);
-    days.push({ type: 'stack', direction: 'column', alignItems: 'center', gap: 2, flex: 1, children: [
+    days.push({ type: 'stack', direction: 'column', alignItems: 'center', gap: 2, children: [
       txt(i===0?'今天':dayNames[d.getDay()], 11, C),
       { type: 'image', src: 'sf-symbol:' + skyIcon(ds[i].value), width: 18, height: 18, color: '#f59e0b' },
       txt(`${Math.round(dt[i].min)}°/${Math.round(dt[i].max)}°`, 11, SUB),
     ]});
   }
-  const children = [row([left, right], 12), row(days, 4)];
+  const children = [row([left, right], 12), { type: 'stack', direction: 'row', children: days.flatMap((d,i) => i ? [{ type: 'spacer' }, d] : [d]) }];
   const rain = res.minutely && res.minutely.description;
   if (rain) children.push({ type: 'stack', direction: 'row', children: [{ type: 'spacer' }, txt(rain, 10, SUB), { type: 'spacer' }] });
 
