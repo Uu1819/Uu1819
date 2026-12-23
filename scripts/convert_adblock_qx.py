@@ -89,7 +89,7 @@ def main():
         sys.exit(1)
     header = [
         "# 去广告合并名单 - Quantumult X 格式",
-        "# 来源: adrules + anti-AD + In-AppTracker 合并去重 (与 Surge 版 adblock-merged.list 同源)",
+        "# 来源: adrules + anti-AD + 1Blocker + In-AppTracker静态 合并去重 (与 Surge 版 adblock-merged.list 同源)",
         "# 由 scripts/convert_adblock_qx.py 在每次同步时自动生成, 请勿手动编辑",
         "# Surge 的 DOMAIN-WILDCARD 已按 QX 性能建议转换: 完整域名尾串转 host-suffix, "
         f"{stats['wc_to_suffix']} 条; 固定尾串/固定头转 host-keyword, {stats['wc_to_keyword']} 条; "
