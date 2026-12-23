@@ -88,12 +88,12 @@ export default async function (ctx) {
     ]});
   }
   const right = { type: 'stack', direction: 'column', alignItems: 'start', gap: 4, flex: 1, children: [
-    row([
+    { type: 'stack', direction: 'row', children: [{ type: 'spacer' },
       { type: 'image', src: 'sf-symbol:' + skyIcon(rt.skycon), width: 18, height: 18, color: '#8b9cf9' },
       txt(skyText(rt.skycon) + ' ' + Math.round(rt.temperature) + '°', 15, C, 'semibold'),
       txt(`体感${Math.round(rt.apparent_temperature)}° 💧${Math.round(rt.humidity*100)}%`, 10, SUB),
-    ]),
-    txt(`${now.getMonth()+1}月${now.getDate()}日 · 农历${lunar} · 第${weekNum}周`, 10, SUB),
+      { type: 'spacer' }] },
+    { type: 'stack', direction: 'row', children: [{ type: 'spacer' }, txt(`${now.getMonth()+1}月${now.getDate()}日 · 农历${lunar} · 第${weekNum}周`, 10, SUB), { type: 'spacer' }] },
     { type: 'stack', direction: 'row', children: hours.flatMap((h,i) => i ? [{ type: 'spacer' }, h] : [h]) },
   ] };
 
