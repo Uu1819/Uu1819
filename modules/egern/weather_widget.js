@@ -108,7 +108,8 @@ export default async function (ctx) {
       txt(`${Math.round(dt[i].min)}°/${Math.round(dt[i].max)}°`, 11, SUB),
     ]});
   }
-  const children = [row([left, { type: 'spacer' }, right], 8), row(days, 4)];
+  left.flex = 1;
+  const children = [row([left, right], 12), row(days, 4)];
   const rain = res.minutely && res.minutely.description;
   if (rain) children.push({ type: 'stack', direction: 'row', children: [{ type: 'spacer' }, txt(rain, 10, SUB), { type: 'spacer' }] });
 
