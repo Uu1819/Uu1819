@@ -3,7 +3,7 @@
 #   adrules-surge.conf  -> DOMAIN-SUFFIX / DOMAIN-WILDCARD / DOMAIN-KEYWORD 原样收录
 #   anti-ad-surge.txt   -> DOMAIN-SUFFIX 收录
 #   1Blocker Filters (ads/chinese/trackers) -> 纯域名规则 ||domain^ 转 DOMAIN-SUFFIX
-#   (In-AppTracker 2026-12-23 移除: 上游 2022-12 停更)
+#   In-AppTracker.txt   -> 静态存仓库 (上游 2022-12 停更, 不再拉取), 裸域名转 DOMAIN-SUFFIX
 # 全部精确去重, 后缀排序输出, 保证每次生成的 diff 稳定。
 # 任一输入缺失或条目数异常时不覆盖旧文件, 退出码非 0。
 import os
@@ -73,6 +73,13 @@ def main():
 
     # 整段后缀误拦功能域, 剔除 (已知广告子域均有单独条目, 不受影响):
     # s.360.cn -- 360 防骚扰号码库更新 p.s.360.cn (2026-12-14 真机确认被拒)
+    for line in read_lines("In-AppTracker.txt"):
+        domain = line.strip().lstrip(".").lower()
+        if not domain or domain.startswith("#") or "," in domain or " " in domain:
+            continue
+        if not covered(domain):
+            suffixes.add(domain)
+
     suffixes.discard("s.360.cn")
 
     if len(suffixes) < 150000:
@@ -80,7 +87,7 @@ def main():
         sys.exit(1)
 
     out = [
-        "# 去广告合并名单 (adrules + anti-AD + 1Blocker)",
+        "# 去广告合并名单 (adrules + anti-AD + 1Blocker + In-AppTracker静态)",
         "# 由 scripts/merge_adblock.py 在每次同步时自动生成, 请勿手动编辑",
         f"# DOMAIN-SUFFIX: {len(suffixes)} (含 1Blocker 独有 {added_1b})",
         f"# DOMAIN-WILDCARD: {len(wildcards)}",
