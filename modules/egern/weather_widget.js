@@ -2,9 +2,9 @@
 // env: CITY 城市名, LAT 纬度, LON 经度, CAIYUN_TOKEN 彩云 token
 export default async function (ctx) {
   const env = ctx.env || {};
-  const city = env.CITY || '福州';
-  const lat = env.LAT || '26.08';
-  const lon = env.LON || '119.30';
+  let city = env.CITY || '福州';
+  let lat = env.LAT || '';
+  let lon = env.LON || '';
   const token = env.CAIYUN_TOKEN || '';
   const C = { light: '#1c1c1e', dark: '#ffffff' };
   const SUB = { light: '#6b7280', dark: '#c7cbd1' };
@@ -18,6 +18,14 @@ export default async function (ctx) {
   const skyText = s => ({CLEAR_DAY:'晴',CLEAR_NIGHT:'晴',PARTLY_CLOUDY_DAY:'多云',PARTLY_CLOUDY_NIGHT:'多云',CLOUDY:'阴',LIGHT_HAZE:'轻雾霾',MODERATE_HAZE:'中雾霾',HEAVY_HAZE:'重雾霾',LIGHT_RAIN:'小雨',MODERATE_RAIN:'中雨',HEAVY_RAIN:'大雨',STORM_RAIN:'暴雨',FOG:'雾',LIGHT_SNOW:'小雪',MODERATE_SNOW:'中雪',HEAVY_SNOW:'大雪',STORM_SNOW:'暴雪',DUST:'浮尘',SAND:'沙尘',WIND:'大风'}[s] || s);
   const skyIcon = s => s.startsWith('CLEAR') ? (s.endsWith('NIGHT')?'moon.stars.fill':'sun.max.fill') : s.startsWith('PARTLY') ? 'cloud.sun.fill' : s==='CLOUDY'?'cloud.fill' : s.includes('SNOW')?'cloud.snow.fill' : s.includes('RAIN')?'cloud.rain.fill' : s==='FOG'||s.includes('HAZE')?'cloud.fog.fill' : 'cloud.fill';
 
+  // 只填城市名时自动查坐标 (Open-Meteo 地理编码, 免 Key)
+  if (!lat || !lon) {
+    try {
+      const g = await (await ctx.http.get('https://geocoding-api.open-meteo.com/v1/search?name=' + encodeURIComponent(city) + '&count=1&language=zh')).json();
+      if (g && g.results && g.results[0]) { lat = g.results[0].latitude; lon = g.results[0].longitude; }
+    } catch (e) {}
+    if (!lat || !lon) { lat = '26.08'; lon = '119.30'; }
+  }
   let r;
   try {
     const url = `https://api.caiyunapp.com/v2.6/${token}/${lon},${lat}/weather?hourlysteps=24&dailysteps=6&alert=true`;
