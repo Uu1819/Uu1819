@@ -1,0 +1,21 @@
+name: 今日黄金
+description: 国际黄金/白银、上海金银、周大福/六福/周生生金价小组件 (原脚本 jadkg/egern)
+author: jadkg
+icon: chart.line.uptrend.xyaxis
+dns: {}
+# 金价接口直连，不走代理
+rules:
+  - domain_suffix:
+      match: "ip138.com"
+      policy: DIRECT
+  - domain_suffix:
+      match: "eastmoney.com"
+      policy: DIRECT
+scriptings:
+  - generic:
+      name: gold-widget
+      script_url: https://raw.githubusercontent.com/jadkg/egern/refs/heads/main/%E4%BB%8A%E6%97%A5%E9%BB%84%E9%87%91.js
+      timeout: 20
+widgets:
+  - name: 今日黄金
+    script_name: gold-widget
