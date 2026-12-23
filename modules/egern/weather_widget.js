@@ -38,6 +38,13 @@ export default async function (ctx) {
       const g = await (await ctx.http.get('https://geocoding-api.open-meteo.com/v1/search?name=' + encodeURIComponent(city) + '&count=1&language=zh')).json();
       if (g && g.results && g.results[0]) { lat = g.results[0].latitude; lon = g.results[0].longitude; }
     } catch (e) {}
+    if (!lat || !lon) {
+      // 县城 Open-Meteo 查不到时用 OSM Nominatim
+      try {
+        const n = await (await ctx.http.get('https://nominatim.openstreetmap.org/search?q=' + encodeURIComponent(city) + '&format=json&limit=1&accept-language=zh')).json();
+        if (n && n[0]) { lat = n[0].lat; lon = n[0].lon; }
+      } catch (e) {}
+    }
     if (!lat || !lon) return fail('定位失败，请填城市名');
   }
   let r;

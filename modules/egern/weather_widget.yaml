@@ -29,6 +29,9 @@ rules:
   - domain_suffix:
       match: "freeipapi.com"
       policy: DIRECT
+  - domain_suffix:
+      match: "openstreetmap.org"
+      policy: DIRECT
 scriptings:
   - generic:
       name: weather-widget
