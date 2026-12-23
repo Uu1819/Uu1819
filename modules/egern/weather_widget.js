@@ -81,11 +81,11 @@ export default async function (ctx) {
   const hours = [];
   const ht = res.hourly.temperature, hs = res.hourly.skycon;
   for (let i = 0; i < Math.min(5, ht.length); i++) {
-    hours.push(col([
+    hours.push({ type: 'stack', direction: 'column', alignItems: 'center', gap: 2, children: [
       txt(i===0?'现在':new Date(ht[i].datetime).getHours()+'时', 10, SUB),
       { type: 'image', src: 'sf-symbol:' + skyIcon(hs[i].value), width: 16, height: 16, color: '#8b9cf9' },
       txt(Math.round(ht[i].value) + '°', 11, C),
-    ], 2));
+    ]});
   }
   const right = col([
     row([
@@ -94,7 +94,7 @@ export default async function (ctx) {
       txt(`体感${Math.round(rt.apparent_temperature)}° 💧${Math.round(rt.humidity*100)}%`, 10, SUB),
     ]),
     txt(`${now.getMonth()+1}月${now.getDate()}日 · 农历${lunar} · 第${weekNum}周`, 10, SUB),
-    row(hours, 10),
+    { type: 'stack', direction: 'row', justifyContent: 'spaceBetween', children: hours },
   ], 4);
 
   const dayNames = ['周日','周一','周二','周三','周四','周五','周六'];
