@@ -4,8 +4,8 @@
 #!category=签到
 
 [Script]
-http-request ^https:\/\/guide-acs\.m\.taobao\.com\/gw\/mtop\.coingame\. script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/taobao_coin_checkin.js, tag=淘宝签到抓取
+http-request ^https:\/\/[^\/]*\.m\.taobao\.com\/(gw|h5)\/mtop\. script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/taobao_coin_checkin.js, tag=淘宝签到抓取
 cron "40 8 * * *" script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/taobao_coin_checkin.js, tag=淘宝签到, timeout=60
 
 [MITM]
-hostname = guide-acs.m.taobao.com
+hostname = guide-acs.m.taobao.com, acs.m.taobao.com, h5api.m.taobao.com, api.m.taobao.com

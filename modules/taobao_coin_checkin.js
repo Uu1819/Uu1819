@@ -2,7 +2,7 @@
 var KEY="taobao_coin_sign_req";
 if (typeof $request!=="undefined" && $request && $request.url) {
   var api = ($request.url.match(/mtop\.coingame\.[^/?]+/) || [""])[0];
-  if (/collect|reward|sign/i.test(api)) {
+  if (/coingame/i.test(api) && /collect|reward|sign/i.test(api)) {
     var h={}; var src=$request.headers||{};
     Object.keys(src).forEach(function(k){ if(k[0]!==":") h[k]=src[k]; });
     $persistentStore.write(JSON.stringify({url:$request.url,headers:h}),KEY);
