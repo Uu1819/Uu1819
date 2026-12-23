@@ -20,7 +20,6 @@ China.list	https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/mai
 Global.list	https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/main/rules/Surge/Global.list
 WeChat.list	https://raw.githubusercontent.com/NobyDa/Script/master/Surge/WeChat.list
 adrules-surge.conf	https://gp.adrules.top/adrules-surge.conf
-In-AppTracker.txt	https://raw.githubusercontent.com/mieqq/mieqq/master/In-AppTracker.txt
 XPTV.list	https://raw.githubusercontent.com/fangkuia/XPTV/main/X/xptv.sgmodule	xptv
 Country.mmdb	https://raw.githubusercontent.com/Loyalsoldier/geoip/release/Country.mmdb
 anti-ad-surge.txt	https://raw.githubusercontent.com/privacy-protection-tools/anti-AD/master/anti-ad-surge.txt
@@ -33,3 +32,6 @@ LanValium.source.list	https://raw.githubusercontent.com/Valiumlove/MultiClientPr
 Blockads.source.sgmodule	https://raw.githubusercontent.com/thNylHx/Tools/refs/heads/main/Surge/Module/Blockads.sgmodule
 HongGuo.source.lpx	https://raw.githubusercontent.com/Tartarus2014/Loon-Script/refs/heads/master/Plugin/Block/hgdj.lpx
 APNS.list	https://raw.githubusercontent.com/QuixoticHeart/rule-set/refs/heads/ruleset/loon/apns.list
+1blocker-ads.txt	https://raw.githubusercontent.com/1Blocker/Filters/main/ads/ads.txt
+1blocker-chinese.txt	https://raw.githubusercontent.com/1Blocker/Filters/main/regional/chinese.txt
+1blocker-trackers.txt	https://raw.githubusercontent.com/1Blocker/Filters/main/trackers/trackers.txt

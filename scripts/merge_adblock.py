@@ -2,7 +2,8 @@
 # 把三套去广告名单合并成一个 RULE-SET 文件 rules/adblock-merged.list:
 #   adrules-surge.conf  -> DOMAIN-SUFFIX / DOMAIN-WILDCARD / DOMAIN-KEYWORD 原样收录
 #   anti-ad-surge.txt   -> DOMAIN-SUFFIX 收录
-#   In-AppTracker.txt   -> 裸域名转 DOMAIN-SUFFIX; 已被现有后缀覆盖的跳过
+#   1Blocker Filters (ads/chinese/trackers) -> 纯域名规则 ||domain^ 转 DOMAIN-SUFFIX
+#   (In-AppTracker 2026-12-23 移除: 上游 2022-12 停更)
 # 全部精确去重, 后缀排序输出, 保证每次生成的 diff 稳定。
 # 任一输入缺失或条目数异常时不覆盖旧文件, 退出码非 0。
 import os
@@ -57,18 +58,18 @@ def main():
         labels = domain.split(".")
         return any(".".join(labels[i:]) in suffixes for i in range(len(labels) - 1))
 
-    added_tracker = 0
-    for line in read_lines("In-AppTracker.txt"):
-        line = line.strip()
-        if not line or line.startswith("#") or line.startswith("//"):
-            continue
-        domain = line.lstrip(".").strip().lower()
-        if not domain or "," in domain or " " in domain:
-            continue
-        if covered(domain):
-            continue
-        suffixes.add(domain)
-        added_tracker += 1
+    import re
+    added_1b = 0
+    for name in ("1blocker-ads.txt", "1blocker-chinese.txt", "1blocker-trackers.txt"):
+        for line in read_lines(name):
+            m = re.match(r"^\|\|([a-z0-9.-]+\.[a-z]{2,})\^?$", line.strip(), re.I)
+            if not m:
+                continue
+            domain = m.group(1).lower()
+            if covered(domain) or domain in suffixes:
+                continue
+            suffixes.add(domain)
+            added_1b += 1
 
     # 整段后缀误拦功能域, 剔除 (已知广告子域均有单独条目, 不受影响):
     # s.360.cn -- 360 防骚扰号码库更新 p.s.360.cn (2026-12-14 真机确认被拒)
@@ -79,9 +80,9 @@ def main():
         sys.exit(1)
 
     out = [
-        "# 去广告合并名单 (adrules + anti-AD + In-AppTracker)",
+        "# 去广告合并名单 (adrules + anti-AD + 1Blocker)",
         "# 由 scripts/merge_adblock.py 在每次同步时自动生成, 请勿手动编辑",
-        f"# DOMAIN-SUFFIX: {len(suffixes)} (含 In-AppTracker 独有 {added_tracker})",
+        f"# DOMAIN-SUFFIX: {len(suffixes)} (含 1Blocker 独有 {added_1b})",
         f"# DOMAIN-WILDCARD: {len(wildcards)}",
         f"# DOMAIN-KEYWORD: {len(keywords)}",
     ]
