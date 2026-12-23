@@ -14,7 +14,7 @@ rules:
 scriptings:
   - generic:
       name: gold-widget
-      script_url: https://raw.githubusercontent.com/jadkg/egern/refs/heads/main/%E4%BB%8A%E6%97%A5%E9%BB%84%E9%87%91.js
+      script_url: https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/egern/gold.js?v=1
       timeout: 20
 widgets:
   - name: 今日黄金
