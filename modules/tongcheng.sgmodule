@@ -5,7 +5,6 @@
 
 [Script]
 同程抓取 = type=http-request,pattern=^https:\/\/app\.17u\.cn\/welfarecenter\/index\/signIndex,script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/tongcheng_checkin.js
-同程sign抓取 = type=http-request,pattern=^https:\/\/app\.17u\.cn\/welfarecenter\/index\/sign(\?|$),requires-body=1,script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/tongcheng_checkin.js
 同程签到 = type=cron,cronexp="35 8 * * *",timeout=60,wake-system=1,script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/tongcheng_checkin.js
 
 [MITM]
