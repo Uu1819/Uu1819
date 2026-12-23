@@ -69,46 +69,49 @@ export default async function (ctx) {
   }).sort((a,b) => a.days - b.days).slice(0,3);
 
   const aqi = rt.air_quality && rt.air_quality.aqi ? rt.air_quality.aqi.usa : null;
-  const aqiText = aqi == null ? '' : `AQI ${Math.round(aqi)} ${aqi<=50?'优':aqi<=100?'良':aqi<=150?'轻度':aqi<=200?'中度':'重度'}`;
-  const left = col([
-    row([txt(city, 13, C, 'semibold'), aqiText ? txt(aqiText, 10, '#f59e0b', 'semibold') : txt('',10)]),
-    ...upcoming.map(e => txt(`▎${e.n} ${e.m}/${e.d} · ${e.days===0?'今天':e.days+'天后'}`, 11, SUB)),
-  ], 4);
-
-  const hours = [];
-  const ht = res.hourly.temperature, hs = res.hourly.skycon;
-  for (let i = 0; i < Math.min(5, ht.length); i++) {
-    hours.push({ type: 'stack', direction: 'column', alignItems: 'center', gap: 2, children: [
-      txt(i===0?'现在':new Date(ht[i].datetime).getHours()+'时', 10, SUB),
-      { type: 'image', src: 'sf-symbol:' + skyIcon(hs[i].value), width: 16, height: 16, color: '#8b9cf9' },
-      txt(Math.round(ht[i].value) + '°', 11, C),
-    ]});
-  }
-  const right = { type: 'stack', direction: 'column', alignItems: 'start', gap: 4, flex: 1, children: [
-    { type: 'stack', direction: 'row', children: [{ type: 'spacer' },
-      { type: 'image', src: 'sf-symbol:' + skyIcon(rt.skycon), width: 18, height: 18, color: '#8b9cf9' },
-      txt(skyText(rt.skycon) + ' ' + Math.round(rt.temperature) + '°', 15, C, 'semibold'),
-      txt(`体感${Math.round(rt.apparent_temperature)}° 💧${Math.round(rt.humidity*100)}%`, 10, SUB),
-      { type: 'spacer' }] },
-    { type: 'stack', direction: 'row', children: [{ type: 'spacer' }, txt(`${now.getMonth()+1}月${now.getDate()}日 · 农历${lunar} · 第${weekNum}周`, 10, SUB), { type: 'spacer' }] },
-    { type: 'stack', direction: 'row', children: hours.flatMap((h,i) => i ? [{ type: 'spacer' }, h] : [h]) },
-  ] };
-
+  const aqiText = aqi == null ? '' : `AQI ${aqi<=50?'优':aqi<=100?'良':aqi<=150?'轻度':aqi<=200?'中度':'重度'} ${Math.round(aqi)}`;
   const dayNames = ['周日','周一','周二','周三','周四','周五','周六'];
-  const days = [];
   const dt = res.daily.temperature, ds = res.daily.skycon;
-  for (let i = 0; i < Math.min(5, dt.length); i++) {
+  const windDir = d => ['北','东北','东','东南','南','西南','西','西北'][Math.round(d/45)%8] + '风';
+  const windLevel = v => v<0.3?0:v<1.6?1:v<3.4?2:v<5.5?3:v<8?4:v<10.8?5:v<13.9?6:7;
+  const timeStr = String(now.getHours()).padStart(2,'0') + ':' + String(now.getMinutes()).padStart(2,'0');
+  const top = { type: 'stack', direction: 'row', children: [
+    txt('➤ ' + city, 13, '#2563eb', 'semibold'), { type: 'spacer' }, txt(timeStr, 11, SUB) ] };
+  const mid = { type: 'stack', direction: 'row', alignItems: 'center', children: [
+    txt(Math.round(rt.temperature) + '°', 40, C, 'bold'),
+    { type: 'image', src: 'sf-symbol:' + skyIcon(rt.skycon), width: 36, height: 36, color: '#8b9cf9' },
+    { type: 'spacer' },
+    col([txt(`${now.getMonth()+1}月${now.getDate()}日 · ${dayNames[now.getDay()]}`, 12, SUB),
+         txt('农历' + lunar, 11, '#e11d48')], 2),
+    { type: 'spacer' },
+    { type: 'stack', direction: 'column', alignItems: 'end', gap: 2, children: [
+      txt(skyText(rt.skycon), 16, C, 'semibold'),
+      txt(`高 ${Math.round(dt[0].max)}°  低 ${Math.round(dt[0].min)}°`, 12, SUB) ] },
+  ] };
+  const info = { type: 'stack', direction: 'row', children: [
+    col([txt(`🌡 体感 ${Math.round(rt.apparent_temperature)}°`, 11, '#ea580c'),
+         txt(`👁 能见度 ${rt.visibility}km`, 11, '#4f46e5')], 3),
+    { type: 'spacer' },
+    col([txt(`💨 ${windDir(rt.wind.direction)} ${windLevel(rt.wind.speed)}级`, 11, '#0d9488'),
+         txt(`🌧 降水 ${rt.precipitation.local.intensity}mm`, 11, '#0284c7')], 3),
+    { type: 'spacer' },
+    { type: 'stack', direction: 'column', alignItems: 'end', gap: 3, children: [
+      txt('✦ ' + aqiText, 11, '#059669'),
+      txt(`💧 湿度 ${Math.round(rt.humidity*100)}%`, 11, '#0891b2') ] },
+  ] };
+  const days = [];
+  for (let i = 1; i < Math.min(6, dt.length); i++) {
     const d = new Date(dt[i].date);
     days.push({ type: 'stack', direction: 'column', alignItems: 'center', gap: 2, children: [
-      txt(i===0?'今天':dayNames[d.getDay()], 11, C),
-      { type: 'image', src: 'sf-symbol:' + skyIcon(ds[i].value), width: 18, height: 18, color: '#f59e0b' },
-      txt(`${Math.round(dt[i].min)}°/${Math.round(dt[i].max)}°`, 11, SUB),
+      txt(i===1?'明天':dayNames[d.getDay()], 12, i===1?'#2563eb':SUB, i===1?'semibold':'regular'),
+      { type: 'stack', direction: 'row', gap: 3, children: [
+        { type: 'image', src: 'sf-symbol:' + skyIcon(ds[i].value), width: 18, height: 18, color: '#f59e0b' },
+        txt(skyText(ds[i].value), 11, SUB) ] },
+      txt(`${Math.round(dt[i].max)}° ${Math.round(dt[i].min)}°`, 12, C),
     ]});
   }
-  const children = [row([left, right], 12), { type: 'stack', direction: 'row', children: days.flatMap((d,i) => i ? [{ type: 'spacer' }, d] : [d]) }];
-  const rain = res.minutely && res.minutely.description;
-  if (rain) children.push({ type: 'stack', direction: 'row', children: [{ type: 'spacer' }, txt(rain, 10, SUB), { type: 'spacer' }] });
-
+  const children = [top, mid, info,
+    { type: 'stack', direction: 'row', children: days.flatMap((d,i) => i ? [{ type: 'spacer' }, d] : [d]) }];
   return { type: 'widget', backgroundColor: BG, padding: [12, 14], gap: 8,
     refreshAfter: new Date(Date.now() + 30*60000).toISOString(), children };
 }

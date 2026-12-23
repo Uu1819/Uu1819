@@ -45,7 +45,7 @@ rules:
 scriptings:
   - generic:
       name: weather-caiyun
-      script_url: https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/egern/weather_caiyun.js?v=1
+      script_url: https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/egern/weather_caiyun.js?v=2
       timeout: 20
       env:
         CITY: '{{{weatherCity}}}'
