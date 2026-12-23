@@ -87,7 +87,7 @@ export default async function (ctx) {
       txt(Math.round(ht[i].value) + '°', 11, C),
     ]});
   }
-  const right = col([
+  const right = { type: 'stack', direction: 'column', alignItems: 'start', gap: 4, flex: 1, children: [
     row([
       { type: 'image', src: 'sf-symbol:' + skyIcon(rt.skycon), width: 18, height: 18, color: '#8b9cf9' },
       txt(skyText(rt.skycon) + ' ' + Math.round(rt.temperature) + '°', 15, C, 'semibold'),
@@ -95,7 +95,7 @@ export default async function (ctx) {
     ]),
     txt(`${now.getMonth()+1}月${now.getDate()}日 · 农历${lunar} · 第${weekNum}周`, 10, SUB),
     { type: 'stack', direction: 'row', children: hours.flatMap((h,i) => i ? [{ type: 'spacer' }, h] : [h]) },
-  ], 4);
+  ] };
 
   const dayNames = ['周日','周一','周二','周三','周四','周五','周六'];
   const days = [];
