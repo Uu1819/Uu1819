@@ -192,13 +192,6 @@ else
   fail=1
 fi
 
-# 同程旅行签到脚本: 每小时随上游更新
-if python3 scripts/sync_tongcheng.py; then
-  echo "synced: tongcheng"
-else
-  echo "FAILED (kept local copy): tongcheng" >&2
-  fail=1
-fi
 
 # 美团每日领券脚本: 每小时随上游更新
 if python3 scripts/sync_meituan_coupon.py; then
@@ -208,29 +201,8 @@ else
   fail=1
 fi
 
-# 淘宝淘金币签到脚本: 每小时随上游更新
-if python3 scripts/sync_taobao_coin.py; then
-  echo "synced: taobao coin"
-else
-  echo "FAILED (kept local copy): taobao coin" >&2
-  fail=1
-fi
 
-# 夸克扫描王签到脚本: 每小时随上游更新
-if python3 scripts/sync_quark_scan.py; then
-  echo "synced: quark scan"
-else
-  echo "FAILED (kept local copy): quark scan" >&2
-  fail=1
-fi
 
-# 夸克网盘签到脚本: 每小时随上游更新
-if python3 scripts/sync_quark_drive.py; then
-  echo "synced: quark drive"
-else
-  echo "FAILED (kept local copy): quark drive" >&2
-  fail=1
-fi
 
 # 中国移动签到脚本: 每小时随上游更新
 if python3 scripts/sync_cmcc.py; then
