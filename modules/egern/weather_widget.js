@@ -110,7 +110,7 @@ export default async function (ctx) {
   }
   const children = [row([left, { type: 'spacer' }, right], 8), row(days, 4)];
   const rain = res.minutely && res.minutely.description;
-  if (rain) children.push(txt(rain, 10, SUB));
+  if (rain) children.push({ type: 'stack', direction: 'row', justifyContent: 'center', children: [txt(rain, 10, SUB)] });
 
   return { type: 'widget', backgroundColor: BG, padding: [12, 14], gap: 8,
     refreshAfter: new Date(Date.now() + 30*60000).toISOString(), children };
