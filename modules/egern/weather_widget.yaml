@@ -1,5 +1,5 @@
 name: 天气日程
-description: 天气/农历/节气倒计时/AQI/逐小时+五日预报小组件 (Open-Meteo 免 Key)
+description: 天气/农历/节气倒计时/AQI/逐小时+五日预报小组件 (彩云天气, 需自备 token)
 author: Uu1819
 icon: cloud.sun.fill
 
@@ -13,6 +13,10 @@ env_schema:
   LON:
     name: 经度
     default_value: "119.30"
+  CAIYUN_TOKEN:
+    name: 彩云天气 Token
+    description: 彩云开放平台申请的 token，只存本地
+    default_value: ""
 
 scriptings:
   - generic:
@@ -27,3 +31,4 @@ widgets:
       CITY: "福州"
       LAT: "26.08"
       LON: "119.30"
+      CAIYUN_TOKEN: ""
