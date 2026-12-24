@@ -18,9 +18,9 @@ export default async function (ctx) {
     children: [txt(t, 12, '#1a9e4b', 'semibold')] });
   const item = (flag, name, code) => ({ type: 'stack', direction: 'row', alignItems: 'center', gap: 6, children: [
     txt(flag, 22),
-    { type: 'stack', direction: 'column', gap: 1, children: [txt(name, 13, C), txt('100 ' + code, 11, SUB)] },
+    { type: 'stack', direction: 'column', gap: 1, children: [txt(name, 13, C), txt('1 ' + code, 11, SUB)] },
     { type: 'spacer' },
-    txt((100 / rates[code]).toFixed(2), 19, C, 'bold') ] });
+    txt((1 / rates[code]).toFixed(2), 19, C, 'bold') ] });
   const col = items => ({ type: 'stack', direction: 'column', gap: 9, flex: 1, children: items });
   return { type: 'widget', backgroundColor: BG, padding: [12, 14], gap: 10,
     refreshAfter: new Date(Date.now() + 60*60000).toISOString(),
