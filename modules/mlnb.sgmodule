@@ -1,0 +1,12 @@
+#!name=茉莉奶白签到
+#!desc=每天 08:25/12:25/20:25 自动签到。打开茉莉奶白小程序一次完成凭证捕获。原脚本 ZenmoFeiShi/Qx mlnb.js, Surge 适配版每小时随上游同步。
+#!category=签到
+#!homepage=https://github.com/Uu1819/Uu1819
+
+[Script]
+茉莉奶白登录抓取 = type=http-response, pattern=^https?:\/\/webapi\.qmai\.cn\/web\/account-center\/oauth\/(?:mini-app-login|bind-mobile), requires-body=1, script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/mlnb_checkin.js
+茉莉奶白CK抓取 = type=http-request, pattern=^https?:\/\/webapi\.qmai\.cn\/web\/.*, script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/mlnb_checkin.js
+茉莉奶白签到 = type=cron, cronexp=25 8,12,20 * * *, script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/mlnb_checkin.js, timeout=180, wake-system=1
+
+[MITM]
+hostname = %APPEND% webapi.qmai.cn
