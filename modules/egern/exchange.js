@@ -13,8 +13,8 @@ export default async function (ctx) {
   if (!rates) return fail('数据获取失败，稍后刷新');
   const now = new Date();
   const timeStr = String(now.getHours()).padStart(2,'0') + ':' + String(now.getMinutes()).padStart(2,'0');
-  const item = (flag, name, val) => ({ type: 'stack', direction: 'column', gap: 2, children: [
-    txt(flag + ' ' + name, 15, SUB), txt(val, 17, C, 'semibold') ] });
+  const item = (flag, name, val) => ({ type: 'stack', direction: 'row', alignItems: 'center', gap: 6, children: [
+    txt(flag, 20), txt(name, 13, SUB), { type: 'spacer' }, txt(val, 17, C, 'semibold') ] });
   const col = items => ({ type: 'stack', direction: 'column', gap: 10, flex: 1, children: items });
   return { type: 'widget', backgroundColor: BG, padding: [12, 14], gap: 10,
     refreshAfter: new Date(Date.now() + 60*60000).toISOString(),
