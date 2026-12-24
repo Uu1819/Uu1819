@@ -897,6 +897,7 @@ $third-party,xmlhttprequest,domain=opensubtitles.org
 /analytics/click?
 /analytics/collect?
 /analytics/comscore.js
+/analytics/data-collector.
 /analytics/dist/analytics.min.js
 /analytics/embed/*
 /analytics/event$domain=~app.diagrams.net
@@ -4807,6 +4808,7 @@ $third-party,xmlhttprequest,domain=opensubtitles.org
 @@||epimg.net/js/comun/comun.min.js$script,domain=elpais.com
 @@||epimg.net/js/pbs/prebid$script,domain=los40.com
 @@||epimg.net^$image,domain=los40.com
+@@||eportal.pmf.uns.ac.rs/app/js/modules/piwik.js$script,domain=uns.ac.rs
 @@||epstore.com/file_includes.php?path=*/pageview.js$script,~third-party
 @@||espncdn.com/redesign/*/js/espn-analytics.js$script,domain=espn.com
 @@||estaticos.*/elementosWeb/ew/js/multimedia/player/videojs-contrib-ads/videojs.ads.min.js$xhr,domain=diaridegirona.cat|diariodeibiza.es|diariodemallorca.es|diarioinformacion.com|eldia.es|emporda.info|farodevigo.es|laopinioncoruna.es|laopiniondemalaga.es|laopiniondemurcia.es|laopiniondezamora.es|laprovincia.es|levante-emv.com|lne.es|mallorcazeitung.es|regio7.cat|superdeporte.es
@@ -5489,6 +5491,7 @@ $third-party,xmlhttprequest,domain=opensubtitles.org
 @@||paypal.com/xoplatform/logger/api/logger$domain=play.leagueofkingdoms.com
 @@||paypalobjects.com/*/pageView.js$script,domain=paypal.com
 @@||paypalobjects.com/web/*/gAnalytics.js$script,domain=paypal.com
+@@||pc.wooricard.com/dcpc/js/cmn/nlogger.js$~third-party
 @@||pcoptimizedsettings.com/wp-content/plugins/koko-analytics/$~third-party
 @@||pcoptimizedsettings.com/wp-content/uploads/breeze/google/gtag.js$~third-party
 @@||pearson.com/osbrowserchecker/prd/thirdPartyCookie.html$frame,1p
@@ -6949,11 +6952,11 @@ www.reddit.com##+js(json-prune, data.children.[].data.outbound_link)
 www.reddit.com,sh.reddit.com###main-content:has(>shreddit-title[title$="r/uBlockOrigin"])+#right-sidebar-container [data-slug="pdp_right_rail_related"]
 www.reddit.com,sh.reddit.com##in-feed-community-recommendations:is([subreddit-name="uBlockOrigin"],[subreddit-id="t5_37z6i"])
 www.reddit.com,sh.reddit.com##shreddit-title[title$="r/uBlockOrigin"]~:is([id^="comment-tree-content-anchor-"],shreddit-comment-tree)~div:has(>[id^="answers-suggested-queries"])
-x.com##+js(no-fetch-if, method:/POST/i timeline.json)
+x.com##+js(no-fetch-if, method:/POST/i /timeline\.json|update\.json/)
 x.com##+js(no-fetch-if, viewer.json)
 x.com##+js(no-fetch-if, viewer_context.json)
 x.com##+js(no-xhr-if, /i/api/1.1/flow/viewer.json)
-x.com##+js(no-xhr-if, method:/POST/i timeline.json)
+x.com##+js(no-xhr-if, method:/POST/i /timeline\.json|update\.json/)
 x.com##+js(no-xhr-if, viewer.json)
 x.com##+js(no-xhr-if, viewer_context.json)
 xda-developers.com##+js(href-sanitizer, a[href^="https://redirect.viglink.com/?"][href*="ourl=http"], ?ourl)
@@ -12940,6 +12943,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||analytics.fnni.com^
 ||analytics.footballdb.com^
 ||analytics.foresee.com^
+||analytics.formassembly.com^
 ||analytics.formstack.com^
 ||analytics.freemake.com^
 ||analytics.freespee.com^
@@ -15128,6 +15132,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||automotive-business.vodafone.com^
 ||automotive.autodeskcommunications.com^
 ||automotive.balluff.com^
+||autoooze.com^
 ||autoowns.com^
 ||autoscout24.de^$ping
 ||autotrader.com/*/pep?pixallId
@@ -18159,6 +18164,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||collect.cap.ch^
 ||collect.chaordicsystems.com^
 ||collect.cloudsponge.com^
+||collect.daangn.com^
 ||collect.deel.com^
 ||collect.elvia.ch^
 ||collect.ezidox.com^
@@ -23893,6 +23899,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||fiawmk.empik.com^
 ||fiber.zayo.com^
 ||fichub.com/plugins/adobe/lib/$xhr,domain=natgeotv.com,important
+||fictioncoop.com^
 ||fideuram.it/js/cookie-manager/tracking-scripts.js
 ||fiduciaryfirst.actonservice.com^
 ||fieldconfig.com^
@@ -23930,6 +23937,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||finaloptics.com^
 ||finalyticsdata.com^$third-party
 ||financefear.com^
+||financegrab.com^
 ||financepunch.com^
 ||financialeducation-info.uchicago.edu^
 ||financialservices.nada.org^
@@ -24114,6 +24122,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||flya.me/eventtrack
 ||flyflightstar.com^
 ||flyingpt.com^$third-party
+||flyrighttees.com^
 ||flystranger.com^
 ||flysupercars.com^
 ||flyyoung.net^
@@ -24140,6 +24149,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||fnoqgg.roninwear.com^
 ||fnvma.milanuncios.com^
 ||focalvocabulary.com^
+||focusedrider.com^
 ||focusfitwear.com^
 ||fog.pixual.co^
 ||fogl1onf.com^$third-party
@@ -24274,6 +24284,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||forpci3.siege-corp.com^
 ||fortbeach.com^
 ||forter.com^$third-party
+||forthsocial.com^
 ||fortunatemark.com^
 ||fortune.com/comscore-json/
 ||fortvision.com^$third-party
@@ -24497,6 +24508,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||friendbuy.com^$third-party
 ||friendlycrayon.com^
 ||friendlyfold.com^
+||friendlylook.com^
 ||friends.hyll.com^
 ||frodx.com^$third-party
 ||frog.editorx.com^
@@ -24810,6 +24822,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||garryslist.org/device_fingerprints
 ||garryslist.org/s/static/array.js
 ||garryslist.org/s/static/web-vitals.js
+||garterbox.com^
 ||garvum.julesb.co.uk^
 ||gas-sensing.spec-sensors.com^
 ||gaslessgrapes.com^
@@ -25307,6 +25320,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||globalcommunications.sc.com^
 ||globale-analytics-sdk.global-e.com^
 ||globaleloqua.americanexpress.com^
+||globalgloss.com^
 ||globallearningsystems.actonservice.com^
 ||globalmed.actonservice.com^
 ||globalorders.net^
@@ -31958,6 +31972,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||logofa.st/js/script.js
 ||logomet.com^
 ||logql.yahoo.co.jp^
+||logr-in.com^$third-party
 ||logr-ingest.com^$third-party
 ||logrocket.com^$third-party
 ||logrocket.io^$third-party
@@ -32623,6 +32638,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||manilazoo.com^
 ||manomano.*/api/v1/sp-tracking/
 ||manscaped.com/rud-dataplane/
+||mansempire.com^
 ||manua.ls/gtag
 ||manufacturing.autodeskcommunications.com^
 ||manydiamonds.com^
@@ -37415,6 +37431,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||next.rikunabi.com/api/logRecommendRealtimeI2AV2
 ||nextdoor.*/ajax/ping_ndas/
 ||nextdoor.com/events/
+||nextfemale.com^
 ||nextsmarty.com^
 ||nextstat.com^$third-party
 ||nexttopchef.com^
@@ -39952,6 +39969,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||posgrados-unisabana-edu-co-1207474081.p04.elqsandbox.com^
 ||posgrados.unisabana.edu.co^
 ||poshmark.com/trck/
+||poshtubs.com^
 ||possibilities.theajinetwork.com^
 ||possibleboats.com^
 ||possiblepencil.com^
@@ -47720,6 +47738,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||smwvlc.intermixonline.com^
 ||smxmlr.shimojima.jp^
 ||smy.iheart.com^
+||snackmittens.com^
 ||snacksalive.com^
 ||snacktoken.com^
 ||snakenecklace.com^
@@ -48341,6 +48360,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||spicesonwheels.com^
 ||spicevikings.com^
 ||spicyframes.com^
+||spicyprints.com^
 ||spider-mich.com^$third-party
 ||spiffymachine.com^
 ||spigte.shopee.tw^
@@ -49457,6 +49477,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||static.rebelboost.com/tracking/
 ||static.republika.co.id/js/tracker.js
 ||static.shopmy.us/Affiliates/sms_aff_clicktrack.js
+||static.slatecdn.net/mixpanel/
 ||static.tblcontent.com/*/loader.privacy.js$redirect=noop.js,domain=israelnationalnews.com
 ||static.whatsapp.net.iberostar.com^
 ||static.ws.126.net/utf8/3g/util/antanalysis.min.js$domain=163.com
@@ -52525,6 +52546,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||theme.echovisuals.com^
 ||themegoats.com^
 ||themepicker.com^
+||themerun.com^
 ||themesltd.com/online-users-counter/$third-party
 ||theoplayer.com/t?
 ||thepetcube.com^
@@ -58645,6 +58667,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||workers.dev/js/script.js
 ||workforcetrends.advancedtech.com^
 ||workhorsefunds.com^
+||workingeagle.com^
 ||workoperation.com^
 ||workplace.ricoh.de^
 ||workplace.ricoh.ie^

@@ -1720,6 +1720,8 @@ $websocket,domain=wap.yushuwu.cloud
 16888.com##.cardataclass
 168gamer.com,168gamer.net##.b_tad
 169bbs.com##.a_f
+169bbs.com##.t_f > div[style="text-align:center;overflow:hidden;margin-bottom:10px;"]
+169bbs.com##.wp[style="width:1200px;"]
 16fan.com##.item-newad
 16sucai.com##.pindao_ad2
 16sucai.com,bbxxbbs.net##table[width="960"]
@@ -3563,7 +3565,6 @@ $websocket,domain=wap.yushuwu.cloud
 @@||pptv.com/webdelivery/webafp?cb=loadAdStatus&*sports.pp
 @@||primamedia.ru/media/js/reklama.js
 @@||pro.gooooal.com/ad/ad_2.js
-@@||programiz.com/imads.js
 @@||pttplay.com/js/momo/adsbygoogle.js
 @@||pub.alimama.com/common/adzone/
 @@||pub.network^$script,domain=creaders.net
@@ -10602,6 +10603,7 @@ zzzyk.com###Tinfo
 ||199.180.100.185/love44^
 ||1990tu.com^$third-party
 ||1999019.com^
+||199taiirg.com^
 ||19dkfu1wg.com^
 ||1a7pxa2r7.com^
 ||1aa0yygqst.com^
@@ -11331,6 +11333,7 @@ zzzyk.com###Tinfo
 ||62mao.com/52
 ||63007.com:82/haodxi.js
 ||63ef.com^*.js
+||63wtvn4rt3.com^
 ||63ys.com/*/gct.js
 ||63ys.com/ggg/
 ||644446.com^
@@ -12858,6 +12861,7 @@ zzzyk.com###Tinfo
 ||briefcase95.com^
 ||brirriek.com^
 ||browserscan.net/dist/adspower_zh.
+||bs2c383zj3.com^
 ||bshhyxoy62.com^
 ||bslbpb.icu^
 ||bt-tt.com/ad
@@ -12990,6 +12994,7 @@ zzzyk.com###Tinfo
 ||c114.com.cn/default_inc/a/images/
 ||c114.com.cn/js/channel.js
 ||c114.com.cn^*/js/ad_load-new.js
+||c13yw0ft3l.com^
 ||c166fuy29o.com^
 ||c1km4.com/mobile/app.js
 ||c1qm3mg41.com^
@@ -13445,6 +13450,7 @@ zzzyk.com###Tinfo
 ||crxs.me/service/assets/core-state.
 ||crzzbyrea5.com^
 ||cs.37see.com^$third-party
+||csagy26co.com^
 ||csaimall.com^$popup,third-party
 ||cscbd31jv.com^
 ||csdn.net/ggmm/
@@ -14599,6 +14605,7 @@ zzzyk.com###Tinfo
 ||gfblaghzk2.com^
 ||gfehmnq5e.com^
 ||gfh9j4wyub.com^
+||gfjfgl3cc6.com^
 ||gfnulonelb.com^
 ||gfvk.cn^
 ||gg-led.com/uploadFile/uploadCompanyLogo/*.gif
@@ -15541,6 +15548,7 @@ zzzyk.com###Tinfo
 ||inte.sogou.com^
 ||inte.sogoucdn.com^$domain=~index.sogou.com|~zhishu.sogou.com
 ||intercede77.com^
+||interesting29.com^
 ||interesting44.com^
 ||invalidation93.com^
 ||invocation22.com^
@@ -16338,6 +16346,7 @@ zzzyk.com###Tinfo
 ||lihuasoft.net/images/ad_
 ||liisex.com/images/banners/
 ||likelihood55.com^
+||likfyuha1h.com^
 ||linecg.com/uploads/banner/
 ||lingdianshuwu.com/js/content
 ||link114.cn/template/js/showpics_
@@ -17090,6 +17099,7 @@ zzzyk.com###Tinfo
 ||nongjitong.com/adm/
 ||normally97.com^
 ||notlwkjg8.com^
+||nowcuebnkd.icu^
 ||nownews.com/assets/js/setAds.js
 ||noxtzixkdg.com^
 ||nplsxlziftfbnk.com^
@@ -17166,6 +17176,7 @@ zzzyk.com###Tinfo
 ||oarlock47.top^
 ||obstetrician36.com^
 ||obv3epx22d.com^
+||occ4gaa8on.com^
 ||ocvdi0rum.com^
 ||oczeilqyw.com^
 ||od6992uotl.com^
@@ -18647,6 +18658,7 @@ zzzyk.com###Tinfo
 ||t5a64j1v4.com^
 ||t5gp7rzz4.com^
 ||t6ec3seyq.com^
+||t763tnrfrj.com^
 ||t77uhajw5f.com^
 ||t7fv5mjt8i.com^
 ||t7h2otlhd.com^
@@ -19348,6 +19360,7 @@ zzzyk.com###Tinfo
 ||voc.com.cn/adsClick/
 ||voc.com.cn/js/xc/
 ||voc.com.cn/static/web/js/creattwo11.js
+||vohhkihneg.icu^
 ||volcano93.top^
 ||volleyball32.com^
 ||vophiptv.com^
@@ -19397,6 +19410,7 @@ zzzyk.com###Tinfo
 ||vxotu.com/i/*.gif
 ||vxydbok.com^
 ||vyczp.cn^
+||vyjpuhny.com^
 ||vyq5segjv.com^
 ||vysr4o0eg.com^
 ||vytf0mqa0.com^
