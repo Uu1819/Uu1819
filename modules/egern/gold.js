@@ -41,7 +41,7 @@ export default async function (ctx) {
   const children = [
     { type: 'stack', direction: 'row', children: [txt('国际黄金', 13, SUB), { type: 'spacer' }, txt(last(xau).date, 11, SUB)] },
     { type: 'stack', direction: 'row', alignItems: 'center', gap: 8, children: [
-      txt('¥' + goldCny.toFixed(2), 26, C, 'bold'), txt('/克', 12, SUB),
+      { type: 'text', text: '¥' + goldCny.toFixed(2), font: { size: 26, weight: 'bold' }, textColor: C, maxLines: 1, minScale: 0.5 }, txt('/克', 12, SUB),
       txt(pct(goldCny, goldPrev), 13, goldCny >= goldPrev ? '#dc2626' : '#16a34a', 'semibold') ] },
     txt(`近30日均价 ¥${avg30.toFixed(2)}/克 · 汇率 ${rate.toFixed(4)}`, 11, SUB),
   ];
