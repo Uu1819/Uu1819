@@ -13,20 +13,22 @@ export default async function (ctx) {
   if (!rates) return fail('数据获取失败，稍后刷新');
   const now = new Date();
   const timeStr = String(now.getHours()).padStart(2,'0') + ':' + String(now.getMinutes()).padStart(2,'0');
-  const rows = [
-    ['🇺🇸 1 美元 =', '🇨🇳 ' + (1/rates.USD).toFixed(2) + ' 元'],
-    ['🇪🇺 1 欧元 =', '🇨🇳 ' + (1/rates.EUR).toFixed(2) + ' 元'],
-    ['🇬🇧 1 英镑 =', '🇨🇳 ' + (1/rates.GBP).toFixed(2) + ' 元'],
-    ['🇨🇳 1 元   =', '🇭🇰 ' + rates.HKD.toFixed(2) + ' 港币'],
-    ['🇨🇳 1 元   =', '🇯🇵 ' + rates.JPY.toFixed(2) + ' 日元'],
-    ['🇨🇳 1 元   =', '🇰🇷 ' + rates.KRW.toFixed(2) + ' 韩元'],
-    ['🇨🇳 1 元   =', '🇹🇷 ' + rates.TRY.toFixed(2) + ' 里拉'],
-  ].map(([l, r]) => ({ type: 'stack', direction: 'row', children: [txt(l, 15, SUB), { type: 'spacer' }, txt(r, 15, C)] }));
-  return { type: 'widget', backgroundColor: BG, padding: [12, 14], gap: 7,
+  const item = (flag, name, val) => ({ type: 'stack', direction: 'column', gap: 2, children: [
+    txt(flag + ' ' + name, 12, SUB), txt(val, 17, C, 'semibold') ] });
+  const col = items => ({ type: 'stack', direction: 'column', gap: 10, flex: 1, children: items });
+  return { type: 'widget', backgroundColor: BG, padding: [12, 14], gap: 8,
     refreshAfter: new Date(Date.now() + 60*60000).toISOString(),
     children: [
       { type: 'stack', direction: 'row', children: [txt('汇率 · ' + timeStr, 17, C, 'bold'), { type: 'spacer' }, txt('↻', 14, SUB)] },
-      ...rows,
-      txt('Exchange Rates · ' + timeStr, 11, SUB),
+      { type: 'stack', direction: 'row', gap: 12, children: [
+        col([ item('🇺🇸','1 美元','¥' + (1/rates.USD).toFixed(2)),
+              item('🇬🇧','1 英镑','¥' + (1/rates.GBP).toFixed(2)),
+              item('🇯🇵','1 元兑日元','¥' + rates.JPY.toFixed(2)),
+              item('🇹🇷','1 元兑里拉','₺' + rates.TRY.toFixed(2)) ]),
+        col([ item('🇪🇺','1 欧元','¥' + (1/rates.EUR).toFixed(2)),
+              item('🇭🇰','1 元兑港币','HK$' + rates.HKD.toFixed(2)),
+              item('🇰🇷','1 元兑韩元','₩' + rates.KRW.toFixed(0)),
+              item('🇨🇳','人民币','基准') ]),
+      ] },
     ] };
 }
