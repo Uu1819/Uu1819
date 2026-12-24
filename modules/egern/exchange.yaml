@@ -10,7 +10,7 @@ rules:
 scriptings:
   - generic:
       name: exchange-widget
-      script_url: https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/egern/exchange.js?v=4
+      script_url: https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/egern/exchange.js?v=5
       timeout: 20
 widgets:
   - name: 汇率

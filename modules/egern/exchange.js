@@ -19,7 +19,7 @@ export default async function (ctx) {
   return { type: 'widget', backgroundColor: BG, padding: [12, 14], gap: 10,
     refreshAfter: new Date(Date.now() + 60*60000).toISOString(),
     children: [
-      { type: 'stack', direction: 'row', children: [txt('汇率 · ' + timeStr, 15, C, 'bold'), { type: 'spacer' }, txt('↻', 14, SUB)] },
+      { type: 'stack', direction: 'row', children: [txt('汇率', 15, C, 'bold'), { type: 'spacer' }, txt(timeStr, 13, SUB)] },
       { type: 'stack', direction: 'row', gap: 12, children: [
         col([ item('🇺🇸','1 美元','¥' + (1/rates.USD).toFixed(2)),
               item('🇬🇧','1 英镑','¥' + (1/rates.GBP).toFixed(2)),
