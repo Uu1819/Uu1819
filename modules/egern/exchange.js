@@ -21,8 +21,8 @@ export default async function (ctx) {
     ['🇨🇳 1 元   =', '🇯🇵 ' + rates.JPY.toFixed(2) + ' 日元'],
     ['🇨🇳 1 元   =', '🇰🇷 ' + rates.KRW.toFixed(2) + ' 韩元'],
     ['🇨🇳 1 元   =', '🇹🇷 ' + rates.TRY.toFixed(2) + ' 里拉'],
-  ].map(([l, r]) => ({ type: 'stack', direction: 'row', gap: 8, children: [txt(l, 14, SUB), txt(r, 14, SUB)] }));
-  return { type: 'widget', backgroundColor: BG, padding: [12, 14], gap: 5,
+  ].map(([l, r]) => ({ type: 'stack', direction: 'row', children: [txt(l, 15, SUB), { type: 'spacer' }, txt(r, 15, C)] }));
+  return { type: 'widget', backgroundColor: BG, padding: [12, 14], gap: 7,
     refreshAfter: new Date(Date.now() + 60*60000).toISOString(),
     children: [
       { type: 'stack', direction: 'row', children: [txt('汇率 · ' + timeStr, 17, C, 'bold'), { type: 'spacer' }, txt('↻', 14, SUB)] },
