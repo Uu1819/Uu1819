@@ -48,6 +48,6 @@ export default async function (ctx) {
   if (xag.length) children.push(row('国际白银', last(xag).close * rate / OZ, (last(xag).close-prev(xag).close)/prev(xag).close*100));
   if (au.length) children.push(row('上海黄金', last(au).close, (last(au).close-prev(au).close)/prev(au).close*100));
   if (ag.length) children.push(row('上海白银', last(ag).close / 1000, (last(ag).close-prev(ag).close)/prev(ag).close*100));
-  return { type: 'widget', backgroundColor: BG, padding: [12, 14], gap: 6,
+  return { type: 'widget', backgroundColor: BG, padding: [12, 14], gap: 10,
     refreshAfter: new Date(Date.now() + 20*60000).toISOString(), children };
 }
