@@ -22,13 +22,13 @@ export default async function (ctx) {
       { type: 'stack', direction: 'row', children: [txt('汇率', 15, C, 'bold'), { type: 'spacer' }, txt(timeStr, 13, SUB)] },
       { type: 'stack', direction: 'row', gap: 12, children: [
         col([ item('🇺🇸','1 美元','¥' + (1/rates.USD).toFixed(2)),
+              item('🇪🇺','1 欧元','¥' + (1/rates.EUR).toFixed(2)),
               item('🇬🇧','1 英镑','¥' + (1/rates.GBP).toFixed(2)),
-              item('🇯🇵','1 元兑日元','¥' + rates.JPY.toFixed(2)),
-              item('🇹🇷','1 元兑里拉','₺' + rates.TRY.toFixed(2)) ]),
-        col([ item('🇪🇺','1 欧元','¥' + (1/rates.EUR).toFixed(2)),
-              item('🇭🇰','1 元兑港币','HK$' + rates.HKD.toFixed(2)),
-              item('🇰🇷','1 元兑韩元','₩' + rates.KRW.toFixed(0)),
               item('🇨🇳','人民币','基准') ]),
+        col([ item('🇭🇰','1 元兑港币','HK$' + rates.HKD.toFixed(2)),
+              item('🇯🇵','1 元兑日元','¥' + rates.JPY.toFixed(2)),
+              item('🇰🇷','1 元兑韩元','₩' + rates.KRW.toFixed(0)),
+              item('🇹🇷','1 元兑里拉','₺' + rates.TRY.toFixed(2)) ]),
       ] },
     ] };
 }
