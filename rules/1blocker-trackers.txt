@@ -3969,7 +3969,6 @@ $third-party,xmlhttprequest,domain=opensubtitles.org
 ://data.*/v1/interact?
 ://data.*=L2cvY29sbGVjd
 ://datacollector.*/event
-://dd.*/tags.js
 ://dwh-prod.*/de.npg/
 ://e.*/open?$image
 ://edge-client/$domain=barrons.com
@@ -4709,7 +4708,6 @@ $third-party,xmlhttprequest,domain=opensubtitles.org
 @@||datadome.monster.com.first-party-js.datadome.co^$script,domain=monster.com
 @@||datadome.secure-hotel-booking.com.first-party-js.datadome.co^$script,domain=secure-hotel-booking.com
 @@||dc.services.visualstudio.com/v2/track$xmlhttprequest,domain=aiskillsnavigator.microsoft.com
-@@||dd.auspost.com.au/tags.js$script,~third-party
 @@||dd.blackhawknetwork.com.first-party-js.datadome.co^$domain=redeem.rewardlink.com
 @@||dd.goflink.com.first-party-js.datadome.co^$domain=goflink.com
 @@||dd.jaycar.com.au.first-party-js.datadome.co^$script,third-party,domain=jaycar.com.au
@@ -6952,11 +6950,13 @@ www.reddit.com##+js(json-prune, data.children.[].data.outbound_link)
 www.reddit.com,sh.reddit.com###main-content:has(>shreddit-title[title$="r/uBlockOrigin"])+#right-sidebar-container [data-slug="pdp_right_rail_related"]
 www.reddit.com,sh.reddit.com##in-feed-community-recommendations:is([subreddit-name="uBlockOrigin"],[subreddit-id="t5_37z6i"])
 www.reddit.com,sh.reddit.com##shreddit-title[title$="r/uBlockOrigin"]~:is([id^="comment-tree-content-anchor-"],shreddit-comment-tree)~div:has(>[id^="answers-suggested-queries"])
-x.com##+js(no-fetch-if, method:/POST/i /timeline\.json|update\.json/)
+x.com##+js(no-fetch-if, api.x.com/1.1/session/update.json method:POST)
+x.com##+js(no-fetch-if, method:/POST/i timeline.json)
 x.com##+js(no-fetch-if, viewer.json)
 x.com##+js(no-fetch-if, viewer_context.json)
 x.com##+js(no-xhr-if, /i/api/1.1/flow/viewer.json)
-x.com##+js(no-xhr-if, method:/POST/i /timeline\.json|update\.json/)
+x.com##+js(no-xhr-if, api.x.com/1.1/session/update.json method:POST)
+x.com##+js(no-xhr-if, method:/POST/i timeline.json)
 x.com##+js(no-xhr-if, viewer.json)
 x.com##+js(no-xhr-if, viewer_context.json)
 xda-developers.com##+js(href-sanitizer, a[href^="https://redirect.viglink.com/?"][href*="ourl=http"], ?ourl)
@@ -7443,6 +7443,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||a.weareknitters.se^
 ||a.wheelabratorgroup.com^
 ||a.wishabi.com/track.gif?
+||a.www.walmart.com/analytics
 ||a.zleep.com^
 ||a013.com^$third-party
 ||a1.api.bbc.co.uk^
@@ -12337,6 +12338,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||airserve.net^$third-party
 ||airtable.com/internal/
 ||airtel.in/analytics/pixel?
+||airwallex.com/airtracker/
 ||aisiteanalytics.com^
 ||aitotop.com^*/collect.js?
 ||aiv-delivery.net/Events/
@@ -13572,6 +13574,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||api.blink.net/a/
 ||api.bluecore.app/api/track/
 ||api.bookvillage.app/analytics/track
+||api.browser.lol/*/client/logs
 ||api.browser.lol/v7/client/logs
 ||api.bunzlaucastle.com^
 ||api.bus-location.1507t.xyz/3.0/ping
@@ -13582,6 +13585,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||api.country.is^$third-party
 ||api.croct.io^
 ||api.dappier.com/app/widget/logwidgetevent
+||api.data.pt.mcclatchy.com^
 ||api.deepai.org/log_stat
 ||api.digitalpiloten.org^
 ||api.doctolib.fr/nr_insert_
@@ -13639,12 +13643,14 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||api.sae.systems^
 ||api.samsungfind.com/log-collector
 ||api.sardine.ai/assets/loader.min.js$third-party
+||api.sdk.letscooee.com/v1/event/track-page-unload
 ||api.sided.co/embed/registerDebateEvent
 ||api.sided.co/embed/updateSession
 ||api.sovendus.com/js/landing.js
 ||api.stopad.io/link/*/pixel$image,1p,redirect=1x1.gif
 ||api.streamelements.com/science/
 ||api.tacotax.fr/v2/amplitude_trackers
+||api.tagembed.com/embed/log-uri
 ||api.takealot.com^$ping
 ||api.tally.so/forms/*/events
 ||api.tblcontent.com*/log/
@@ -19553,6 +19559,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||d.xapcard.com^
 ||d10lpsik1i8c69.cloudfront.net^
 ||d11bdev7tcn7wh.cloudfront.net^
+||d142xaskhyz56v.cloudfront.net^
 ||d14pdm1b7fi5kh.cloudfront.net/script.js
 ||d169bbxks24g2u.cloudfront.net^
 ||d16fk4ms6rqz1v.cloudfront.net^
@@ -23596,6 +23603,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||ezobam.jdsports.nl^
 ||ezoic.net/ezqlog?
 ||ezoicanalytics.com/analytics.js
+||ezremove.ai/common/js/ga.js
 ||ezstat.ru^
 ||ezuhbd.industrialdiscount.it^
 ||ezvjys.belezanaweb.com.br^
@@ -24510,6 +24518,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||friendlyfold.com^
 ||friendlylook.com^
 ||friends.hyll.com^
+||friskyfever.com^
 ||frodx.com^$third-party
 ||frog.editorx.com^
 ||frog.wix.com/da-client$image,redirect=1x1.gif,domain=deviantart.com
@@ -24604,6 +24613,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||fullcircleinsights.com^$third-party
 ||fullerton-app.hotdoc.com.au^
 ||fulllab.com.br^$third-party
+||fullpeek.com^
 ||fullrestore.net^
 ||fullscreen.nz/v1/tracking/$domain=threenow.co.nz
 ||fullstory.com/s/fs.js$script
@@ -24613,13 +24623,16 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||fun-hits.com^$third-party
 ||functionalcrown.com^
 ||functionalfeather.com^
+||fundguidebook.com^
 ||fundingchoicesmessages.google.com/i/$script,domain=globo.com,important
 ||fundraising.centuryresources.com^
+||fundsrevealed.com^
 ||funkpit.com^
 ||funnelbox.actonservice.com^
 ||funneld.com^$third-party
 ||funnelserv.systems^
 ||funnelytics.io^$third-party
+||funnyhobby.com^
 ||funoverbored.com^
 ||funoverflow.com^
 ||funstage.com^$third-party
@@ -28962,6 +28975,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||insight.redflashgroup.com^
 ||insight.velocify.com^
 ||insight.wittkieffer.com^
+||insightech.com^$third-party
 ||insightera.com^$third-party
 ||insightgrit.com^$third-party
 ||insights-mxp-cdn.coursecareers.com^
@@ -31913,6 +31927,8 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||log.rhythmtowers.com^
 ||log.rutube.ru^
 ||log.seekda.com^
+||log.shortbread.analytics.console.aws.a2z.com^
+||log.shortbread.console.api.aws^
 ||log.sina.cn^
 ||log.snapdeal.com^
 ||log.strawpoll.com^
@@ -32231,6 +32247,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||lrpoland.wolterskluwer.com^
 ||lrslovakia.wolterskluwer.com^
 ||lrytas.lt/counter/
+||ls.dycdn.net^
 ||lsdm.co^
 ||lsfinteractive.com^$third-party
 ||lsimg.net^*/vs.js
@@ -39466,6 +39483,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||pix.telekom-dienste.de^
 ||pix.telekom.com^
 ||pix.telekom.de^
+||pix11.com/CvbtpUrj/init.js
 ||pixad.com.tr^$third-party
 ||pixanalytics.com^$third-party
 ||pixel-a.basis.net^
@@ -40152,6 +40170,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||private.wccftech.com^
 ||privateclient.hubinternational.com^
 ||privymktg.com^$third-party
+||privyrecords.com^
 ||prkvlr.camper.com^
 ||prm.ua/en/events/
 ||prnetwork.de^$third-party
@@ -41202,6 +41221,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||redditstatic.com/shreddit/sentry-
 ||redditstream.arborapps.io^
 ||reddwarf.till-sanders.de^
+||redefinethe.net^
 ||redexecs.com^
 ||redfast.com/ping/
 ||redfastlabs.com^$third-party
@@ -41818,6 +41838,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||root9b.actonservice.com^
 ||ros3d4dbs3px.salud-masculina.info^
 ||roseincome.com^
+||rotproof.com^
 ||rottenray.com^
 ||roulette.abzorbagames.com^
 ||route.com/collect
@@ -43032,6 +43053,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||screechingstocking.com^
 ||screechingstove.com^
 ||screen13.com^$image
+||screenandhire.com^
 ||screenphotos.com^
 ||scribblestring.com^
 ||scribd.com/api/v1/events
@@ -44274,6 +44296,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||show.kbb.co.uk^
 ||showcase.inhaabit.com^
 ||showheroes.com^$third-party
+||showntour.com^
 ||showsteel.com^
 ||showstopped.com/owa/log.php
 ||showstopped.com/owa/modules/base/dist/owa.tracker.js
@@ -50818,6 +50841,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||summary.instaread.co^
 ||summerhamster.com^
 ||summerobject.com^
+||summerroofer.com^
 ||summit.edm.globalsources.com^
 ||sumo.com^$3p,domain=~beewits.com|~dante-ri.hr
 ||sumologic.com^$third-party,domain=~sumologic.net
@@ -53020,6 +53044,8 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||toolforthought.com^
 ||tools.ricoh.co.uk^
 ||tools.ricoh.de^
+||tools.shortbread.analytics.console.aws.a2z.com^
+||tools.shortbread.panorama.console.api.aws^
 ||toonboom.actonservice.com^
 ||toonboomanimation.actonservice.com^
 ||top-bloggers.com^$third-party
@@ -54593,6 +54619,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||tracker-beam.tempo.co^
 ||tracker-dot-dfty-optimeeze-leroymerlinfr.appspot.com^
 ||tracker-dot-optimeeze.appspot.com^
+||tracker-ec-force.com^$third-party
 ||tracker-rec.smart-bdash.com^
 ||tracker-remp.active.radio^
 ||tracker-remp.premiumtimesng.com^
@@ -57625,6 +57652,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||voicepins.com^
 ||voicewinds.com^
 ||void.nicopr.fr/rec$method=POST
+||voidcolor.com^
 ||voidemail.org/js/track.js
 ||voidgoo.com^
 ||voiply.actonservice.com^
