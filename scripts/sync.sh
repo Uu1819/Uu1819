@@ -148,7 +148,7 @@ pc_now=$(date +%s)
 pc_last=0
 [ -f "$PC_STATE" ] && pc_last=$(cat "$PC_STATE" 2>/dev/null || echo 0)
 if [ $((pc_now - pc_last)) -ge 172800 ]; then
-  if python3 scripts/split_paperclip.py && python3 scripts/paperclip_to_loon.py && python3 scripts/surge_to_rkmod.py > /dev/null; then
+  if python3 scripts/split_paperclip.py && python3 scripts/paperclip_to_loon.py > /dev/null; then
     echo "$pc_now" > "$PC_STATE"
     echo "split: paperclip modules (48h)"
   else
