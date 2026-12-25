@@ -2,11 +2,11 @@
 # AUTHOR: MultiClientProxyCore
 # REPO: https://github.com/Valiumlove/MultiClientProxyCore
 # SITE: https://lanxu-space.pages.dev
-# UPDATED: 2026-12-22 06:49:29
+# UPDATED: 2026-12-25 06:19:18
 # SOURCES: https://raw.githubusercontent.com/Hackl0us/SS-Rule-Snippet/master/Rulesets/Surge/Basic/foreign.list https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/proxy.txt https://raw.githubusercontent.com/sve1r/Rules-For-Quantumult-X/develop/Rules/Region/Global.list https://ruleset.skk.moe/List/domainset/cdn.conf https://ruleset.skk.moe/List/non_ip/apple_services.conf https://ruleset.skk.moe/List/non_ip/cdn.conf https://ruleset.skk.moe/List/non_ip/global.conf https://ruleset.skk.moe/List/non_ip/microsoft.conf
 # LICENSE: AGPL-3.0 / CC BY-NC-SA 4.0（声明冲突）; GPL-3.0; MIT; AGPL-3.0
-# DOMAIN: 1826
-# DOMAIN-SUFFIX: 22566
+# DOMAIN: 1827
+# DOMAIN-SUFFIX: 22571
 # DOMAIN-KEYWORD: 44
 # DOMAIN-WILDCARD: 61
 # USER-AGENT: 2
@@ -351,6 +351,7 @@ DOMAIN,cdn.clever-cloud.com
 DOMAIN,cdn.cliqz.com
 DOMAIN,cdn.cloudcraft.co
 DOMAIN,cdn.cmcmarkets.com
+DOMAIN,cdn.cnstrc.com
 DOMAIN,cdn.cnx-software.com
 DOMAIN,cdn.codeblackbelt.com
 DOMAIN,cdn.concert.io
@@ -4919,6 +4920,7 @@ DOMAIN-SUFFIX,binance.org
 DOMAIN-SUFFIX,binance.vision
 DOMAIN-SUFFIX,binanceapi.com
 DOMAIN-SUFFIX,binancecnt.com
+DOMAIN-SUFFIX,binancefuture.com
 DOMAIN-SUFFIX,binanceru.net
 DOMAIN-SUFFIX,binancezh.biz
 DOMAIN-SUFFIX,binancezh.cc
@@ -7388,6 +7390,7 @@ DOMAIN-SUFFIX,delltechcenter.com
 DOMAIN-SUFFIX,delltechnologies.com
 DOMAIN-SUFFIX,delltechnologiescapital.com
 DOMAIN-SUFFIX,delltechnologiesworld.com
+DOMAIN-SUFFIX,delta-dubbing.online
 DOMAIN-SUFFIX,delvenetworks.com
 DOMAIN-SUFFIX,demandware.com
 DOMAIN-SUFFIX,demdex.net
@@ -18570,6 +18573,7 @@ DOMAIN-SUFFIX,redditmedia.com
 DOMAIN-SUFFIX,redditspace.com
 DOMAIN-SUFFIX,redditstatic.com
 DOMAIN-SUFFIX,redditstatus.com
+DOMAIN-SUFFIX,reddituploads.com
 DOMAIN-SUFFIX,redfaptube.com
 DOMAIN-SUFFIX,redgifs.com
 DOMAIN-SUFFIX,redhat.com
@@ -22017,6 +22021,7 @@ DOMAIN-SUFFIX,veoh.com
 DOMAIN-SUFFIX,veporn.com
 DOMAIN-SUFFIX,vepornhd.club
 DOMAIN-SUFFIX,veporno.net
+DOMAIN-SUFFIX,vercel-analytics.com
 DOMAIN-SUFFIX,vercel-dns.com
 DOMAIN-SUFFIX,vercel-insights.com
 DOMAIN-SUFFIX,vercel-status.com
@@ -22026,6 +22031,7 @@ DOMAIN-SUFFIX,vercel.blog
 DOMAIN-SUFFIX,vercel.com
 DOMAIN-SUFFIX,vercel.dev
 DOMAIN-SUFFIX,vercel.events
+DOMAIN-SUFFIX,vercel.link
 DOMAIN-SUFFIX,vercel.live
 DOMAIN-SUFFIX,vercel.pub
 DOMAIN-SUFFIX,vercel.store
