@@ -1,0 +1,30 @@
+schema-version: 1
+kind: module
+
+meta:
+  id: uu1819.jparking
+  name: "捷停车签到"
+  description: "捷停车 App 停车币签到: 安装后打开捷停车 App 即可自动抓取 userId 与 token (脚本会读取一次停车支付信息请求的请求体), 之后每天 09:15 自动完成签到 (T00) 与浏览 (T01) 任务并推送停车币余额。脚本来自 FoKit/Scripts 的 jparking_sign.js, 原文件未做改动 (其 Env 框架原生支持 Surge, 文件头自带 Surge 配置说明)。注: 看视频任务 (T02) 原作者默认禁用 (有封号风险), 本模块同样不启用。"
+  author: Uu1819
+  homepage: https://github.com/Uu1819/Uu1819
+  category: "签到"
+
+mitm:
+  hostnames:
+    - "sytgate.jslife.com.cn"
+
+scripts:
+  - id: s1
+    name: "获取捷停车userId"
+    on: http-request
+    api: legacy
+    url: "https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/jparking_sign.js"
+    match: "^https:\\/\\/sytgate\\.jslife\\.com\\.cn\\/core-gateway\\/order\\/carno\\/pay\\/info"
+    body: text
+  - id: s2
+    name: "捷停车签到"
+    on: cron
+    api: legacy
+    url: "https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/jparking_sign.js"
+    cron: "15 9 * * *"
+    timeout: 60

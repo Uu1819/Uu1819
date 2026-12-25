@@ -1,0 +1,30 @@
+schema-version: 1
+kind: module
+
+meta:
+  id: uu1819.tuhu
+  name: "途虎养车积分签到"
+  description: "自动抓取途虎养车会话, 每天 08:40 自动签到 (小程序 + App 双渠道) 并推送积分结果。安装后打开途虎养车 App 或微信途虎小程序, 随便进入「我的」或积分页面, 任意带登录态的请求都会触发抓取, 弹出「获取会话: 成功」即完成。脚本由 Crazy-Z7/Task 的 Tuhyche.js 转换; 抓取已改为通配 tuhu.cn 全部子域名 (原版蹲的单个接口在新版 App 中已不出现), 无凭证的请求会静默跳过, 凭证未变化时不重复提醒。"
+  author: Uu1819
+  homepage: https://github.com/Uu1819/Uu1819
+  category: "签到"
+
+mitm:
+  hostnames:
+    - "*.tuhu.cn"
+
+scripts:
+  - id: s1
+    name: "途虎养车抓取会话"
+    on: http-request
+    api: legacy
+    url: "https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/tuhu_checkin.js"
+    match: "^https:\\/\\/[^\\/]*\\.tuhu\\.cn\\/"
+  - id: s2
+    name: "途虎养车签到"
+    on: cron
+    api: legacy
+    url: "https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/tuhu_checkin.js"
+    cron: "40 8 * * *"
+    wake: true
+    timeout: 60

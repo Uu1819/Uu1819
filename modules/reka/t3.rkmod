@@ -1,0 +1,38 @@
+schema-version: 1
+kind: module
+
+meta:
+  id: uu1819.t3
+  name: "T3打车签到"
+  description: "每天09:18自动签到与福气任务。打开T3出行小程序自动获取CK。"
+  author: Uu1819
+  homepage: https://github.com/Uu1819/Uu1819
+  category: "签到"
+
+mitm:
+  hostnames:
+    - "passenger.t3go.cn"
+
+scripts:
+  - id: s1
+    name: "T3抓取"
+    on: http-request
+    api: legacy
+    url: "https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/t3_checkin.js"
+    match: "^https:\\/\\/passenger\\.t3go\\.cn\\/"
+    body: text
+  - id: s2
+    name: "T3抓取响应"
+    on: http-response
+    api: legacy
+    url: "https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/t3_checkin.js"
+    match: "^https:\\/\\/passenger\\.t3go\\.cn\\/cua-user-api-c\\/api\\/passenger\\/v1\\/wpn\\/checkLogin"
+    body: text
+  - id: s3
+    name: "T3打车签到"
+    on: cron
+    api: legacy
+    url: "https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/t3_checkin.js"
+    cron: "18 9 * * *"
+    wake: true
+    timeout: 300

@@ -1,0 +1,42 @@
+schema-version: 1
+kind: module
+
+meta:
+  id: uu1819.tangdaren
+  name: "汤小嘟养成记"
+  description: "多账号状态监测+自动互动/收猪/开盲盒，每天07:00。打开汤小嘟小程序自动抓取账号。"
+  author: Uu1819
+  homepage: https://github.com/Uu1819/Uu1819
+  category: "签到"
+
+mitm:
+  hostnames:
+    - "*.weimobcloud.com"
+    - "*.weimob.com"
+    - "*.weimobwmc.com"
+    - "weimobcloud.com"
+    - "weimob.com"
+
+scripts:
+  - id: s1
+    name: "汤小嘟抓取"
+    on: http-request
+    api: legacy
+    url: "https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/tangdaren_checkin.js"
+    match: "^https?:\\/\\/.*\\/h5\\/"
+    body: text
+  - id: s2
+    name: "汤小嘟抓取响应"
+    on: http-response
+    api: legacy
+    url: "https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/tangdaren_checkin.js"
+    match: "^https?:\\/\\/.*\\/h5\\/"
+    body: text
+  - id: s3
+    name: "汤小嘟任务"
+    on: cron
+    api: legacy
+    url: "https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/tangdaren_checkin.js"
+    cron: "0 7 * * *"
+    wake: true
+    timeout: 300

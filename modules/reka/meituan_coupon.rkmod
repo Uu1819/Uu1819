@@ -1,0 +1,31 @@
+schema-version: 1
+kind: module
+
+meta:
+  id: uu1819.meituan_coupon
+  name: "美团每日领券"
+  description: "每天08:30自动领券。首次手动领一次存请求。"
+  author: Uu1819
+  homepage: https://github.com/Uu1819/Uu1819
+  category: "签到"
+
+mitm:
+  hostnames:
+    - "market.waimai.meituan.com"
+
+scripts:
+  - id: s1
+    name: "美团领券抓取"
+    on: http-request
+    api: legacy
+    url: "https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/meituan_coupon_checkin.js"
+    match: "^https:\\/\\/market\\.waimai\\.meituan\\.com\\/rights\\/memberLevelRights\\/drawCoupon"
+    body: text
+  - id: s2
+    name: "美团领券"
+    on: cron
+    api: legacy
+    url: "https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/meituan_coupon_checkin.js"
+    cron: "30 8 * * *"
+    wake: true
+    timeout: 60

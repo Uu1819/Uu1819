@@ -1,0 +1,31 @@
+schema-version: 1
+kind: module
+
+meta:
+  id: uu1819.qqmusic_zenmo
+  name: "QQ音乐金币任务(ZenmoFeiShi)"
+  description: "每5分钟自动做金币任务。打开QQ音乐金币签到页抓取登录态。Paperclip版另装 modules/paperclip/qqmusic.sgmodule。"
+  author: Uu1819
+  homepage: https://github.com/Uu1819/Uu1819
+  category: "签到"
+
+mitm:
+  hostnames:
+    - "u6.y.qq.com"
+
+scripts:
+  - id: s1
+    name: "QQ音乐抓取"
+    on: http-request
+    api: legacy
+    url: "https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/qqmusic_checkin.js"
+    match: "^https:\\/\\/u6\\.y\\.qq\\.com\\/cgi-bin\\/musics\\.fcg\\?(?:[^&]*&)*_webcgikey=GetSignInSummary(?:_[A-Za-z0-9_]+)?(?:&|$)"
+    body: text
+  - id: s2
+    name: "QQ音乐金币任务"
+    on: cron
+    api: legacy
+    url: "https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/qqmusic_checkin.js"
+    cron: "*/5 * * * *"
+    wake: true
+    timeout: 300

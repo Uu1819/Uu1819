@@ -1,0 +1,31 @@
+schema-version: 1
+kind: module
+
+meta:
+  id: uu1819.paperclip.wedome
+  name: "味多美签到"
+  description: "Paperclip 单独模块: 味多美签到。先打开对应 App/小程序抓 Cookie(通知获取成功), 之后按原时间自动签到, 单独通知。capture 改成 # 可关抓取与 MITM 解密(签到照常)。"
+  author: Uu1819
+  homepage: https://github.com/Uu1819/Uu1819
+  category: "签到"
+
+mitm:
+  hostnames:
+    - "scrm-b.zjian.net"
+
+scripts:
+  - id: s1
+    name: "味多美签到"
+    on: cron
+    api: legacy
+    url: "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/wedome/wedome.js"
+    cron: "10 8 * * *"
+    timeout: 120
+    args: { argument: "merge=false" }
+  - id: s2
+    name: "味多美签到 Cookie"
+    on: http-response
+    api: legacy
+    url: "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/wedome/wedome.js"
+    match: "^https:\\/\\/scrm-b\\.zjian\\.net\\/api\\/member\\/(minaLogin|find)"
+    body: text

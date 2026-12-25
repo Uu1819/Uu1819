@@ -1,0 +1,30 @@
+schema-version: 1
+kind: module
+
+meta:
+  id: uu1819.paperclip.camscanner
+  name: "扫描全能王抽奖"
+  description: "Paperclip 单独模块: 扫描全能王抽奖。先打开对应 App/小程序抓 Cookie(通知获取成功), 之后按原时间自动签到, 单独通知。capture 改成 # 可关抓取与 MITM 解密(签到照常)。"
+  author: Uu1819
+  homepage: https://github.com/Uu1819/Uu1819
+  category: "签到"
+
+mitm:
+  hostnames:
+    - "api-cs.intsig.net"
+
+scripts:
+  - id: s1
+    name: "扫描全能王抽奖"
+    on: cron
+    api: legacy
+    url: "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/camscanner/camscanner.js"
+    cron: "15 10 * * *"
+    timeout: 120
+    args: { argument: "merge=false" }
+  - id: s2
+    name: "扫描全能王抽奖 Cookie"
+    on: http-request
+    api: legacy
+    url: "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/camscanner/camscanner.cookie.js"
+    match: "^https:\\/\\/api-cs\\.intsig\\.net\\/user\\/cs\\/get_user_attribute"

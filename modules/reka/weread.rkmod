@@ -1,0 +1,29 @@
+schema-version: 1
+kind: module
+
+meta:
+  id: uu1819.weread
+  name: "微信读书合集"
+  description: "无限卡解锁 + 界面精简，合并自 wxds.module（89996462）与 WeRead.sgmodule（Maasea），两个脚本拦截的接口不重叠"
+  author: Uu1819
+  homepage: https://github.com/Uu1819/Uu1819
+
+mitm:
+  hostnames:
+    - "i.weread.qq.com"
+
+scripts:
+  - id: s1
+    name: "微信读书无限卡解锁"
+    on: http-response
+    api: legacy
+    url: "https://raw.githubusercontent.com/89996462/Quantumult-X/main/ycdz/txwxds.js"
+    match: "^https:\\/\\/i\\.weread\\.qq\\.com\\/pay\\/memberCardSummary"
+    body: text
+  - id: s2
+    name: "微信阅读精简"
+    on: http-response
+    api: legacy
+    url: "https://raw.githubusercontent.com/Maasea/sgmodule/master/Script/WeRead/weread.js"
+    match: "https:\\/\\/i\\.weread\\.qq\\.com\\/(book\\/(reading[sS]tat|chapterReview)|user\\/profile|groups\\/readerEntrance|review\\/list|mobileSync)"
+    body: text

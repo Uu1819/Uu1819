@@ -1,0 +1,31 @@
+schema-version: 1
+kind: module
+
+meta:
+  id: uu1819.teld
+  name: "特来电签到"
+  description: "每天 08:25 自动签到。先在特来电小程序「我的 → 签到」选奖品并开始打卡，再进签到页一次完成凭证捕获。原脚本 ZenmoFeiShi/Qx teld.js, Surge 适配版每小时随上游同步。"
+  author: Uu1819
+  homepage: https://github.com/Uu1819/Uu1819
+  category: "签到"
+
+mitm:
+  hostnames:
+    - "sgi.teld.cn"
+    - "sgi.teld.cc"
+
+scripts:
+  - id: s1
+    name: "特来电CK抓取"
+    on: http-request
+    api: legacy
+    url: "https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/teld_checkin.js"
+    match: "^https:\\/\\/sgi\\.teld\\.(?:cn|cc)\\/api\\/[Ii]nvoke"
+  - id: s2
+    name: "特来电签到"
+    on: cron
+    api: legacy
+    url: "https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/teld_checkin.js"
+    cron: "25 8 * * *"
+    wake: true
+    timeout: 180

@@ -1,0 +1,30 @@
+schema-version: 1
+kind: module
+
+meta:
+  id: uu1819.laichong
+  name: "莱充签到"
+  description: "每日 08:45 自动签到+视频+分享任务。先打开莱充小程序任意页面抓取授权(通知\"CK 已保存\")。"
+  author: Uu1819
+  homepage: https://github.com/Uu1819/Uu1819
+  category: "签到"
+
+mitm:
+  hostnames:
+    - "saas.laichon.com"
+
+scripts:
+  - id: s1
+    name: "莱充抓取"
+    on: http-request
+    api: legacy
+    url: "https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/laichong_checkin.js"
+    match: "^https:\\/\\/saas\\.laichon\\.com\\/api\\/app\\/.*"
+  - id: s2
+    name: "莱充签到"
+    on: cron
+    api: legacy
+    url: "https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/laichong_checkin.js"
+    cron: "45 8 * * *"
+    wake: true
+    timeout: 300

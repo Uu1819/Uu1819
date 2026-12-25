@@ -1,0 +1,30 @@
+schema-version: 1
+kind: module
+
+meta:
+  id: uu1819.wetalk
+  name: "WeTalk签到"
+  description: "每日 08:20/20:20 自动签到与视频奖励。先打开 WeTalk App 进签到/余额页面抓取账号。"
+  author: Uu1819
+  homepage: https://github.com/Uu1819/Uu1819
+  category: "签到"
+
+mitm:
+  hostnames:
+    - "api.wetalkapp.com"
+
+scripts:
+  - id: s1
+    name: "WeTalk抓取"
+    on: http-request
+    api: legacy
+    url: "https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/wetalk_checkin.js"
+    match: "^https:\\/\\/api\\.wetalkapp\\.com\\/app\\/(?:queryBalanceAndBonus|checkIn|videoBonus)"
+  - id: s2
+    name: "WeTalk签到"
+    on: cron
+    api: legacy
+    url: "https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/wetalk_checkin.js"
+    cron: "20 8,20 * * *"
+    wake: true
+    timeout: 300
