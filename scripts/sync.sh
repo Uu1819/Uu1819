@@ -34,7 +34,7 @@ while IFS=$'\t' read -r name url mode; do
   tmp="$(mktemp)"
   if curl -fsSL --max-time 120 "$url" -o "$tmp" && [ -s "$tmp" ]; then
     if [ "$name" = "China.list" ] && [ -f scripts/china_extra.list ]; then
-      { cat "$tmp"; echo ""; echo "# ===== 本地补充 (scripts/china_extra.list) ====="; cat scripts/china_extra.list; } | awk '/^#/ {print; next} NF==0 {print; next} !seen[$0]++ {print}' > "$tmp.merged" && mv "$tmp.merged" "$tmp"
+      { cat "$tmp"; echo ""; echo "# ===== 本地补充 (scripts/china_extra.list) ====="; cat scripts/china_extra.list; echo ""; echo "# ===== ChinaMax 静态 (scripts/chinamax_static.list) ====="; grep -v "^#" scripts/chinamax_static.list; } | awk '/^#/ {print; next} NF==0 {print; next} !seen[$0]++ {print}' > "$tmp.merged" && mv "$tmp.merged" "$tmp"
     fi
     if [ "${mode:-}" = "xptv" ]; then
       conv="$(mktemp)"
