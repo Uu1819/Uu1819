@@ -42,6 +42,9 @@ while IFS=$'\t' read -r name url mode; do
     if [ "$name" = "Apple.list" ] && [ -f scripts/apple_static.list ]; then
       { cat "$tmp"; echo ""; echo "# ===== Apple 静态 (scripts/apple_static.list) ====="; grep -v "^#" scripts/apple_static.list; } | awk '/^#/ {print; next} NF==0 {print; next} !seen[$0]++ {print}' > "$tmp.merged" && mv "$tmp.merged" "$tmp"
     fi
+    if [ "$name" = "Google.list" ] && [ -f scripts/google_static.list ]; then
+      { cat "$tmp"; echo ""; echo "# ===== Google 静态 (scripts/google_static.list) ====="; grep -v "^#" scripts/google_static.list; } | awk '/^#/ {print; next} NF==0 {print; next} !seen[$0]++ {print}' > "$tmp.merged" && mv "$tmp.merged" "$tmp"
+    fi
     if [ "${mode:-}" = "xptv" ]; then
       conv="$(mktemp)"
       convert_xptv "$tmp" > "$conv"
