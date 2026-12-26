@@ -2057,6 +2057,7 @@ $third-party,xmlhttprequest,domain=opensubtitles.org
 /indextools.js
 /ingest/*^ip=
 /ingest/array/*/config.js
+/ingest/e/*$~third-party,xmlhttprequest
 /ingest/i/v0/*
 /ingress/*^ip=
 /init?*&fallbackUserId=
@@ -3129,7 +3130,7 @@ $third-party,xmlhttprequest,domain=opensubtitles.org
 /smartTag.bundle.js
 /smartechclient.js^$script,to=netcore.co.in|netcoresmartech.com,redirect=noopjs,from=hdfcfund.com,important
 /smartpixel-1.js
-/smartpixel.$domain=~smartpixel.com|~smartpixel.tv
+/smartpixel.$domain=~smartpixel.com|~smartpixel.com.do|~smartpixel.tv
 /smarttag/smarttag-
 /smetrics.*/b/ss/*
 /smetrics.*/id?
@@ -3758,6 +3759,7 @@ $third-party,xmlhttprequest,domain=opensubtitles.org
 /web-pixel-shopify-app-pixel@
 /web-pixel-shopify-custom-pixel@
 /web-pixels@*/web-pixel-*/sandbox/modern/*
+/web-reports?context=
 /web-vitals-analytics.js
 /web-vitals-ga4.js
 /web-vitals-with-attribution.js
@@ -3966,6 +3968,7 @@ $third-party,xmlhttprequest,domain=opensubtitles.org
 ://cmpworker.
 ://collect.*/pageview
 ://collector.*/event
+://cp.*/now.js
 ://data.*/v1/interact?
 ://data.*=L2cvY29sbGVjd
 ://datacollector.*/event
@@ -6950,12 +6953,12 @@ www.reddit.com##+js(json-prune, data.children.[].data.outbound_link)
 www.reddit.com,sh.reddit.com###main-content:has(>shreddit-title[title$="r/uBlockOrigin"])+#right-sidebar-container [data-slug="pdp_right_rail_related"]
 www.reddit.com,sh.reddit.com##in-feed-community-recommendations:is([subreddit-name="uBlockOrigin"],[subreddit-id="t5_37z6i"])
 www.reddit.com,sh.reddit.com##shreddit-title[title$="r/uBlockOrigin"]~:is([id^="comment-tree-content-anchor-"],shreddit-comment-tree)~div:has(>[id^="answers-suggested-queries"])
-x.com##+js(no-fetch-if, api.x.com/1.1/session/update.json method:POST)
+x.com##+js(no-fetch-if, api.x.com/1.1/session/update.json method:/POST/i)
 x.com##+js(no-fetch-if, method:/POST/i timeline.json)
 x.com##+js(no-fetch-if, viewer.json)
 x.com##+js(no-fetch-if, viewer_context.json)
 x.com##+js(no-xhr-if, /i/api/1.1/flow/viewer.json)
-x.com##+js(no-xhr-if, api.x.com/1.1/session/update.json method:POST)
+x.com##+js(no-xhr-if, api.x.com/1.1/session/update.json method:/POST/i)
 x.com##+js(no-xhr-if, method:/POST/i timeline.json)
 x.com##+js(no-xhr-if, viewer.json)
 x.com##+js(no-xhr-if, viewer_context.json)
@@ -12265,6 +12268,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||agxwhz.bloomingdales.sa^
 ||ahachi.dietnavi.com^
 ||ahachi.dreamdenki.jp^
+||ahaphim.com^
 ||ahbyjm.fiever.com.br^
 ||aheadday.com^
 ||aheadgrow.com^
@@ -14698,6 +14702,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||apssdc.epoise.com^
 ||apssdctest.epoise.com^
 ||aptare.actonservice.com^
+||aptimesi.cmsfly.com^
 ||aptoide-mmp.aptoide.com^
 ||aptrinsic.com^$third-party
 ||apwip-dev.actonservice.com^
@@ -14936,6 +14941,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||assistancetrack.changehealthcare.com^
 ||assistant.dg1.com^
 ||assistant.watson.appdomain.cloud/analytics/
+||assistingauto.com^
 ||association.locktonaffinity.net^
 ||assoctrac.com^$third-party
 ||assure360.actonservice.com^
@@ -15609,6 +15615,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||bat.bing.net^
 ||bat.maydream.com^
 ||bathandbodyworks.com/lsXlyYa5/init.js
+||bathchannel.com
 ||batiactu.com/cap_
 ||baton.cuetv.online^
 ||bats.video.yahoo.com^
@@ -22684,6 +22691,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||embed.reddit.com/svc/shreddit
 ||embeddedanalytics.com^$third-party
 ||embedme.top/embed/extra
+||embedo.cc/api/beacon
 ||embellishedmeadow.com^
 ||emberwhisper.com^
 ||embknh.perriconemd.com^
@@ -23488,6 +23496,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||exitmonitor.com^$third-party
 ||exmeqy.smartbuyglasses.de^
 ||exoclick.com^$3p
+||exopanda.com/js/telemetry.js
 ||exorigos.com^$third-party
 ||exp.notion.so^
 ||expansioneggnog.com^
@@ -25969,6 +25978,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||goldenhelix.actonservice.com^
 ||goldenpaints.actonservice.com^
 ||goldfishgrowth.com^
+||goldrevue.com^
 ||goldsilbershop.de/go.cgi?
 ||goldstats.com^$third-party
 ||goldstudies.com^
@@ -26508,6 +26518,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||heartbreakingmind.com^
 ||heartflow.actonservice.com^
 ||hearthow.com^
+||heateon.com^
 ||heathstyle.com^
 ||heatmap.com^$third-party
 ||heatmap.it^$third-party
@@ -26586,6 +26597,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||hexagon-analytics.com^$third-party
 ||heyaxr.fashiondays.bg^
 ||heycomputers.com^
+||heycrate.com^
 ||heyday.io/idx/
 ||heyflow.co/pixel/
 ||heyhotshots.com^
@@ -26681,6 +26693,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||hitcount.dk^$third-party
 ||hitcountersonline.com^$third-party
 ||hitcounterstats.com^$third-party
+||hiteast.net^
 ||hitgraph.jp^$third-party
 ||hitmaster.de^$third-party
 ||hitmatic.com^$third-party
@@ -26862,6 +26875,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||hostingcloud.party
 ||hostinger.com/api-proxy/api/sentry/
 ||hostip.info^$third-party
+||hostwaves.com^
 ||hot-count.com^$third-party
 ||hotel-marketing.hrs.com^
 ||hotelcloset.com^
@@ -27847,6 +27861,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||imasdk.googleapis.com/js/sdkloader/ima3.js$redirect=google-ima.js,domain=ekstrabladet.dk
 ||imasdk.googleapis.com/js/sdkloader/ima3.js$redirect=google-ima.js,domain=mnetplus.world
 ||imasdk.googleapis.com/js/sdkloader/ima3.js$redirect=google-ima.js,domain=root.cz
+||imasdk.googleapis.com/js/sdkloader/ima3.js$redirect=google-ima.js,domain=thegatewaypundit.com
 ||imasdk.googleapis.com/js/sdkloader/ima3.js$redirect=noopjs,domain=minishort.com
 ||imasdk.googleapis.com/js/sdkloader/ima3.js$script,3p,redirect=google-ima.js,domain=20min.ch
 ||imasdk.googleapis.com/js/sdkloader/ima3.js$script,3p,redirect=google-ima.js,domain=4gtv.tv,important
@@ -28042,6 +28057,8 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||incapdns.net/monitor.js
 ||incentivesnetwork.net^$third-party
 ||incisive.actonservice.com^
+||incogni.com/api/web-vitals
+||incogni.com/fpomup/
 ||incomaker.com//tracking/
 ||incomehippo.com^
 ||incompetentjoke.com^
@@ -30193,6 +30210,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||kristechwire.actonservice.com^
 ||krm22.actonservice.com^
 ||kroger.com/clickstream/
+||kron4.com/CvbtpUrj/init.js
 ||kropka.onet.pl^
 ||krskux.newhaircaps.com.br^
 ||krushmedia.com^$third-party
@@ -32383,6 +32401,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||m-pathy.com^$third-party
 ||m-t.io^$third-party
 ||m-t.topya.com^
+||m-tag.tver.jp^
 ||m-test.papertrail.io^
 ||m.1gr.cz^
 ||m.acmgloballab.com^
@@ -37129,6 +37148,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||nasscom.epoise.com^
 ||nasscomtest.epoise.com^
 ||nastydollars.com/trk/
+||nasubi-no-oniwa.com/daitai/measure.js
 ||nasza-klasa.pl^*/pp_gemius
 ||natero.com^$third-party
 ||nationalaccounts.adp.com^
@@ -39361,6 +39381,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||photography.hursey.com^
 ||photohints.com^
 ||photorank.me^$third-party
+||photos.pixlee.co^
 ||photosubscribe.com^
 ||phpmyadmin.toolmonger.net.jumia.co.tz^
 ||phpstat.cntcm.com.cn^
@@ -40339,6 +40360,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||prydwen.gg/api/v1/ping/
 ||przucu.elkjop.no^
 ||ps.ex.co/cookie_sync
+||ps.log.rw^
 ||ps.pmu.fr^
 ||ps.vnexpress.net/ps/chk?
 ||psbiaf.converse.com^
@@ -48898,6 +48920,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||sst.fdiintelligence.com^
 ||sst.koelewijn.nl^
 ||sst.leroymerlin.pl^
+||sst.merchology.com^
 ||sst.shopware.com^
 ||sst.vrijopnaam.nl^
 ||sstat.3pagen.at^
@@ -49462,6 +49485,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||stat24.com^$third-party
 ||stat24.ru^$third-party
 ||statad.ru/tracker.js
+||statcatch.com^
 ||statcounter.com^$third-party
 ||statcounterfree.com^$third-party
 ||statdb.pressflex.com^
@@ -55507,6 +55531,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||trail.thomsonreuters.com^
 ||trail.thomsonreuters.in^
 ||trailheadapp.com^$third-party
+||trailsec.com^
 ||training.hager.co.uk^
 ||training.indigobusiness.co.uk^
 ||training.thunderhead.com^
@@ -57860,6 +57885,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||waitrose.com/gDaVC7/
 ||wal.wolfram.com^
 ||walbusch.de^$ping
+||walkingsmiles.com^
 ||walkourworld.com^
 ||walla.co.il/CountsHP.asp?
 ||walla.co.il/impression/
