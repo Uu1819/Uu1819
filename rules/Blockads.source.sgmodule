@@ -3,7 +3,7 @@
 #!author = RuCu6 Keywos fmz200 可莉🅥 QingRex Hey-sayiwanna 杏九
 #!category = Block Ads
 #!tag = 广告拦截模块
-#!date = 2026-12-14 20:30:30
+#!date = 2026-12-26 08:42:32
 #!arguments=百度贴吧_per_filter_video_thread:"true",IT之家_removePinnedArticles:false,IT之家_removeAllBanners:false,Spotify_tab:false,Spotify_useractivity:true,网易云音乐_MY:false,网易云音乐_DT:false,网易云音乐_FX:false,网易云音乐_PRGG:false,网易云音乐_PRRK:false,网易云音乐_PRDRD:false,网易云音乐_PRSCVPT:false,网易云音乐_PRST:false,网易云音乐_PRRR:false,网易云音乐_HMPR:false,网易云音乐_PRMST:false,网易云音乐_PRCN:false
 #!arguments-desc=百度贴吧_per_filter_video_thread: 拦截推荐页面视频帖\n此项决定是否拦截首页推荐标签下的视频帖\n可选值: true, false\n\nIT之家_removePinnedArticles: 移除置顶文章\n启用后将移除置顶文章\n可选值: false, true\n\nIT之家_removeAllBanners: 移除全部横幅\n启用后将移除全部横幅\n可选值: false, true\n\nSpotify_tab: 移除底栏创建按钮\n此开关控制是否移除底栏创建按钮\n可选值: false, true\n\nSpotify_useractivity: 启用Apple设备接力\n此开关控制是否使用Apple设备接力\n可选值: true, false\n\n网易云音乐_MY: [隐藏底栏]漫游标签\n可选值: false, true\n\n网易云音乐_DT: [隐藏底部]笔记标签\n可选值: false, true\n\n网易云音乐_FX: [隐藏底部]发现标签\n可选值: false, true\n\n网易云音乐_PRGG: [隐藏首页]问候语\n可选值: false, true\n\n网易云音乐_PRRK: [隐藏首页]排行榜\n可选值: false, true\n\n网易云音乐_PRDRD: [隐藏首页]每日推荐\n可选值: false, true\n\n网易云音乐_PRSCVPT: [隐藏首页]推荐歌单\n可选值: false, true\n\n网易云音乐_PRST: [隐藏首页]最近常听\n可选值: false, true\n\n网易云音乐_PRRR: [隐藏首页]雷达歌单\n可选值: false, true\n\n网易云音乐_HMPR: [隐藏首页]音乐合伙人\n可选值: false, true\n\n网易云音乐_PRMST: [隐藏首页]推荐专属歌单\n可选值: false, true\n\n网易云音乐_PRCN: [隐藏首页]你的专属歌单\n可选值: false, true
 
@@ -369,6 +369,8 @@ DOMAIN,adcdn.ccqyj.com,REJECT
 # 网易新闻
 DOMAIN,nex.163.com,DIRECT
 DOMAIN,gw.m.163.com,DIRECT
+# 网易有道词典
+DOMAIN,ad-sdk-config.youdao.com,REJECT
 # 网易云音乐
 DOMAIN,iadmat.nosdn.127.net,REJECT
 DOMAIN,iadmatapk.nosdn.127.net,REJECT
@@ -966,7 +968,18 @@ http-response-jq (?i)^https:\/\/soapi\.91160\.com\/homepage-recommendation\/reco
 http-response-jq (?i)^https:\/\/soapi\.91160\.com\/homepage-recommendation\/homepage\/flow\? '.data.rows |= map(select(.type as $type | ["GOOD", "ARTICLE"] | index($type) | not))'
 http-response-jq (?i)^https:\/\/patientgate\.91160\.com\/cube\/v1\/unit_page\/page_data\? '.data.modules |= map(select(.name == "announcement" or .name == "guide" or .name == "expert" or .name == "featuredDepartments" or .name == "featureDevice" or .name == "featureTech" or .name == "familyDoctor" or .name == "introduction" or .name == "bus" or .name == "classicCase" or .name == "askEveryone" or .name == "reviews" or .name == "notes"))'
 # 驾校一点通
-http-response-jq (?i)http-response 'delpaths([["^https:\\/\\/api\\","ksedt\\","com\\/api\\/config\\/"]])'
+http-response-jq (?i)^https:\/\/api\.ksedt\.com\/api\/config\/ 'delpaths([["result","homead"]])'
+http-response-jq (?i)^https:\/\/api\.ksedt\.com\/api\/config\/ 'delpaths([["result","h5_promotion_page"]])'
+http-response-jq (?i)^https:\/\/api\.ksedt\.com\/api\/config\/ 'delpaths([["result","advert_interval"]])'
+http-response-jq (?i)^https:\/\/api\.ksedt\.com\/api\/config\/ 'delpaths([["result","abtest_h5url"]])'
+http-response-jq (?i)^https:\/\/api\.ksedt\.com\/api\/config\/ 'delpaths([["result","launchApp"]])'
+http-response-jq (?i)^https:\/\/api\.ksedt\.com\/api\/config\/ 'delpaths([["result","goucheConfig"]])'
+http-response-jq (?i)^https:\/\/api\.ksedt\.com\/api\/config\/ 'delpaths([["result","gouche"]])'
+http-response-jq (?i)^https:\/\/api\.ksedt\.com\/api\/config\/ 'delpaths([["result","mainLiveConfig"]])'
+http-response-jq (?i)^https:\/\/api\.ksedt\.com\/api\/config\/ 'delpaths([["result","discover"]])'
+http-response-jq (?i)^https:\/\/api\.ksedt\.com\/api\/config\/ 'delpaths([["result","adSdkSwitch4testPointVideo"]])'
+http-response-jq (?i)^https:\/\/api\.ksedt\.com\/api\/config\/ 'delpaths([["result","adSdkSwitch4simulationExam"]])'
+http-response-jq (?i)^https:\/\/api\.ksedt\.com\/api\/config\/ 'delpaths([["result","examPageLoadADSwitch"]])'
 # 京东
 http-response-jq (?i)^https:\/\/api\.m\.jd\.com\/client\.action\?(?:[^#?&]+&)*functionId=basicConfig 'if ((getpath(["data","JDMessage","socketmonitor"]) // {}) | has("isSocketEstablishedAhead")) then (setpath(["data","JDMessage","socketmonitor","isSocketEstablishedAhead"]; 0)) else . end'
 http-response-jq (?i)^https:\/\/api\.m\.jd\.com\/client\.action\?(?:[^#?&]+&)*functionId=basicConfig 'if ((getpath(["data","JDMessage","socketmonitor"]) // {}) | has("isSocketReport")) then (setpath(["data","JDMessage","socketmonitor","isSocketReport"]; 0)) else . end'
@@ -3971,7 +3984,7 @@ http-response-jq (?i)^https:\/\/app\.zhuanzhuan\.com\/zz\/transfer\/getmyprofile
 (?i)^https:\/\/(webboot\.zhangyue\.com|ih2\.ireader\.com)\/zybk\/api\/pop\/index\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 (?i)^https:\/\/(webboot\.zhangyue\.com|ih2\.ireader\.com)\/zyapi\/bookstore\/user\/mytab\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 (?i)^https:\/\/(webboot\.zhangyue\.com|ih2\.ireader\.com)\/zyboot\/activity\/mytab\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
-(?i)https:\/\/(webboot\.zhangyue\.com|ih2\.ireader\.com)\/zyam\/app\/app\.php\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/(webboot\.zhangyue\.com|ih2\.ireader\.com)\/zyam\/app\/app\.php\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 # 直播吧
 (?i)^https:\/\/rn\.qiumibao\.com\/news\/relation\.php$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 (?i)^https:\/\/guess\.qiumibao\.com\/api\/c\/notice$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
@@ -4095,6 +4108,9 @@ DJ多多 = type=http-response, pattern=(?i)^https:\/\/api\.dianyinduoduo\.com\/v
 # 飞客
 飞客 = type=http-response, pattern=(?i)^https:\/\/www\.flyert\.com\.cn\/api\/mobile\/index\.php\?(?:[^#?&]+&)*version=5, script-path=https://kelee.one/Resource/JavaScript/FlyerTea/FlyerTea_remove_ads.js, requires-body=true
 飞客 = type=http-response, pattern=(?i)^https:\/\/www\.flyert\.com\.cn\/api\/mobile\/index\.php\?(?:[^#?&]+&)*module=plugin&id=k_misign:sign, script-path=https://kelee.one/Resource/JavaScript/FlyerTea/FlyerTea_remove_ads.js, requires-body=true
+# 飞猪旅行
+飞猪旅行 = type=http-response, pattern=#^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.fliggy\.ssif\.pattern\.home\/, script-path=https://raw.githubusercontent.com/Script-Hub-Org/Script-Hub/main/scripts/body-rewrite.js, requires-body=true, max-size=-1, timeout=30, argument=%5B%5B%22json-del%22%2C%5B%22data.global.s_vertical_homepage_ai_ask_float%22%2C%22data.global.s_vertical_homepage_searchbar_h5_double11%22%2C%22data.global.s_vertical_homepage_h5_poplayer%22%5D%5D%5D
+飞猪旅行 = type=http-response, pattern=#^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.trip\.my\.myzonemiscnew\/, script-path=https://raw.githubusercontent.com/Script-Hub-Org/Script-Hub/main/scripts/body-rewrite.js, requires-body=true, max-size=-1, timeout=30, argument=%5B%5B%22json-del%22%2C%5B%22data.newData.myWallet.iconList%22%2C%22data.newData.freshZoneV2.couponList%22%5D%5D%5D
 # 风鸟
 风鸟 = type=http-response, pattern=(?i)^https:\/\/m\.riskbird\.com\/prod-qbb-api\/query\/person\/personRecommend, script-path=https://kelee.one/Resource/JavaScript/RiskBird/RiskBird_remove_ads.js, requires-body=true
 
@@ -4133,6 +4149,10 @@ IT之家 = type=http-response, pattern=(?i)^https:\/\/napi\.ithome\.com\/api\/(n
 脉脉 = type=http-response, pattern=(?i)^https:\/\/(h3\.)?open\.taou\.com\/maimai\/(feed|gossip)\/v\d\/(focus_feed|gossip_detail_comment|feed_detail_comment?)\?, script-path=https://kelee.one/Resource/JavaScript/MaiMai/MaiMai_remove_ads.js, requires-body=true
 # 漫客栈
 漫客栈 = type=http-response, pattern=(?i)^https:\/\/base\.mkzcdn\.com\/app\/config\/, script-path=https://kelee.one/Resource/JavaScript/MKZ/MKZ_remove_ads.js, requires-body=true
+# 美图秀秀
+美图秀秀 = type=http-response, pattern=#^https:\/\/api\.xiuxiu\.meitu\.com\/v\d\/common\/config\.json, script-path=https://raw.githubusercontent.com/Script-Hub-Org/Script-Hub/main/scripts/body-rewrite.js, requires-body=true, max-size=-1, timeout=30, argument=%5B%5B%22json-del%22%2C%5B%22data.home_top_live%22%2C%22data.splashControl%22%5D%5D%5D
+美图秀秀 = type=http-response, pattern=#^https:\/\/(api|tool)\.xiuxiu\.meitu\.com\/v\d\/tool\/common\/operation_icon\.json, script-path=https://raw.githubusercontent.com/Script-Hub-Org/Script-Hub/main/scripts/body-rewrite.js, requires-body=true, max-size=-1, timeout=30, argument=%5B%5B%22json-del%22%2C%5B%22data.home_top_icon%22%5D%5D%5D
+美图秀秀 = type=http-response, pattern=#^https:\/\/(api|tool)\.xiuxiu\.meitu\.com\/v\d\/tool\/common\/home\.json, script-path=https://raw.githubusercontent.com/Script-Hub-Org/Script-Hub/main/scripts/body-rewrite.js, requires-body=true, max-size=-1, timeout=30, argument=%5B%5B%22json-del%22%2C%5B%22data%5B0%5D.items%5B10%5D%22%2C%22data%5B1%5D.scheme%22%2C%22data%5B1%5D.wallet_title%22%2C%22data%5B1%5D.items%5B1%5D%22%2C%22data%5B1%5D.items%5B1%5D%22%2C%22data%5B2%5D.items%5B1%5D%22%5D%5D%5D
 # 美颜相机
 美颜相机 = type=http-response, pattern=(?i)^https:\/\/api\.meiyan\.com\/operation\/home\.json\?, script-path=https://kelee.one/Resource/JavaScript/MeituMYXJ/MeituMYXJ_remove_ads.js, requires-body=true
 # 摩托范
@@ -4238,6 +4258,8 @@ Uki = type=http-response, pattern=(?i)^https:\/\/api\.chenlongtech\.cn\/v1\/post
 微信小程序 = type=http-response, pattern=(?i)^https:\/\/newton\.gumingnc\.com\/newton-buyer\/newton\/buyer\/(ump|touch|external\/front), script-path=https://kelee.one/Resource/JavaScript/WexinMiniPrograms/ming/ming.js, requires-body=true
 
 # ======= X ======= #
+# 香港抖音
+香港抖音 = type=http-response, pattern=#^https:\/\/(aweme\.snssdk\.com|api5-normal-m\.amemv\.com)\/service\/settings\/v3\/\?(?:[^#?&]+&)*need_personal_recommend, script-path=https://raw.githubusercontent.com/Script-Hub-Org/Script-Hub/main/scripts/body-rewrite.js, requires-body=true, max-size=-1, timeout=30, argument=%5B%5B%22json-del%22%2C%5B%22data.key_vids_mp.tab_bar_background_use_server_time%22%2C%22data.key_vids_mp.dynamic_plus_icon_config%22%2C%22data.key_vids_mp.tabbar_config%22%2C%22data.key_vids_mp.homepage_two_session_tab_skin_2025%22%2C%22data.key_vids_mp.homepage_tab_skin_enable%22%5D%5D%5D
 # 小红书
 小红书 = type=http-response, pattern=(?i)^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v1\/note\/(?:imagefeed|live_photo\/save), script-path=https://kelee.one/Resource/JavaScript/RedPaper/RedPaper_remove_ads.js, requires-body=true
 小红书 = type=http-response, pattern=(?i)^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v1\/system\/service\/ui\/config\?, script-path=https://kelee.one/Resource/JavaScript/RedPaper/RedPaper_remove_ads.js, requires-body=true
