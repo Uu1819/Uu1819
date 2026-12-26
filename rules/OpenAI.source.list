@@ -2,20 +2,22 @@
 # AUTHOR: MultiClientProxyCore
 # REPO: https://github.com/Valiumlove/MultiClientProxyCore
 # SITE: https://lanxu-space.pages.dev
-# UPDATED: 2026-12-22 06:49:29
+# UPDATED: 2026-12-26 06:06:58
 # SOURCES: https://github.com/v2fly/domain-list-community https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/refs/heads/main/rules/surge/openai.list https://raw.githubusercontent.com/jinxinkai/clash-ai-rules/refs/heads/master/OpenAI.yaml
 # LICENSE: MIT; 未声明许可证
-# DOMAIN: 20
-# DOMAIN-SUFFIX: 26
+# DOMAIN: 22
+# DOMAIN-SUFFIX: 23
 # DOMAIN-KEYWORD: 4
 # IP-CIDR: 3
 # IP-CIDR6: 1
 # IP-ASN: 1
 # PROCESS-NAME: 7
 
+DOMAIN,api.statsig.com
 DOMAIN,browser-intake-datadoghq.com
 DOMAIN,cdn.workos.com
 DOMAIN,challenges.cloudflare.com
+DOMAIN,client-api.arkoselabs.com
 DOMAIN,forwarder.workos.com
 DOMAIN,frontend-apps-multi-region.workos.com
 DOMAIN,images.workoscdn.com
@@ -34,14 +36,11 @@ DOMAIN,rum.browser-intake-datadoghq.com
 DOMAIN,setup.workos.com
 DOMAIN,workos.imgix.net
 DOMAIN-SUFFIX,ai.com
-DOMAIN-SUFFIX,api.statsig.com
 DOMAIN-SUFFIX,chat.com
 DOMAIN-SUFFIX,chatgpt.com
 DOMAIN-SUFFIX,chatgpt.livekit.cloud
 DOMAIN-SUFFIX,chatgpt.site
-DOMAIN-SUFFIX,client-api.arkoselabs.com
 DOMAIN-SUFFIX,crixet.com
-DOMAIN-SUFFIX,featuregates.org
 DOMAIN-SUFFIX,host.livekit.cloud
 DOMAIN-SUFFIX,intercom.io
 DOMAIN-SUFFIX,intercomcdn.com

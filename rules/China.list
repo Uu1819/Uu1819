@@ -2,15 +2,15 @@
 # AUTHOR: MultiClientProxyCore
 # REPO: https://github.com/Valiumlove/MultiClientProxyCore
 # SITE: https://lanxu-space.pages.dev
-# UPDATED: 2026-12-25 06:19:18
+# UPDATED: 2026-12-26 06:06:57
 # SOURCES: https://github.com/v2fly/domain-list-community https://raw.githubusercontent.com/GeQ1an/Rules/master/QuantumultX/Filter/Mainland.list https://raw.githubusercontent.com/Hackl0us/SS-Rule-Snippet/master/Rulesets/Surge/Basic/CN.list https://raw.githubusercontent.com/dler-io/Rules/main/Clash/Provider/Domestic.yaml https://raw.githubusercontent.com/sve1r/Rules-For-Quantumult-X/develop/Rules/Region/China.list https://ruleset.skk.moe/List/ip/china_ip.conf https://ruleset.skk.moe/List/ip/domestic.conf https://ruleset.skk.moe/List/non_ip/domestic.conf
 # LICENSE: MIT; 未声明许可证; AGPL-3.0 / CC BY-NC-SA 4.0（声明冲突）; AGPL-3.0
 # DOMAIN: 20
-# DOMAIN-SUFFIX: 6567
+# DOMAIN-SUFFIX: 6569
 # DOMAIN-KEYWORD: 10
 # DOMAIN-WILDCARD: 2
 # USER-AGENT: 31
-# IP-CIDR: 3870
+# IP-CIDR: 3873
 # IP-CIDR6: 4
 
 DOMAIN,api.blipsandchitz.me
@@ -2460,6 +2460,7 @@ DOMAIN-SUFFIX,geekpark.net
 DOMAIN-SUFFIX,geektool.top
 DOMAIN-SUFFIX,geely.com
 DOMAIN-SUFFIX,geetest.com
+DOMAIN-SUFFIX,geevisit.com
 DOMAIN-SUFFIX,gei6.com
 DOMAIN-SUFFIX,geilicdn.com
 DOMAIN-SUFFIX,gelaiyun.net
@@ -2549,6 +2550,7 @@ DOMAIN-SUFFIX,growingio.com
 DOMAIN-SUFFIX,grzq.com
 DOMAIN-SUFFIX,gsadds.com
 DOMAIN-SUFFIX,gseen.com
+DOMAIN-SUFFIX,gsensebot.com
 DOMAIN-SUFFIX,gslbdns.com
 DOMAIN-SUFFIX,gslbdns.net
 DOMAIN-SUFFIX,gszq.com
@@ -8510,7 +8512,6 @@ IP-CIDR,132.237.134.0/24,no-resolve
 IP-CIDR,133.226.32.0/20,no-resolve
 IP-CIDR,134.175.0.0/16,no-resolve
 IP-CIDR,138.113.127.0/24,no-resolve
-IP-CIDR,138.113.17.0/24,no-resolve
 IP-CIDR,138.113.30.0/24,no-resolve
 IP-CIDR,138.113.40.0/24,no-resolve
 IP-CIDR,138.113.59.0/24,no-resolve
@@ -8533,7 +8534,6 @@ IP-CIDR,139.170.0.0/16,no-resolve
 IP-CIDR,139.186.0.0/16,no-resolve
 IP-CIDR,139.189.0.0/16,no-resolve
 IP-CIDR,139.196.0.0/16,no-resolve
-IP-CIDR,139.198.255.0/24,no-resolve
 IP-CIDR,139.199.0.0/16,no-resolve
 IP-CIDR,139.200.0.0/13,no-resolve
 IP-CIDR,139.208.0.0/13,no-resolve
@@ -8693,6 +8693,7 @@ IP-CIDR,160.202.152.0/22,no-resolve
 IP-CIDR,160.202.212.0/22,no-resolve
 IP-CIDR,160.202.224.0/19,no-resolve
 IP-CIDR,160.22.188.0/24,no-resolve
+IP-CIDR,160.222.168.0/21,no-resolve
 IP-CIDR,160.25.194.0/23,no-resolve
 IP-CIDR,160.250.102.0/23,no-resolve
 IP-CIDR,160.250.14.0/23,no-resolve
@@ -9004,6 +9005,7 @@ IP-CIDR,202.61.88.0/22,no-resolve
 IP-CIDR,202.62.112.0/22,no-resolve
 IP-CIDR,202.63.160.0/20,no-resolve
 IP-CIDR,202.65.96.0/24,no-resolve
+IP-CIDR,202.68.96.0/21,no-resolve
 IP-CIDR,202.69.16.0/20,no-resolve
 IP-CIDR,202.69.4.0/23,no-resolve
 IP-CIDR,202.72.112.0/20,no-resolve
@@ -9299,6 +9301,7 @@ IP-CIDR,203.99.21.0/24,no-resolve
 IP-CIDR,203.99.22.0/23,no-resolve
 IP-CIDR,203.99.26.0/23,no-resolve
 IP-CIDR,203.99.30.0/23,no-resolve
+IP-CIDR,204.10.96.0/21,no-resolve
 IP-CIDR,204.77.130.0/24,no-resolve
 IP-CIDR,205.198.19.0/24,no-resolve
 IP-CIDR,210.12.0.0/16,no-resolve
@@ -9900,6 +9903,7 @@ IP-CIDR,27.0.130.0/23,no-resolve
 IP-CIDR,27.0.164.0/22,no-resolve
 IP-CIDR,27.0.204.0/22,no-resolve
 IP-CIDR,27.0.208.0/21,no-resolve
+IP-CIDR,27.0.80.0/21,no-resolve
 IP-CIDR,27.106.204.0/22,no-resolve
 IP-CIDR,27.109.124.0/22,no-resolve
 IP-CIDR,27.112.0.0/21,no-resolve
@@ -10273,6 +10277,7 @@ IP-CIDR,47.96.0.0/12,no-resolve
 IP-CIDR,49.112.0.0/13,no-resolve
 IP-CIDR,49.120.0.0/14,no-resolve
 IP-CIDR,49.140.0.0/15,no-resolve
+IP-CIDR,49.155.0.0/16,no-resolve
 IP-CIDR,49.208.0.0/14,no-resolve
 IP-CIDR,49.221.128.0/19,no-resolve
 IP-CIDR,49.221.26.0/23,no-resolve
