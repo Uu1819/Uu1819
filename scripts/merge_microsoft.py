@@ -36,6 +36,10 @@ def read_rules(name):
 def main():
     base_rules = read_rules("Microsoft.source.list")
     extra_rules = read_rules("GitHub.list")
+    static_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "microsoft_static.list")
+    if os.path.isfile(static_path):
+        with open(static_path, encoding="utf-8", errors="ignore") as f:
+            extra_rules += [l.strip() for l in f if l.strip() and not l.startswith("#") and "," in l]
 
     groups = OrderedDict((t, set()) for t in TYPE_ORDER)
     other = {}
