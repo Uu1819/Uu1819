@@ -10535,6 +10535,7 @@ DOMAIN,homepageapi-app.efzhou.com
 DOMAIN,syuias-app.efzhou.com
 DOMAIN,syapi.efzhou.com
 DOMAIN,syapi-app.efzhou.com
+DOMAIN-SUFFIX,abrdns.com
 
 # ===== ChinaMax 静态 (scripts/chinamax_static.list) =====
 DOMAIN,cpro.baidustatic.com
