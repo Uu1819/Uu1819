@@ -6,7 +6,7 @@
 #!arguments-desc=capture: 空=抓取开; #=关抓取与 MITM 解密, 定时签到不受影响
 
 [Script]
-中国移动签到 = type=cron,cronexp="20 8 * * *",timeout=60,script-path=https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/cmcc/cmcc.js,argument="merge=false"
+中国移动签到 = type=cron,cronexp="20 8 * * *",timeout=300,script-path=https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/cmcc/cmcc.js,argument="merge=false"
 {{{capture}}}中国移动签到 Cookie = type=http-request,pattern=^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/[LD]N\/uam(onekey|randcode)login\/autoLogin,requires-body=true,script-path=https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/cmcc/cmcc.js
 
 [MITM]
