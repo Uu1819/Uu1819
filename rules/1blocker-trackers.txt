@@ -222,6 +222,7 @@ $third-party,xmlhttprequest,domain=opensubtitles.org
 .backblaze.com/e2t/$image
 .backcountry.com/o/$image
 .bahn.de/op/$image
+.baitoru.com/c/*.gif
 .beacon.min.js
 .benchurl.com/c/o?$image
 .bhphotovideo.com/mo/
@@ -397,6 +398,7 @@ $third-party,xmlhttprequest,domain=opensubtitles.org
 .ondemandmsg.sbs.com.au%2Fr%2F*$image
 .ondemandmsg.sbs.com.au/r/$image
 .online.costco.com/t?$image
+.openbank.com//r/?id=$image
 .outbound-links.file-downloads.js
 .outbound-links.tagged-events.js
 .pageview-props.js
@@ -489,6 +491,7 @@ $third-party,xmlhttprequest,domain=opensubtitles.org
 .washingtonpost.com/q/$image
 .wattpad.com%2Fet%3F*$image
 .wattpad.com/et?$image
+.webcas.net/mail/u/l?
 .webex.com/q/
 .wix.com/_api/ping/
 .youtube.com/attribution_link?$image
@@ -1563,6 +1566,7 @@ $third-party,xmlhttprequest,domain=opensubtitles.org
 /elt.gif?
 /eluminate?
 /em.*/t/*$image
+/em.lycbiz.com/trk?$image
 /em.rumble.com/t/*$image
 /em.soda-pdf.com/db/*$image
 /email-*/open?$image
@@ -1868,6 +1872,7 @@ $third-party,xmlhttprequest,domain=opensubtitles.org
 /getlog.gif
 /getstats.js.php
 /ghost-stats.min.js
+/gif.mb.softbank.jp/img.gif?cid=$image
 /gigyaGAIntegration.js
 /gingeranalytics.min.js
 /github.com/notifications/beacon/*$image
@@ -2876,6 +2881,7 @@ $third-party,xmlhttprequest,domain=opensubtitles.org
 /r.gif?
 /r.news.zbigz.com/mk/op/*$image
 /r.news.zbigz.com/tr/*$image
+/r.rakuten.co.jp/*.gif$image
 /r.rnc?
 /r/collect?
 /r?e=$image
@@ -3626,6 +3632,7 @@ $third-party,xmlhttprequest,domain=opensubtitles.org
 /umami/script.js
 /umg-analytics.min.js
 /umg-analytics/umgaal.min.js
+/ums.jejuair.net/tms-msg-api/tracking?$image
 /umt.gif?
 /unagi.amazon.
 /unbxdAnalytics.js
@@ -3874,6 +3881,7 @@ $third-party,xmlhttprequest,domain=opensubtitles.org
 /wutime-adblocktracker/*
 /wwwcount.cgi?
 /wysistat.js
+/x.com/scribe/ibis?
 /x.gif?
 /x0k461/e6c1b/xc9
 /x_track.php?
@@ -6180,7 +6188,7 @@ bing.com,microsoft.com,msn.com,web.skype.com##+js(cookie-remover, MicrosoftAppli
 biologianet.com##+js(set-constant, UOLPD, {})
 biologianet.com##+js(set-constant, UOLPD.dataLayer, {})
 biologianet.com##+js(set-constant, __configuredDFPTags, {})
-birdsandblooms.com,familyhandyman.com,foxbusiness.com,foxnews.com,krem.com,nbcsports.com,oregonlive.com,rd.com,tasteofhome.com,thefashionspot.com,thehealthy.com,vancouversun.com,variety.com##+js(abort-current-inline-script, setTimeout, succeedscene.com)
+birdsandblooms.com,familyhandyman.com,foxbusiness.com,foxnews.com,krem.com,nbcsports.com,oregonlive.com,rd.com,tasteofhome.com,thefashionspot.com,thehealthy.com,vancouversun.com,variety.com,walterfootball.com##+js(abort-current-inline-script, setTimeout, succeedscene.com)
 bitdefender.com##body[style="opacity: 0;"]:style(opacity: 1 !important;)
 bizjournals.com##+js(remove-cookie, /^AMCVS?_/)
 bizjournals.com,businessinsider.de,computerbild.de##+js(remove-cookie, /^(_pc|cX_)/, when, scroll keydown)
@@ -15616,6 +15624,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||bat.maydream.com^
 ||bathandbodyworks.com/lsXlyYa5/init.js
 ||bathchannel.com
+||bathchannel.com^
 ||batiactu.com/cap_
 ||baton.cuetv.online^
 ||bats.video.yahoo.com^
@@ -15751,6 +15760,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||bearblog.dev/hit/
 ||bears.daigostudio.com^
 ||beastbook.net^
+||beasthabits.com^
 ||beat.yourtv.jp^
 ||beaumont.actonservice.com^
 ||beaumontenterprise.com/413gkwMT/init.js
@@ -15909,6 +15919,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||bid.run^$third-party
 ||bidder.mediams.mb.softbank.jp^
 ||bidderrtb.com^$third-party
+||bidfall.com^
 ||bidgx.com^
 ||bidpapers.com^
 ||bidphysics.com^$third-party
@@ -17947,6 +17958,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||cloudjumbo.com^
 ||cloudmetrics.xenforo.com^
 ||cloudninefresh.com^
+||cloudroute.net^
 ||cloudtracer101.com^$third-party
 ||cloudwp.io^
 ||cloudzilla.ai/ingest/
@@ -21459,6 +21471,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||dqs3.darjeeling.fr^
 ||dqsfil.pikolinos.com^
 ||dr6vcclmzwk74.cloudfront.net^
+||draftsbox.com^
 ||dragcal.com^
 ||dragonbats.com^
 ||dragonlace.net^
@@ -24647,6 +24660,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||funstage.com^$third-party
 ||funtoyplanet.com^
 ||funtoyplanet.com^$redirect=noopjs,script
+||funwithamber.com^
 ||fuooms.aetrex.com^
 ||furiousvinyl.com^
 ||furlhp.kango.mynavi.jp^
@@ -27182,6 +27196,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||icas.ikea.net^
 ||icaubf.casamundo.de^
 ||icbdr.com/images/pixel.gif
+||icebinder.com^
 ||icfckg.myft.com.br^
 ||icg-in.com^
 ||icg-in.info^
@@ -30481,6 +30496,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||laserconcepts.actonservice.com^
 ||laserstat.com^$third-party
 ||laserveradedomaina.com^$third-party
+||lashparlor.com^
 ||lasso.link^$third-party
 ||lastanonymous.com^
 ||lastminute.com/ose/processEvent
@@ -30690,6 +30706,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||lepoint.fr/img-l/$image
 ||leroymerlin.co.za/fokt/
 ||leserservice-tracking.de^$third-party
+||lessongoods.com^
 ||lessonsnetwork.com^
 ||let1.devialet.com^
 ||letreach.com^$third-party
@@ -31472,6 +31489,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||linkmil.com^
 ||linkort.insights.md^
 ||linkortdev.insights.md^
+||linkpremiere.com^
 ||linkprod.sprive.com^
 ||linkpulse.com^$third-party
 ||links-anz.afterpay.com^
@@ -32661,6 +32679,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||managedaccounts.rockymountainpower.net^
 ||manamoment.com^
 ||manateemotors.com^
+||mandalafairy.com^
 ||mandant.net.anwalt.de^
 ||mandrillapp.com/track/
 ||mandrillapp.zola.com^
@@ -39815,6 +39834,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||playbook.convio.com^
 ||playbrain.io/analytics/
 ||playdigo.com^$third-party
+||playdynamo.com^
 ||player-api.s4c-cdn.co.uk/analytics/$domain=s4c.cymru
 ||player-cdn.com/cdn-cgi/trace
 ||player-metrics.instaread.co^
@@ -43923,6 +43943,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||seniorliving.wyndemerelcs.com^
 ||seniors.fairportbaptisthomes.org^
 ||senlvg.secretsdujeu.com^
+||senscal.com^
 ||sense.cliexa.com^
 ||sensic.net^$third-party
 ||sensor.grubhub.com/O97ybH4J/init.js
@@ -48475,6 +48496,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||spt.ahram.org.eg^
 ||sptag.com^$third-party
 ||sptag1.com^$third-party
+||spudgap.com^
 ||spuriousair.com^
 ||spurioussquirrel.com^
 ||spuriousstranger.com^
@@ -50755,6 +50777,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||studentadvantage.actonservice.com^
 ||studio.joinsalut.com^
 ||studioalkaline.com^
+||studioportray.com^
 ||studiostack.com^$third-party
 ||studocu.com/27m703Hm/init.js
 ||study.jcu.edu.au^

@@ -212,6 +212,7 @@
 ###widget-quan
 ###wp > .V-video-float
 ###wp > .V-videoFloat
+###wrapA .ad-banner
 ###xinnxi
 ###xqad
 ###xqad1
@@ -733,7 +734,6 @@
 ##a[href^="javascript:gl012"] + img
 ##a[id][href*="/?aff="]
 ##a[id][href*="/?register="]
-##a[onclick$="'clicked', 'ad');"]
 ##a[onclick*="/dasp.php?a="]
 ##a[onclick*="open"] > img[src*=".dailygn.com/"]
 ##a[target="_blank"] > img.king
@@ -1252,13 +1252,6 @@ $websocket,domain=wap.yushuwu.cloud
 /images//ads/*
 /images/content/1436/*$domain=chineseinla.com
 /images/friend/*.webp?$domain=pornbest.org|pornlulu.com
-/images/masha*.gif
-/images/masha*.png
-/images/mobileads*.jpg
-/images/segucrwj*.gif
-/images/segucrwj*.jpg
-/images/sgcrwj*.gif
-/images/sgcrwj*.jpg
 /images/ta1234.js
 /img/91/*_1280_
 /img/91/*_600.
@@ -10639,6 +10632,7 @@ zzzyk.com###Tinfo
 ||1k1bd77k9.com^
 ||1k2uh20wr.com^
 ||1kb5alcna8.com^
+||1kbo6pgdp.com^
 ||1ketang.com/Runtime/js/play
 ||1ko8eg0c4.com^
 ||1l1.cc^
@@ -15084,6 +15078,7 @@ zzzyk.com###Tinfo
 ||hentaicomic.*/data/game/*/wap.gif
 ||heoddikvdm.com^
 ||heptagon54.com^
+||heqghz3kw.com^
 ||herculean57.com^
 ||herogame.com^$subdocument,domain=gamer.com.tw
 ||heuristic95.top^
@@ -15132,6 +15127,7 @@ zzzyk.com###Tinfo
 ||hinet.net/radio/getAdcode.do
 ||histock.tw/ad/
 ||histogram33.com^
+||historical18.com^
 ||hitime5.com/skin/css/*.js
 ||hizechizr.com^
 ||hjfile.cn/analytics/site/TrackEvent.js
@@ -17560,6 +17556,7 @@ zzzyk.com###Tinfo
 ||podcxz.icu^
 ||polygon58.top^
 ||pop.wioau.com^$third-party
+||popailhncb.icu^
 ||porn87.com/static/stream_ads/
 ||porqbb.icu^
 ||portal.instruno.com/public3/json/a.json
@@ -18078,6 +18075,7 @@ zzzyk.com###Tinfo
 ||rlr1ubj9u.com^
 ||rltwz2cmo.com^
 ||rlvyrr.icu^
+||rm6e90ktz.com^
 ||rmhfrtnd.com^$third-party
 ||rmt827wgr.com^
 ||rmv8gc43g.com^
@@ -18407,6 +18405,7 @@ zzzyk.com###Tinfo
 ||slashlook.com/_resource/html/_bloggerAdsInline1.html
 ||sledgehammer09.com^
 ||slit.cn/slimages/
+||slm8e8bqh.com^
 ||slprwfs5k.com^
 ||slz99md2o.com^
 ||sm-cloud.yunsafe.top^
@@ -19068,6 +19067,7 @@ zzzyk.com###Tinfo
 ||u55011.com^
 ||u62x055tr.com^
 ||u67qpnaexu.com^
+||u6gfrh3p5.com^
 ||u6uy9lzdcj.com^
 ||u6vlqrwcv.com^
 ||u6xpn4qn5b.com^
@@ -19235,6 +19235,7 @@ zzzyk.com###Tinfo
 ||v1.phb123.com^
 ||v1.taksh.cn^
 ||v1.wphonelife.com^
+||v15j7fju9.com^
 ||v2bo21e4k.com^
 ||v2e5kim4o.com^
 ||v2ex.com/pro/emitter
@@ -19665,6 +19666,7 @@ zzzyk.com###Tinfo
 ||wples.com/pc/common.js
 ||wpsxwkz.com^
 ||wq26xa0tr.com^
+||wq8rvjdy7.com^
 ||wr.yiyouliao.com^
 ||wral.cn^
 ||wrdo8dl9bb.com^
