@@ -149,9 +149,7 @@ panels:
     script: weather
     interval: 1800
 
+
 widgets:
-  - id: weather
-    title: 天气·彩云
-    icon: cloud.sun.fill
-    script: weather
-    interval: 1800
+  - name: 天气·彩云
+    script_name: weather
