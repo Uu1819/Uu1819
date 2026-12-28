@@ -3,8 +3,13 @@
 #          + xiaolei7172/ADS 国内相关增量 (.cn 与国内大厂品牌域, 功能域已筛),
 #          剔除宽泛/高风险条目并减去 adblock-merged.list 已覆盖部分
 # 由 scripts/filter_app_adblock.py 在每次同步时自动生成, 请勿手动编辑
+<<<<<<< Updated upstream
 # DOMAIN: 216, DOMAIN-SUFFIX: 1091, DOMAIN-KEYWORD: 77
 # TOTAL: 1384
+=======
+# DOMAIN: 217, DOMAIN-SUFFIX: 1085, DOMAIN-KEYWORD: 77
+# TOTAL: 1379
+>>>>>>> Stashed changes
 DOMAIN,1194c00001-0.m.ctrmi.cn
 DOMAIN,180.76.76.200
 DOMAIN,39d83s.com
@@ -13,6 +18,7 @@ DOMAIN,a-remad.qm989.com
 DOMAIN,a15-tb.isnssdk.com
 DOMAIN,a16-tb.isnssdk.com
 DOMAIN,aboard.apilocate.amap.com
+DOMAIN,abtest3-misc.zijieapi.com
 DOMAIN,abyss.cyapi.cn
 DOMAIN,access.open.uc.cn
 DOMAIN,activity-ag.awemeughun.com
@@ -236,12 +242,6 @@ DOMAIN-SUFFIX,a.hl.mi.com
 DOMAIN-SUFFIX,a.union.xiaomi.com
 DOMAIN-SUFFIX,abroad.api.comm.intl.miui.com
 DOMAIN-SUFFIX,absod.video.iqiyi.com
-DOMAIN-SUFFIX,abtest3-misc-hl.zijieapi.com
-DOMAIN-SUFFIX,abtest3-misc-lq.zijieapi.com
-DOMAIN-SUFFIX,abtest3-misc.zijieapi.com
-DOMAIN-SUFFIX,abtest5-misc-hl.zijieapi.com
-DOMAIN-SUFFIX,abtest5-misc-lq.zijieapi.com
-DOMAIN-SUFFIX,abtest5-misc.zijieapi.com
 DOMAIN-SUFFIX,ac2.msn.com
 DOMAIN-SUFFIX,access.if.iqiyi.com
 DOMAIN-SUFFIX,acg.youku.com
@@ -908,6 +908,7 @@ DOMAIN-SUFFIX,interface.bilibili.com
 DOMAIN-SUFFIX,intl.up.w.xk.miui.com
 DOMAIN-SUFFIX,ip-geo.iqiyi.com
 DOMAIN-SUFFIX,iqid.iqiyi.com
+DOMAIN-SUFFIX,ironsrc.mobi
 DOMAIN-SUFFIX,ivy.pchouse.com.cn
 DOMAIN-SUFFIX,j.wan.liebao.cn
 DOMAIN-SUFFIX,j5s9b.cn
@@ -1267,7 +1268,6 @@ DOMAIN-SUFFIX,video-cn.snssdk.com
 DOMAIN-SUFFIX,video.intl.xiaomi.com
 DOMAIN-SUFFIX,vip-api.360game.360.cn
 DOMAIN-SUFFIX,vip-gamec.kuaishou.com
-DOMAIN-SUFFIX,vod-settings.bytedanceapi.com
 DOMAIN-SUFFIX,vsdrwee.com
 DOMAIN-SUFFIX,w.homes.yahoo.net
 DOMAIN-SUFFIX,wallpaper.360.cn

@@ -1,6 +1,10 @@
 # NAME: App Adblock (Quantumult X)
 # 由 scripts/convert_app_adblock_qx.py 从 AppAdblock.list 自动生成, 请勿手动编辑
+<<<<<<< Updated upstream
 # TOTAL: 1384
+=======
+# TOTAL: 1379
+>>>>>>> Stashed changes
 host, 1194c00001-0.m.ctrmi.cn, reject
 host, 180.76.76.200, reject
 host, 39d83s.com, reject
@@ -9,6 +13,7 @@ host, a-remad.qm989.com, reject
 host, a15-tb.isnssdk.com, reject
 host, a16-tb.isnssdk.com, reject
 host, aboard.apilocate.amap.com, reject
+host, abtest3-misc.zijieapi.com, reject
 host, abyss.cyapi.cn, reject
 host, access.open.uc.cn, reject
 host, activity-ag.awemeughun.com, reject
@@ -232,12 +237,6 @@ host-suffix, a.hl.mi.com, reject
 host-suffix, a.union.xiaomi.com, reject
 host-suffix, abroad.api.comm.intl.miui.com, reject
 host-suffix, absod.video.iqiyi.com, reject
-host-suffix, abtest3-misc-hl.zijieapi.com, reject
-host-suffix, abtest3-misc-lq.zijieapi.com, reject
-host-suffix, abtest3-misc.zijieapi.com, reject
-host-suffix, abtest5-misc-hl.zijieapi.com, reject
-host-suffix, abtest5-misc-lq.zijieapi.com, reject
-host-suffix, abtest5-misc.zijieapi.com, reject
 host-suffix, ac2.msn.com, reject
 host-suffix, access.if.iqiyi.com, reject
 host-suffix, acg.youku.com, reject
@@ -904,6 +903,7 @@ host-suffix, interface.bilibili.com, reject
 host-suffix, intl.up.w.xk.miui.com, reject
 host-suffix, ip-geo.iqiyi.com, reject
 host-suffix, iqid.iqiyi.com, reject
+host-suffix, ironsrc.mobi, reject
 host-suffix, ivy.pchouse.com.cn, reject
 host-suffix, j.wan.liebao.cn, reject
 host-suffix, j5s9b.cn, reject
@@ -1263,7 +1263,6 @@ host-suffix, video-cn.snssdk.com, reject
 host-suffix, video.intl.xiaomi.com, reject
 host-suffix, vip-api.360game.360.cn, reject
 host-suffix, vip-gamec.kuaishou.com, reject
-host-suffix, vod-settings.bytedanceapi.com, reject
 host-suffix, vsdrwee.com, reject
 host-suffix, w.homes.yahoo.net, reject
 host-suffix, wallpaper.360.cn, reject
