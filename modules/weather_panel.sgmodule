@@ -1,0 +1,17 @@
+#!name=天气·彩云
+#!desc=天气面板 (彩云天气, 需自备 token)
+#!arguments=city:"",token:"",lat:"",lon:""
+#!arguments-desc=city:城市，留空按IP定位；token:彩云token；lat/lon:坐标可选
+
+[Rule]
+DOMAIN-SUFFIX,caiyunapp.com,DIRECT
+DOMAIN-SUFFIX,ipapi.co,DIRECT
+DOMAIN-SUFFIX,open-meteo.com,DIRECT
+DOMAIN-SUFFIX,freeipapi.com,DIRECT
+DOMAIN-SUFFIX,openstreetmap.org,DIRECT
+
+[Script]
+weather = type=generic,timeout=20,script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/weather_panel.js,argument=city={{{city}}}&token={{{token}}}&lat={{{lat}}}&lon={{{lon}}}
+
+[Panel]
+weather = title="天气·彩云",content="点击刷新",icon=cloud.sun.fill,icon-color=#0ea5e9,script-name=weather,update-interval=1800
