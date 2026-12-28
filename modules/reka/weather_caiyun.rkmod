@@ -150,3 +150,6 @@ panels:
     interval: 1800
 
 
+widgets:
+  - name: 天气·彩云
+    script_name: weather
