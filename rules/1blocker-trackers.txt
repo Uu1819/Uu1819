@@ -17098,11 +17098,14 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||carbongarden.net^
 ||carburanalyticsspace.carte-gr.total.fr^
 ||carburez-a-l-emotion.carte-gr.total.fr^
+||carcheetah.com^
 ||card.getgifted.com^
 ||card.pingpro.com^
+||cardcoyote.com^
 ||cardexchanges.carte-gr.total.fr^
 ||cardinalcommerce.com/prod/log
 ||cardinalretirement.actonservice.com^
+||cardmanor.com^
 ||cardmethod.com^
 ||cardproducer.com^
 ||care.excellence.kaweahhealth.org^
@@ -28113,6 +28116,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||indoeasia.edm.globalsources.com^
 ||indoleads.com/api/pixel-content/
 ||indonesiadefense.com/metrikgtg
+||indoorluxury.com^
 ||indscout.com^
 ||ineed2s.ro^
 ||ineedhits.com^$third-party
@@ -32086,6 +32090,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||loopcybersec.com^
 ||loopfuse.net^$third-party
 ||looprecycled.com^
+||loopsknitting.com^
 ||loosecase.com^
 ||looseloaf.com^
 ||looseunits.com^
@@ -32694,6 +32699,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||manomano.*/api/v1/sp-tracking/
 ||manscaped.com/rud-dataplane/
 ||mansempire.com^
+||mansionroar.com^
 ||manua.ls/gtag
 ||manufacturing.autodeskcommunications.com^
 ||manydiamonds.com^
@@ -34243,6 +34249,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||marsh.actonservice.com^
 ||marshinsurance.actonservice.com^
 ||marsnextdoor.com^
+||marsnextstop.com^
 ||marsupial.roleup.com^
 ||martech.condenastdigital.com^
 ||martech.wavenet.com.tw^
@@ -36941,6 +36948,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||mushroomgods.com^
 ||mushywaste.com^
 ||music.163.com/device/signature/create/deviceid.js
+||musicactivists.com^
 ||musiccounter.ru^$third-party
 ||musicenforcer.com^
 ||musicflashcard.com^
@@ -37091,6 +37099,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||mysite.webroot.com^
 ||mysitetraffic.net^$third-party
 ||mysketchpad.com^
+||myskinguru.com^
 ||mysocialpixel.com^$third-party
 ||mysociety.org/track/
 ||myspace.com/beacon/
@@ -37137,6 +37146,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||nafmxc.1083.fr^
 ||naiadsystems.com/api/v1/xment/
 ||naidileobram.actonservice.com^
+||nailcal.com^
 ||naillearn.com^
 ||naivestatement.com^
 ||naiz.eus/visits
@@ -37282,6 +37292,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||neowin.net/ws/$websocket
 ||neowiv.brumbrum.it^
 ||nerdworldcon.com^
+||nerdyflair.com^
 ||nerldv.ullapopken.pl^
 ||nero.live^$third-party
 ||nerohut.com^$third-party
@@ -38767,6 +38778,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||ounwut.thehappyplanner.com^
 ||our.sunshinecoast.qld.gov.au^
 ||ourblogthing.com^
+||ourcozycubbyhole.com^
 ||ournet-analytics.com^$third-party
 ||oursprivacy.com^$third-party
 ||ourstats.de^$third-party
@@ -44274,6 +44286,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||shinobi.jp/track?
 ||shinobi.jp/zen?
 ||shinsegae.com/topNPopup.do
+||shinycreated.com^
 ||shinypond.com^
 ||shinystat.com^$third-party
 ||shinystat.it^$third-party
@@ -44399,6 +44412,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||siliconuser.com^
 ||silimbompom.com^$third-party
 ||silkyslumber.com^
+||sillyconfusion.com^
 ||sillyscrew.com^
 ||silvergames.com/div/g.php?
 ||silverpop.com^$third-party
@@ -51766,6 +51780,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||tag.eisa.mercari.com^
 ||tag.elevaate.io^
 ||tag.flagship.io^
+||tag.flvcdn.net/ltag.js
 ||tag.flvcdn.net/lytag.js
 ||tag.gendiscover.com^
 ||tag.getamigo.io^
