@@ -1,6 +1,6 @@
 # NAME: App Adblock (Quantumult X)
 # 由 scripts/convert_app_adblock_qx.py 从 AppAdblock.list 自动生成, 请勿手动编辑
-# TOTAL: 1390
+# TOTAL: 1384
 host, 1194c00001-0.m.ctrmi.cn, reject
 host, 180.76.76.200, reject
 host, 39d83s.com, reject
@@ -168,6 +168,7 @@ host, s3plus.meituan.net, reject
 host, safe.ucweb.com, reject
 host, scs.kakamobi.cn, reject
 host, sdk.ad.sfys365.com, reject
+host, security-lq.snssdk.com, reject
 host, security.snssdk.com, reject
 host, shark-default.meituan.com, reject
 host, shark-dp.meituan.com, reject
@@ -298,7 +299,6 @@ host-suffix, ad.pinduoduo.com, reject
 host-suffix, ad.quickapp.hybrid.xiaomi.com, reject
 host-suffix, ad.qznovelvod.com, reject
 host-suffix, ad.rr.tv, reject
-host-suffix, ad.rus.xiaomi.com, reject
 host-suffix, ad.s.kuaishou.com, reject
 host-suffix, ad.soulapp.cn, reject
 host-suffix, ad.taobao.com, reject
@@ -373,7 +373,6 @@ host-suffix, adhost.kuaishouapp.com, reject
 host-suffix, adhost.kuaishougame.com, reject
 host-suffix, adhost.nos.netease.com, reject
 host-suffix, adhouyi.cn, reject
-host-suffix, adimg.kuaishouad.com, reject
 host-suffix, adimg.kuaishouapp.com, reject
 host-suffix, adimg.kuaishougame.com, reject
 host-suffix, adimg.mma.qq.com, reject
@@ -454,7 +453,6 @@ host-suffix, ads.zijieapi.com, reject
 host-suffix, ads0-normal-lq.zijieapi.com, reject
 host-suffix, ads1-normal-lq.zijieapi.com, reject
 host-suffix, ads10-normal-hl.zijieapi.com, reject
-host-suffix, ads10-normal-lq.zijieapi.com, reject
 host-suffix, ads10-normal.zijieapi.com, reject
 host-suffix, ads11-normal-hl.zijieapi.com, reject
 host-suffix, ads11-normal-lf.zijieapi.com, reject
@@ -463,19 +461,19 @@ host-suffix, ads11-normal.zijieapi.com, reject
 host-suffix, ads12-normal-hl.zijieapi.com, reject
 host-suffix, ads12-normal-lf.zijieapi.com, reject
 host-suffix, ads12-normal-lq.zijieapi.com, reject
+host-suffix, ads13-normal-hl.zijieapi.com, reject
 host-suffix, ads13-normal-lf.zijieapi.com, reject
 host-suffix, ads13-normal-lq.zijieapi.com, reject
-host-suffix, ads14-normal-hl.zijieapi.com, reject
 host-suffix, ads14-normal-lf.zijieapi.com, reject
+host-suffix, ads14-normal-lq.zijieapi.com, reject
 host-suffix, ads14-normal.zijieapi.com, reject
 host-suffix, ads15-normal-hl.zijieapi.com, reject
 host-suffix, ads15-normal-lq.zijieapi.com, reject
 host-suffix, ads16-normal-hl.zijieapi.com, reject
 host-suffix, ads16-normal-lf.zijieapi.com, reject
-host-suffix, ads17-normal-hl.zijieapi.com, reject
+host-suffix, ads16-normal.zijieapi.com, reject
 host-suffix, ads17-normal-lq.zijieapi.com, reject
 host-suffix, ads17-normal.zijieapi.com, reject
-host-suffix, ads18-normal-lf.zijieapi.com, reject
 host-suffix, ads19-normal-lf.zijieapi.com, reject
 host-suffix, ads19-normal-lq.zijieapi.com, reject
 host-suffix, ads2-normal-lf.zijieapi.com, reject
@@ -489,34 +487,35 @@ host-suffix, ads22-normal-lf.zijieapi.com, reject
 host-suffix, ads22-normal-lq.zijieapi.com, reject
 host-suffix, ads22-normal.zijieapi.com, reject
 host-suffix, ads23-normal-lf.zijieapi.com, reject
-host-suffix, ads23-normal-lq.zijieapi.com, reject
 host-suffix, ads24-normal-hl.zijieapi.com, reject
 host-suffix, ads24-normal-lf.zijieapi.com, reject
-host-suffix, ads24-normal-lq.zijieapi.com, reject
 host-suffix, ads24-normal.zijieapi.com, reject
 host-suffix, ads25-normal-hl.zijieapi.com, reject
 host-suffix, ads25-normal.zijieapi.com, reject
 host-suffix, ads26-normal-hl.zijieapi.com, reject
 host-suffix, ads26-normal-lf.zijieapi.com, reject
 host-suffix, ads26-normal.zijieapi.com, reject
+host-suffix, ads27-normal-hl.zijieapi.com, reject
 host-suffix, ads27-normal-lf.zijieapi.com, reject
 host-suffix, ads27-normal-lq.zijieapi.com, reject
 host-suffix, ads28-normal-hl.zijieapi.com, reject
 host-suffix, ads28-normal.zijieapi.com, reject
-host-suffix, ads29-normal-hl.zijieapi.com, reject
 host-suffix, ads29-normal-lf.zijieapi.com, reject
 host-suffix, ads30-normal-hl.zijieapi.com, reject
 host-suffix, ads30-normal-lf.zijieapi.com, reject
 host-suffix, ads30-normal-lq.zijieapi.com, reject
 host-suffix, ads30-normal.zijieapi.com, reject
+host-suffix, ads31-normal-hl.zijieapi.com, reject
 host-suffix, ads31-normal-lq.zijieapi.com, reject
 host-suffix, ads4-normal-lf.zijieapi.com, reject
 host-suffix, ads4-normal-lq.zijieapi.com, reject
 host-suffix, ads6-normal-hl.zijieapi.com, reject
-host-suffix, ads6-normal.zijieapi.com, reject
+host-suffix, ads6-normal-lq.zijieapi.com, reject
 host-suffix, ads7-normal-hl.zijieapi.com, reject
 host-suffix, ads7-normal-lf.zijieapi.com, reject
+host-suffix, ads7-normal-lq.zijieapi.com, reject
 host-suffix, ads7-normal.zijieapi.com, reject
+host-suffix, ads8-normal-hl.zijieapi.com, reject
 host-suffix, ads8-normal.zijieapi.com, reject
 host-suffix, ads9-normal-lf.zijieapi.com, reject
 host-suffix, ads9-normal.zijieapi.com, reject
@@ -610,6 +609,7 @@ host-suffix, analytics.db.miui.com, reject
 host-suffix, android-lrcresource.wps.cn, reject
 host-suffix, anydeskchina.cn, reject
 host-suffix, api-flow.flyme.cn, reject
+host-suffix, api-ipv4.browser.miui.com, reject
 host-suffix, api-rec.stellar.intl.miui.com, reject
 host-suffix, api-t.iqiyi.com, reject
 host-suffix, api-yuedu.iqiyi.com, reject
@@ -678,13 +678,13 @@ host-suffix, bizhi.360.cn, reject
 host-suffix, blaaaa12.googlecode.com, reject
 host-suffix, broker.tips2.gz.tencent.com, reject
 host-suffix, browser.gwdang.com, reject
-host-suffix, browser.miui.com, reject
 host-suffix, bsb.baidu.com, reject
 host-suffix, bscloudcdncmnet.inter.iqiyi.com, reject
 host-suffix, bytedanceengine.top, reject
 host-suffix, byteorge.com, reject
 host-suffix, c.bxb.oupeng.com, reject
 host-suffix, c.ssp.360.cn, reject
+host-suffix, c3-cache.browser.miui.com, reject
 host-suffix, calopenupdate.comm.miui.com, reject
 host-suffix, campaigncdn.m.taobao.com, reject
 host-suffix, cc2.sys.miui.com, reject
@@ -695,6 +695,7 @@ host-suffix, cdn-gcs.outfit7.com, reject
 host-suffix, cdn.exp.xiaomi.com, reject
 host-suffix, cdn.outfit7.com, reject
 host-suffix, cdn.read.html5.qq.com, reject
+host-suffix, cdn.soulapp.cn, reject
 host-suffix, cdn1.static.home.miui.com, reject
 host-suffix, cdna.sec.miui.com, reject
 host-suffix, cdntips.net, reject
@@ -749,6 +750,7 @@ host-suffix, datahub.zhihu.com, reject
 host-suffix, dbba.cn, reject
 host-suffix, dd.mgame.360.cn, reject
 host-suffix, dev.api.zhuti.n.xiaomi.com, reject
+host-suffix, dev.market.n.xiaomi.com, reject
 host-suffix, dfp.cmft.com.cn, reject
 host-suffix, dis.crieto.com, reject
 host-suffix, dl.360safe.com, reject
@@ -781,6 +783,7 @@ host-suffix, error.baidu.com, reject
 host-suffix, events-api.outfit7.net, reject
 host-suffix, events.miui.com, reject
 host-suffix, events.pingan.com, reject
+host-suffix, extranet.ap-south-1.miui-l7-feedback.gualne84bg.elb.xiaomi.com, reject
 host-suffix, extranet.ap-south-1.miui-l7-feedback.y5qvxdjy6g.elb.xiaomi.com, reject
 host-suffix, extranet.ap-southeast-1.miui-l7-feedback.qkou0akepj.elb.xiaomi.com, reject
 host-suffix, extranet.ap-southeast-1.miui-l7-feedback.s3hawgekth.elb.xiaomi.com, reject
@@ -857,6 +860,7 @@ host-suffix, hongguoapp.com, reject
 host-suffix, hongguosdk.com, reject
 host-suffix, houyi.baofeng.net, reject
 host-suffix, huabao.360.cn, reject
+host-suffix, huangye.miui.com, reject
 host-suffix, huanshawang.cn, reject
 host-suffix, huaweicdncmnet.inter.iqiyi.com, reject
 host-suffix, hub5pn.wap.sandai.net, reject
@@ -898,7 +902,6 @@ host-suffix, int.dpool.sina.com.cn, reject
 host-suffix, integralwall.baidu.com, reject
 host-suffix, interface.bilibili.com, reject
 host-suffix, intl.up.w.xk.miui.com, reject
-host-suffix, intl.wapa.taobao.com, reject
 host-suffix, ip-geo.iqiyi.com, reject
 host-suffix, iqid.iqiyi.com, reject
 host-suffix, ivy.pchouse.com.cn, reject
@@ -953,7 +956,6 @@ host-suffix, mapp.360.cn, reject
 host-suffix, master.wap.dphub.sandai.net, reject
 host-suffix, mbdapp.iqiyi.com, reject
 host-suffix, mbrowser.news.so.com, reject
-host-suffix, mcc.miui.com, reject
 host-suffix, media-service-source.soulapp.cn, reject
 host-suffix, media-service.soulapp.cn, reject
 host-suffix, meipian7.cn, reject
@@ -1046,13 +1048,6 @@ host-suffix, pis-tel-pcdn.youku.com, reject
 host-suffix, play-dnps.youku.com, reject
 host-suffix, player-lg.youku.com, reject
 host-suffix, player-mob-lg.youku.com, reject
-host-suffix, polaris-sinfonlinea.zijieapi.com, reject
-host-suffix, polaris3-normal-hl.zijieapi.com, reject
-host-suffix, polaris3-normal-lf.zijieapi.com, reject
-host-suffix, polaris3-normal-lq.zijieapi.com, reject
-host-suffix, polaris5-normal-hl.zijieapi.com, reject
-host-suffix, polaris5-normal-lf.zijieapi.com, reject
-host-suffix, polaris5-normal-lq.zijieapi.com, reject
 host-suffix, pomodoromedia.com, reject
 host-suffix, popup.safe.360.cn, reject
 host-suffix, port.sec.intl.miui.com, reject
@@ -1112,6 +1107,7 @@ host-suffix, sapi.sina.cn, reject
 host-suffix, scs-x.iqiyi.com, reject
 host-suffix, sdac.lenovomm.com, reject
 host-suffix, sdb.amazonaws.com, reject
+host-suffix, sdkconfig.ad.rus.xiaomi.com, reject
 host-suffix, sdkconfig.eu.xiaomi.com, reject
 host-suffix, sdkconfig.india.xiaomi.com, reject
 host-suffix, sdkconfig.intl.xiaomi.com, reject
@@ -1121,7 +1117,6 @@ host-suffix, searchlog.html5.qq.com, reject
 host-suffix, secretmedia.s3.amazonaws.com, reject
 host-suffix, secure.report.iss.xiaomi.com, reject
 host-suffix, securemetrics.apple.com.cn, reject
-host-suffix, security-lq.snssdk.com, reject
 host-suffix, sentry.kuaishou.com, reject
 host-suffix, sg536.cn, reject
 host-suffix, sh.qihoo.com, reject
@@ -1172,7 +1167,6 @@ host-suffix, stat.gamedl.qq.com, reject
 host-suffix, stat.miui.com, reject
 host-suffix, stat.nearme.com.cn, reject
 host-suffix, stat.www.xiaomi.com, reject
-host-suffix, stat.zhidahao.baidu.com, reject
 host-suffix, static-d.iqiyi.com, reject
 host-suffix, static-xl9-ssl.xunlei.com, reject
 host-suffix, statisticsv2.yinyuetai.com, reject
