@@ -1,0 +1,11 @@
+#!name = 活力伊利签到
+#!desc = 每天 08:23 自动签到。打开微信「伊利之家」小程序首页一次完成凭证捕获。原脚本 ZenmoFeiShi/Qx hlyl.js, 与 Surge 版共用脚本。
+#!homepage = https://github.com/Uu1819/Uu1819
+
+[Script]
+http-response ^https?:\/\/msmarket\.msx\.digitalyili\.com\/gateway\/api\/auth\/.* script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/hlyl_checkin.js, requires-body=true, tag=活力伊利登录抓取
+http-request ^https?:\/\/msmarket\.msx\.digitalyili\.com\/gateway\/api\/.* script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/hlyl_checkin.js, tag=活力伊利CK抓取
+cron "23 8 * * *" script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/hlyl_checkin.js, tag=活力伊利签到, timeout=180
+
+[Mitm]
+hostname = msmarket.msx.digitalyili.com
