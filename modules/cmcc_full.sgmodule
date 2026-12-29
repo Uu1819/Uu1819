@@ -1,0 +1,16 @@
+#!name=中国移动全功能签到
+#!desc=每天 08:06 自动运行: 签到+领奖、AI豆任务与兑换(5→2→1.5→1元)、AI豆苗阳光值、周三充值日拼图、周六游戏中心/追剧/玩游戏抽话费、秒杀资格检查、评价有礼。移植自 mli84/cmcc-auto-checkin。与旧「中国移动签到」共用 CK 存储, 二选一启用即可, 不要同时开 cron。安装后打开中国移动 App 进入「我的 > 签到有礼」一次, 弹出「CK 已获取」即完成抓取; 冷启动 App 一次可抓 autoLogin 模板自动刷新凭证。
+#!category=签到
+#!homepage=https://github.com/Uu1819/Uu1819
+
+[Script]
+中国移动全功能活动CK = type=http-request, pattern=^https:\/\/wx\.10086\.cn\/qwhdhub\/api\/mark\/, script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/cmcc_full_checkin.js
+中国移动全功能活动CK响应 = type=http-response, pattern=^https:\/\/wx\.10086\.cn\/qwhdhub\/qwhdmark\/, script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/cmcc_full_checkin.js
+中国移动全功能AppCK = type=http-request, pattern=^https:\/\/wx\.10086\.cn\/qwhdsso\/appTokenLogin, script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/cmcc_full_checkin.js, requires-body=true
+中国移动全功能AppCK响应 = type=http-response, pattern=^https:\/\/wx\.10086\.cn\/qwhdsso\/appTokenLogin, script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/cmcc_full_checkin.js, requires-body=true
+中国移动全功能自动登录模板 = type=http-request, pattern=^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/LN\/.+autoLogin, script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/cmcc_full_checkin.js, requires-body=true
+中国移动全功能自动登录响应 = type=http-response, pattern=^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/LN\/.+autoLogin, script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/cmcc_full_checkin.js, requires-body=true
+中国移动全功能签到 = type=cron, cronexp=6 8 * * *, script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/cmcc_full_checkin.js, timeout=600, wake-system=1
+
+[MITM]
+hostname = %APPEND% wx.10086.cn, client.app.coc.10086.cn
