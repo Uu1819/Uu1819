@@ -1,5 +1,5 @@
 // 京东京豆签到 (Surge/Loon)
-// 移植自 vivio325/Sign sign.py 的 signBeanAct (京豆签到 + 京东快递积分签到)。
+// 移植自 vivio325/Sign sign.py 的 signBeanAct (京豆签到)。京东快递积分接口 2026-12-29 真机返回 404, 已移除。
 // 凭证: 京东 App 请求 Cookie 中的 pt_pin / pt_key, 由本模块 http-request 抓取后
 // 存入持久化存储 (仅本机), cron 每天 08:10 带 Cookie 调用签到接口。
 // 上游用钉钉通知, 这里改为系统通知; 上游日志会打印 pt_key, 这里不打印凭证。
@@ -117,7 +117,7 @@ function jdAwardText(data) {
 }
 
 // ---- 京豆签到: POST api.m.jd.com/client.action?functionId=signBeanAct&appid=ld&client=apple ----
-async function jdSignBean(cookie) {
+async function jdSignBean(cookie, attempt) {
   const res = await jdFetch({
     method: "POST",
     url: "https://api.m.jd.com/client.action?functionId=signBeanAct&appid=ld&client=apple",
@@ -126,7 +126,17 @@ async function jdSignBean(cookie) {
   if (res.status !== 200) return "京豆签到失败: HTTP " + res.status;
   const j = jdJson(res.body);
   if (!j) return "京豆签到失败: 返回非 JSON";
-  if (j.errorMessage) return "CK 已失效，请打开京东 App 重新抓取（" + j.errorMessage + "）";
+  if (j.errorMessage) {
+    // 限流不是 CK 失效: 2026-12-29 真机返回「当前签到人数较多，请稍晚再来」被误判
+    if (/人数较多|稍晚|频繁|限流/.test(j.errorMessage)) {
+      if (!attempt) {
+        await new Promise(r => setTimeout(r, 30000));
+        return jdSignBean(cookie, 1);
+      }
+      return "京豆签到被限流，今天没签上（" + j.errorMessage + "），CK 没问题";
+    }
+    return "CK 已失效，请打开京东 App 重新抓取（" + j.errorMessage + "）";
+  }
   const data = j.data || {};
   const award = jdAwardText(data);
   if (String(data.status) === "1") {
@@ -134,27 +144,6 @@ async function jdSignBean(cookie) {
   }
   // 上游逻辑: status 非 1 视为今天已签到
   return award ? "今天已签到: " + award : "今天已签到";
-}
-
-// ---- 京东快递积分签到: POST lop-proxy.jd.com/jiFenApi/signInAndGetReward (上游忽略返回) ----
-async function jdExpressSign(cookie) {
-  const res = await jdFetch({
-    method: "POST",
-    url: "https://lop-proxy.jd.com/jiFenApi/signInAndGetReward",
-    headers: {
-      "User-Agent": JD_UA,
-      "Cookie": cookie,
-      "Content-Type": "application/json",
-      "AppParams": "{\"appid\":158,\"ticket_type\":\"m\"}",
-      "uuid": String(Math.floor(Date.now() / 1000 * 1e13)),
-      "LOP-DN": "jingcai.jd.com"
-    },
-    body: JSON.stringify([{ userNo: "$cooMrdGatewayUid$" }])
-  });
-  if (res.status !== 200) return "京东快递签到失败: HTTP " + res.status;
-  const j = jdJson(res.body);
-  if (j && (j.msg || j.message)) return "京东快递: " + (j.msg || j.message);
-  return "京东快递签到已提交";
 }
 
 async function jdRun() {
@@ -170,11 +159,6 @@ async function jdRun() {
     lines.push(await jdSignBean(cookie));
   } catch (e) {
     lines.push("京豆签到失败: " + (e && e.message ? e.message : e));
-  }
-  try {
-    lines.push(await jdExpressSign(cookie));
-  } catch (e) {
-    lines.push("京东快递签到失败: " + (e && e.message ? e.message : e));
   }
   const body = lines.join("\n");
   console.log("[京东京豆] " + jdMaskPin(st.pt_pin) + "\n" + body);

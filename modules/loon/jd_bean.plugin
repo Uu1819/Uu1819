@@ -1,5 +1,5 @@
 #!name = 京东京豆签到
-#!desc = 每天 08:10 自动京豆签到 + 京东快递积分签到。移植自 vivio325/Sign sign.py, 与 Surge 版共用脚本。打开京东 App 一次完成 pt_pin/pt_key 抓取。
+#!desc = 每天 08:10 自动京豆签到。移植自 vivio325/Sign sign.py, 与 Surge 版共用脚本。打开京东 App 一次完成 pt_pin/pt_key 抓取。
 #!homepage = https://github.com/Uu1819/Uu1819
 
 [Script]
