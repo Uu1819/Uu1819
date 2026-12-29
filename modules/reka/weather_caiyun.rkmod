@@ -107,6 +107,14 @@ scripts:
         return {
           title: '➤ ' + city,
           chrome: 'minimal',
+          layout: 'hero-grid',
+          cards: [
+            { id: 'temp', label: city + ' ' + skyText(rt.skycon), value: Math.round(rt.temperature) + '°', subtitle: `高 ${Math.round(dt[0].max)}° 低 ${Math.round(dt[0].min)}°`, icon: skyIcon(rt.skycon), tone: 'accent' },
+            { id: 'feel', label: '体感', value: Math.round(rt.apparent_temperature) + '°', icon: 'thermometer.medium' },
+            { id: 'aqi', label: 'AQI', value: aqiText || '-', icon: 'aqi.medium' },
+            { id: 'humidity', label: '湿度', value: Math.round(rt.humidity*100) + '%', icon: 'humidity.fill' },
+            { id: 'wind', label: '风', value: windDir(rt.wind.direction) + ' ' + windLevel(rt.wind.speed) + '级', icon: 'wind' }
+          ],
           content: `${Math.round(rt.temperature)}° ${skyText(rt.skycon)} 高 ${Math.round(dt[0].max)}° 低 ${Math.round(dt[0].min)}° ${aqiText}`,
           view: { type: 'vstack', spacing: 8, children: [
             { type: 'hstack', spacing: 6, children: [ txt('➤ ' + city, 'headline', { color: 'tide', weight: 'semibold' }), { type: 'spacer' }, txt(timeStr, 'caption', { color: 'secondary' }) ] },
