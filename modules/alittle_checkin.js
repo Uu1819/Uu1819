@@ -158,17 +158,23 @@ function alSleep(ms) { return new Promise(function (resolve) { setTimeout(resolv
 function alArgs() {
   var def = { autoProfile: true, autoResign: true, shareTask: true, shareCap: 100, birthday: "2000-01-01", gender: "3", nickName: "", province: "上海市", city: "上海市", area: "徐汇区" };
   var given = {};
-  if (typeof $argument === "string" && $argument) {
-    var pairs = alParseQuery($argument);
-    for (var k in pairs) {
-      given[k] = true;
-      var v = pairs[k];
-      if (v === "true") def[k] = true;
-      else if (v === "false") def[k] = false;
-      else if (k === "shareCap") def[k] = parseInt(v, 10) || 100;
-      else def[k] = v;
+  var vars = typeof $environment !== "undefined" && $environment && $environment.variables || {};
+  Object.keys(def).forEach(function (k) {
+    if (!Object.prototype.hasOwnProperty.call(vars, k) || typeof vars[k] !== "string") return;
+    var v = vars[k].trim();
+    if (!v) return;
+    if (typeof def[k] === "boolean") {
+      if (/^(true|1)$/i.test(v)) def[k] = true;
+      else if (/^(false|0)$/i.test(v)) def[k] = false;
+      else return;
+    } else if (k === "shareCap") {
+      if (!/^\d+$/.test(v) || !Number.isSafeInteger(Number(v))) return;
+      def[k] = Number(v);
+    } else {
+      def[k] = v;
     }
-  }
+    given[k] = true;
+  });
   def._given = given;
   return def;
 }

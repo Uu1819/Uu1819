@@ -1,6 +1,6 @@
 # NAME: App Adblock (Quantumult X)
 # 由 scripts/convert_app_adblock_qx.py 从 AppAdblock.list 自动生成, 请勿手动编辑
-# TOTAL: 1379
+# TOTAL: 1381
 host, 1194c00001-0.m.ctrmi.cn, reject
 host, 180.76.76.200, reject
 host, 39d83s.com, reject
@@ -305,7 +305,6 @@ host-suffix, ad.weshineapp.com, reject
 host-suffix, ad.xiaohongshu.com, reject
 host-suffix, ad.xueqiu.com, reject
 host-suffix, ad.yunzhijia.com, reject
-host-suffix, ad.zhihu.com, reject
 host-suffix, ad_core.cctv.com, reject
 host-suffix, ad_m.cctv.com, reject
 host-suffix, adapi.adashx4yt.taobao.com, reject
@@ -343,6 +342,7 @@ host-suffix, adcache.kuaishougame.com, reject
 host-suffix, adcache.mi.qq.com, reject
 host-suffix, adcache.sina.com.cn, reject
 host-suffix, adchina.io, reject
+host-suffix, adclick.ad.zhihu.com, reject
 host-suffix, adclick.ads.vivo.com, reject
 host-suffix, adclick.g.doublecklick.net, reject
 host-suffix, adclick.iqoo.com, reject
@@ -598,6 +598,7 @@ host-suffix, aliunion.cn.yahoo.com, reject
 host-suffix, alstest.baidu.com, reject
 host-suffix, amaoshe.cn, reject
 host-suffix, amcn.bytedance.com, reject
+host-suffix, ams-howl.api.intl.miui.com, reject
 host-suffix, ams.lenovomm.com, reject
 host-suffix, an.m.liebao.cn, reject
 host-suffix, analytics.db.miui.com, reject
@@ -885,6 +886,7 @@ host-suffix, imgad0.pcauto.com.cn, reject
 host-suffix, imgsa.baidu.com, reject
 host-suffix, impservicetest.dictapp.youdao.com, reject
 host-suffix, in-protect-dev.sec.intl.miui.com, reject
+host-suffix, ind-howl.api.intl.miui.com, reject
 host-suffix, india.miui.com, reject
 host-suffix, info.sec.miui.com, reject
 host-suffix, inhousedsp.com, reject
@@ -977,8 +979,6 @@ host-suffix, missile.youku.com, reject
 host-suffix, mistat.india.xiaomi.com, reject
 host-suffix, mistat.intl.xiaomi.com, reject
 host-suffix, mistat.rus.xiaomi.com, reject
-host-suffix, miui-l7-data-other-c3.pt.miui.com, reject
-host-suffix, miui-l7-data-other.pt.miui.com, reject
 host-suffix, mlog.search.xiaomi.net, reject
 host-suffix, mo.m.taobao.com, reject
 host-suffix, mobilem.360.cn, reject
@@ -987,6 +987,7 @@ host-suffix, mon.toutiao.com, reject
 host-suffix, mon11-misc-lf.zijieapi.com, reject
 host-suffix, monitor.kg.qq.com, reject
 host-suffix, monitor.pt.ai.xiaomi.com, reject
+host-suffix, mos-howl.api.intl.miui.com, reject
 host-suffix, moupdate10332052.wps.cn, reject
 host-suffix, mp-live.iqiyi.com, reject
 host-suffix, mp.360.cn, reject
@@ -1115,6 +1116,7 @@ host-suffix, secure.report.iss.xiaomi.com, reject
 host-suffix, securemetrics.apple.com.cn, reject
 host-suffix, sentry.kuaishou.com, reject
 host-suffix, sg536.cn, reject
+host-suffix, sgp-howl.api.intl.miui.com, reject
 host-suffix, sh.qihoo.com, reject
 host-suffix, shoes.app-xae.xiaomi.com, reject
 host-suffix, shop.admin.yinyuetai.com, reject

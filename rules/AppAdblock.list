@@ -3,8 +3,8 @@
 #          + xiaolei7172/ADS 国内相关增量 (.cn 与国内大厂品牌域, 功能域已筛),
 #          剔除宽泛/高风险条目并减去 adblock-merged.list 已覆盖部分
 # 由 scripts/filter_app_adblock.py 在每次同步时自动生成, 请勿手动编辑
-# DOMAIN: 217, DOMAIN-SUFFIX: 1085, DOMAIN-KEYWORD: 77
-# TOTAL: 1379
+# DOMAIN: 217, DOMAIN-SUFFIX: 1087, DOMAIN-KEYWORD: 77
+# TOTAL: 1381
 DOMAIN,1194c00001-0.m.ctrmi.cn
 DOMAIN,180.76.76.200
 DOMAIN,39d83s.com
@@ -309,7 +309,6 @@ DOMAIN-SUFFIX,ad.weshineapp.com
 DOMAIN-SUFFIX,ad.xiaohongshu.com
 DOMAIN-SUFFIX,ad.xueqiu.com
 DOMAIN-SUFFIX,ad.yunzhijia.com
-DOMAIN-SUFFIX,ad.zhihu.com
 DOMAIN-SUFFIX,ad_core.cctv.com
 DOMAIN-SUFFIX,ad_m.cctv.com
 DOMAIN-SUFFIX,adapi.adashx4yt.taobao.com
@@ -347,6 +346,7 @@ DOMAIN-SUFFIX,adcache.kuaishougame.com
 DOMAIN-SUFFIX,adcache.mi.qq.com
 DOMAIN-SUFFIX,adcache.sina.com.cn
 DOMAIN-SUFFIX,adchina.io
+DOMAIN-SUFFIX,adclick.ad.zhihu.com
 DOMAIN-SUFFIX,adclick.ads.vivo.com
 DOMAIN-SUFFIX,adclick.g.doublecklick.net
 DOMAIN-SUFFIX,adclick.iqoo.com
@@ -602,6 +602,7 @@ DOMAIN-SUFFIX,aliunion.cn.yahoo.com
 DOMAIN-SUFFIX,alstest.baidu.com
 DOMAIN-SUFFIX,amaoshe.cn
 DOMAIN-SUFFIX,amcn.bytedance.com
+DOMAIN-SUFFIX,ams-howl.api.intl.miui.com
 DOMAIN-SUFFIX,ams.lenovomm.com
 DOMAIN-SUFFIX,an.m.liebao.cn
 DOMAIN-SUFFIX,analytics.db.miui.com
@@ -889,6 +890,7 @@ DOMAIN-SUFFIX,imgad0.pcauto.com.cn
 DOMAIN-SUFFIX,imgsa.baidu.com
 DOMAIN-SUFFIX,impservicetest.dictapp.youdao.com
 DOMAIN-SUFFIX,in-protect-dev.sec.intl.miui.com
+DOMAIN-SUFFIX,ind-howl.api.intl.miui.com
 DOMAIN-SUFFIX,india.miui.com
 DOMAIN-SUFFIX,info.sec.miui.com
 DOMAIN-SUFFIX,inhousedsp.com
@@ -981,8 +983,6 @@ DOMAIN-SUFFIX,missile.youku.com
 DOMAIN-SUFFIX,mistat.india.xiaomi.com
 DOMAIN-SUFFIX,mistat.intl.xiaomi.com
 DOMAIN-SUFFIX,mistat.rus.xiaomi.com
-DOMAIN-SUFFIX,miui-l7-data-other-c3.pt.miui.com
-DOMAIN-SUFFIX,miui-l7-data-other.pt.miui.com
 DOMAIN-SUFFIX,mlog.search.xiaomi.net
 DOMAIN-SUFFIX,mo.m.taobao.com
 DOMAIN-SUFFIX,mobilem.360.cn
@@ -991,6 +991,7 @@ DOMAIN-SUFFIX,mon.toutiao.com
 DOMAIN-SUFFIX,mon11-misc-lf.zijieapi.com
 DOMAIN-SUFFIX,monitor.kg.qq.com
 DOMAIN-SUFFIX,monitor.pt.ai.xiaomi.com
+DOMAIN-SUFFIX,mos-howl.api.intl.miui.com
 DOMAIN-SUFFIX,moupdate10332052.wps.cn
 DOMAIN-SUFFIX,mp-live.iqiyi.com
 DOMAIN-SUFFIX,mp.360.cn
@@ -1119,6 +1120,7 @@ DOMAIN-SUFFIX,secure.report.iss.xiaomi.com
 DOMAIN-SUFFIX,securemetrics.apple.com.cn
 DOMAIN-SUFFIX,sentry.kuaishou.com
 DOMAIN-SUFFIX,sg536.cn
+DOMAIN-SUFFIX,sgp-howl.api.intl.miui.com
 DOMAIN-SUFFIX,sh.qihoo.com
 DOMAIN-SUFFIX,shoes.app-xae.xiaomi.com
 DOMAIN-SUFFIX,shop.admin.yinyuetai.com

@@ -2,11 +2,11 @@
 # AUTHOR: MultiClientProxyCore
 # REPO: https://github.com/Valiumlove/MultiClientProxyCore
 # SITE: https://lanxu-space.pages.dev
-# UPDATED: 2026-12-02 12:06:22
+# UPDATED: 2026-12-29 07:19:36
 # SOURCES: https://github.com/v2fly/domain-list-community https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/ByteDance.list https://raw.githubusercontent.com/LM-Firefly/Rules/master/Domestic-Services/ByteDance.list
 # LICENSE: MIT; CC BY-SA 4.0; 未声明许可证
 # DOMAIN: 8
-# DOMAIN-SUFFIX: 1061
+# DOMAIN-SUFFIX: 1062
 # DOMAIN-KEYWORD: 1
 # USER-AGENT: 1
 # IP-CIDR: 1
@@ -317,6 +317,7 @@ DOMAIN-SUFFIX,dou.top
 DOMAIN-SUFFIX,doubao-dev.com
 DOMAIN-SUFFIX,doubao.cn
 DOMAIN-SUFFIX,doubao.com
+DOMAIN-SUFFIX,doubao.link
 DOMAIN-SUFFIX,doubaoapps.com
 DOMAIN-SUFFIX,doubaocdn.com
 DOMAIN-SUFFIX,doubo03.com
