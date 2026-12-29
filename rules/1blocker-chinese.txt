@@ -7777,6 +7777,8 @@ midifan.com##.mid-aaa
 midifan.com##.top-aaa
 miercn.com##.ad_list
 miercn.com##.show-img-box
+mikanani.me###an-list + div[style="margin-top: 10px; margin-bottom: -10px;"]
+mikanani.me##.yz-home__ad
 mikanani.me##a[href][onclick*="'ad'"] > img[src^="/images/Masha/"]
 military.china.com##.item_list > .medialist
 military.china.com##.slide_doubleimg > .baiBox
@@ -10328,6 +10330,7 @@ zzzyk.com###Tinfo
 ||0e9knynfb.com^
 ||0elq99i0w.com^
 ||0etmx4b4o.com^
+||0f8zvjr1i.com^
 ||0fs3mb0hh7.com^
 ||0fs6pe6w0j.com^
 ||0grzr3u2t.com^
@@ -11537,6 +11540,7 @@ zzzyk.com###Tinfo
 ||7scs.com/Public/img/list-
 ||7tbs5iz3q6.com^
 ||7tshsz6k1.com^
+||7tze4m2zx.com^
 ||7u7jwonbf.com^
 ||7ue931y0gn.com^
 ||7usgqu07mk.com^
@@ -11953,6 +11957,7 @@ zzzyk.com###Tinfo
 ||aatv.app/sport/sport.js
 ||aaxggkj.com^
 ||ab.cnbanbao.com^
+||ab.hc23.com^
 ||ab.rejushe.com^
 ||ab1bhie0c.com^
 ||ab3de9.gamersky.com^
@@ -13549,6 +13554,7 @@ zzzyk.com###Tinfo
 ||d15cjcet1djbmv.cloudfront.net^
 ||d1bz.xyz/static/book/static.
 ||d1net.com/index.php?m=poster&
+||d1w62cjqn.com^
 ||d2.sina.com.cn^$object,script
 ||d2.yingyongge.com/*?*&$subdocument
 ||d2c1htpgj.com^
@@ -14409,6 +14415,7 @@ zzzyk.com###Tinfo
 ||fraction05.com^
 ||fracture46.com^
 ||fragment.firefoxchina.cn/html/
+||fragrance96.com^
 ||free-cdn.oss-cn-shanghai.aliyuncs.com^
 ||freedidi.com/wp-content/plugins/abn-wall/assets/abn-wall.
 ||freedidi.com/wp-content/plugins/death-luhubaoyu/
@@ -14938,6 +14945,7 @@ zzzyk.com###Tinfo
 ||h1yfrt.com^
 ||h27aq0mc6.com^
 ||h2m1op6zw.com^
+||h2qusyzac3.com^
 ||h32rbpk7ne.com^
 ||h40q9nv18.com^
 ||h4soqcsrp5.com^
@@ -15155,6 +15163,7 @@ zzzyk.com###Tinfo
 ||hlq07cj71c.com^
 ||hlstlyy.com^$third-party
 ||hluraiwoy.com^
+||hlzmour.com^
 ||hmtoday.com^$third-party
 ||hmwang.icu/skin/images/*.gif
 ||hnlghkmp.icu^
@@ -15162,6 +15171,7 @@ zzzyk.com###Tinfo
 ||hnyishidengbao.com^$third-party
 ||hoamt60fa.com^
 ||hoeishbniy.icu^
+||hoeishbniy.top^
 ||hohmanrtit.com^
 ||hokkid5.com^
 ||holmesmind.com^
@@ -15444,6 +15454,7 @@ zzzyk.com###Tinfo
 ||ikafan.com/upload/image/iqiyi_
 ||ikaka.com/globalad/
 ||ikanbot.com/resources/common.js?v=$script
+||ikldjra.com^
 ||iklparx8i.com^
 ||ikr42qvlg.com^
 ||ikuailian.com^$third-party
@@ -16252,6 +16263,7 @@ zzzyk.com###Tinfo
 ||l6906qxga.com^
 ||l6h17ybxe.com^
 ||l7n5uc7at.com^
+||l83ag8vxw.com^
 ||l8opsdgim.com^
 ||l8rbwdji18.com^
 ||l9moubljmc.com^
@@ -16977,6 +16989,7 @@ zzzyk.com###Tinfo
 ||n1yy6blznk.com^
 ||n2.hk/apps/car_feed/tb/*/banner.html
 ||n2.hk/promo/
+||n205l0wlt.com^
 ||n2bqyqg5u3.com^
 ||n2ivsbik2.com^
 ||n2m8u4ae9.com^
@@ -17353,6 +17366,7 @@ zzzyk.com###Tinfo
 ||p5y45sk1v3.com^
 ||p66jed4iv.com^
 ||p6kw8oizo.com^
+||p6p5ux6ki.com^
 ||p6q6qpze3f.com^
 ||p74ugyuur.com^
 ||p78vz5tcho.com^
@@ -19244,6 +19258,7 @@ zzzyk.com###Tinfo
 ||v1.phb123.com^
 ||v1.taksh.cn^
 ||v1.wphonelife.com^
+||v13hm902a.com^
 ||v15j7fju9.com^
 ||v2bo21e4k.com^
 ||v2e5kim4o.com^
@@ -19328,6 +19343,7 @@ zzzyk.com###Tinfo
 ||vhdvjc.com^
 ||vhjjbdxycpdfrg.com^
 ||vhk1icmps.com^
+||vhmrgc9ve.com^
 ||vhwrju18p.com^
 ||vhxahf.icu^
 ||vid12031hl.com^
@@ -20452,6 +20468,7 @@ zzzyk.com###Tinfo
 ||zongheng.com/upload/recommend/game/
 ||zoom.zshu.net^
 ||zotdqyanon.icu^
+||zotduwunoc.icu^
 ||zp8roiukic.com^
 ||zpgb.cn^
 ||zptfrxoaumxhnu.com^
