@@ -1,0 +1,12 @@
+#!name = 中国电信签到
+#!desc = 每天 08:14 自动签到 + 赚金豆 + 云宝喂养/等级金豆。移植自 aliezencore/qingLongScripts ct-jindou-sign, 与 Surge 版共用脚本。参数填手机号与电信服务密码; 首次需先在电脑运行上游 get_deviceid.py 完成一次性设备授权, 否则登录 3006。
+#!homepage = https://github.com/Uu1819/Uu1819
+#!arguments = phone:input:"",password:input:"",tasks:input:"sign,earn,yunbao",feed:input:"-1"
+#!arguments-desc = phone: 电信手机号; password: 电信服务密码; tasks: sign,earn,yunbao; feed: -1=喂到上限 0=不喂
+
+[Script]
+http-response ^https:\/\/appgologin\.189\.cn:9031\/login\/client\/userLoginNormal script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/ct_checkin.js, tag=电信CK抓取, requires-body=true
+cron "14 8 * * *" script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/ct_checkin.js, tag=中国电信签到, timeout=600, argument="phone={phone}&password={password}&tasks={tasks}&feed={feed}"
+
+[Mitm]
+hostname = appgologin.189.cn
