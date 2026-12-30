@@ -208,6 +208,7 @@ async function run() {
         if (need) skipped.push("惊喜好礼还差 " + need + " 次广告");
         continue;
       }
+      if (taskid === "1194") continue; // 下载试玩: 外部任务, 需真实下载回调参数, 通用 submit 必回「外部任务参数错误」(上游同样无特殊处理), 静默跳过不报待完成
       if (taskid === "1105") { // 定时金币: 未到点不空打
         const info = await get(acc, P.taskInfo, { taskid: "1105" });
         const st = (dataOf(info) || {}).state || {};
@@ -229,7 +230,7 @@ async function run() {
         await sleep(300);
       }
       if (got > 0) { doneTasks += got; taskCoins += gotCoins; }
-      else skipped.push(name + ": " + String(lastErr).slice(0, 30));
+      else if (!/外部任务/.test(lastErr)) skipped.push(name + ": " + String(lastErr).slice(0, 30)); // 外部任务需真实行为回调, 不算待完成噪音
       await sleep(600);
     }
   }
