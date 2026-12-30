@@ -27,6 +27,7 @@ function capture() {
   for (const k of Object.keys(headers)) if (k.toLowerCase() === "cookie") cookie = String(headers[k] || "");
   const st = load();
   const now = Date.now();
+  cookie = cookie.replace(/%26/g, "&");
   if (!/1&_token=/.test(cookie)) {
     if (cookie && now - (st.diagAt || 0) > 600000) {
       st.diagAt = now; save(st);
@@ -40,7 +41,7 @@ function capture() {
     return;
   }
   // 只用更完整的 Cookie 覆盖 (字段更多优先)
-  const score = (c) => String(c || "").split(";").filter(Boolean).length;
+  const score = (c) => String(c || "").split(";").filter(Boolean).length * 1000 + String(c || "").length;
   if (st.cookie && score(cookie) < score(st.cookie)) return;
   st.cookie = cookie; st.capturedAt = now; st.notifyAt = now; save(st);
   notify("CK 已获取", "Cookie 已就绪，签到/看广告/特殊任务可用");
@@ -147,7 +148,7 @@ async function run() {
 
 if (typeof $request !== "undefined" && $request && $request.url) {
   try { capture(); } catch (e) {}
-  done();
+  done({});
 } else {
   run().catch((e) => { notify("运行异常", String(e)); done(); });
 }
