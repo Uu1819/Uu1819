@@ -1,12 +1,13 @@
 #!name=哈啰签到
-#!desc=哈啰出行福利中心: 签到 + 拆红包看视频阶梯刷满 + 看视频抵扣 + 积分结算 (移植自 yang7758258 明文版, 替代 Paperclip 版)。先打开哈啰 App「福利中心」页抓 token(微信小程序亦可)(通知 CK 已获取), 之后每天 09:17/20:17 自动跑。capture 改成 # 可关抓取与 MITM 解密(签到照常)。
-#!author=yang7758258 (移植: Uu1819)
+#!desc=哈啰出行福利中心: 签到 + 宝箱 + 限时礼物 (每5分钟到点自动领, 无收获静默) + 拆红包看视频阶梯刷满 + 看视频抵扣 + 积分结算 (yang7758258 明文版 + 旧 Paperclip 宝箱/礼物合并)。先打开哈啰 App「福利中心」页抓 token(通知 CK 已获取), 全功能每天 09:17/20:17 跑并汇总通知。 capture 改成 # 可关抓取与 MITM 解密(签到照常)。
+#!author=yang7758258 + MaYIHEI (移植合并: Uu1819)
 #!category=签到
 #!arguments=capture:""
 #!arguments-desc=capture: 空=抓取开; #=关抓取与 MITM 解密, 定时签到不受影响
 
 [Script]
-哈啰签到 = type=cron,cronexp="17 9,20 * * *",timeout=900,script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/paperclip/hellobike_checkin.js
+哈啰签到 = type=cron,cronexp="17 9,20 * * *",timeout=900,script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/paperclip/hellobike_checkin.js,argument="mode=full"
+哈啰宝箱礼物 = type=cron,cronexp="0-59/5 * * * *",timeout=120,script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/paperclip/hellobike_checkin.js,argument="mode=light"
 {{{capture}}}哈啰签到 Cookie = type=http-request,pattern=^https:\/\/api\.hellobike\.com\/api\?,requires-body=true,script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/paperclip/hellobike_checkin.js
 
 [MITM]

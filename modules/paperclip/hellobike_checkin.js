@@ -3,12 +3,15 @@
 // 2026-12-09 更新, 明文纯 HTTP, 服务端无签名校验)。替代 Paperclip 版 (只有签到,
 // 且抓取从未触发): 本版签到 + 拆红包看视频阶梯 (默认当日刷满) + 看视频抵扣
 // (支付宝轻视频, 默认 10 档) + 积分/奖励金结算, 合并一条通知如实报服务端结果。
+// 2026-12-30 合并旧 Paperclip 版宝箱 + 限时礼物 (common.welfare.query/open.treasure.box,
+// common.welfare.banner.gift): 全功能 cron 09:17/20:17 跑签到+视频+宝箱/礼物并汇总通知;
+// 轻量 cron 每 5 分钟只在到点时领宝箱/礼物 (凌晨顺带首签), 无收获静默不通知。
 // 凭证: 微信小程序「哈啰出行」福利中心请求头 token (32 位十六进制) + cityCode/adCode,
 // 由本模块 http-request 抓取存本机。token 失效时通知明说, 重开福利中心自动重抓。
 const HB_KEY = "hellobike_welfare_v1";
 const UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36 MicroMessenger/7.0.20.1781(0x6700143B) NetType/WIFI MiniProgramEnv/Windows WindowsWechat/WMPF WindowsWechat(0x63090a13) UnifiedPCWindowsWechat(0xf2541f38) XWEB/25819 miniProgram/wxb937e3d0b3ca117e";
 const CLIENT = { from: "h5", systemCode: 64, platform: 2, version: "7.0.30", appVer: "7.0.75", adAppId: "taro-ad-component", lon: 116.397428, lat: 39.90923 };
-const ACT = { checkToken: "user.login.checkToken", sign: "common.welfare.sign", signInfo: "common.welfare.new.signInfo", point: "user.taurus.pointInfo", alipay: "common.welfare.queryAlipayLightVideo", adShow: "adx.ssp.show", adCallback: "adx.ssp.callback" };
+const ACT = { checkToken: "user.login.checkToken", sign: "common.welfare.sign", signInfo: "common.welfare.new.signInfo", point: "user.taurus.pointInfo", alipay: "common.welfare.queryAlipayLightVideo", boxQuery: "common.welfare.query.treasure.box", boxOpen: "common.welfare.open.treasure.box", gift: "common.welfare.banner.gift", adShow: "adx.ssp.show", adCallback: "adx.ssp.callback" };
 
 let doneCalled = false;
 function done(v) { if (doneCalled) return; doneCalled = true; if (typeof $done !== "function") return; if (v !== undefined) $done(v); else $done(); }
@@ -47,7 +50,7 @@ if (typeof $request !== "undefined" && $request && $request.headers) {
     const changed = st.token !== token || st.cityCode !== cityCode || st.adCode !== adCode;
     const now = Date.now();
     if (changed || now - (st.notifyAt || 0) > 600000) {
-      save({ token, cityCode, adCode, userGuid: st.userGuid || "", capturedAt: changed ? now : (st.capturedAt || now), diagAt: st.diagAt || 0, notifyAt: now });
+      save(Object.assign({}, st, { token, cityCode, adCode, capturedAt: changed ? now : (st.capturedAt || now), notifyAt: now, warned: changed ? false : st.warned }));
       notify("CK 已获取", "token 已存" + (cityCode ? "，cityCode " + cityCode : "（未抓到 cityCode，用默认）"));
     }
   } else if (/hellobike\.com/.test($request.url || "")) {
@@ -61,7 +64,9 @@ if (typeof $request !== "undefined" && $request && $request.headers) {
   }
   done({});
 } else {
-  main().then(() => done()).catch((e) => { notify("运行失败", String((e && e.message) || e)); done(); });
+  const argStr = typeof $argument === "string" ? $argument : JSON.stringify(typeof $argument === "object" && $argument ? $argument : {});
+  const light = /mode=light/.test(argStr);
+  (light ? lightMain() : main()).then(() => done()).catch((e) => { if (!light) notify("运行失败", String((e && e.message) || e)); else console.log("哈啰轻量运行失败: " + String((e && e.message) || e)); done(); });
 }
 
 function post(st, action, body, extra) {
@@ -159,25 +164,108 @@ async function runVideo(st, mod, cap) {
   return { reward: gained, text: "完成 " + doneCount + " 档（" + mod.progress + "/" + mod.total + "）" + (gained ? " +" + gained : "") };
 }
 
+
+// ---- 宝箱 / 限时礼物 (旧 Paperclip 版接口, 参数口径照旧版) ----
+function bjDay(t) { return new Date(t + 8 * 3600 * 1000).toISOString().slice(0, 10); }
+function bjClock(t) { return new Date(t + 8 * 3600 * 1000).toISOString().slice(11, 16); }
+function ensureDay(st) {
+  const today = bjDay(Date.now());
+  if (st.hbDay !== today) { st.hbDay = today; st.boxN = 0; st.box = 0; st.boxDone = false; st.giftN = 0; st.warned = false; st.signWarned = false; }
+  st.boxN = st.boxN || 0; st.box = st.box || 0; st.boxNext = st.boxNext || 0; st.giftN = st.giftN || 0; st.giftNext = st.giftNext || 0;
+  return today;
+}
+function oldBase(st, action, extra) { return Object.assign({ from: "h5", systemCode: 61, platform: 4, version: "7.0.95", action, token: st.token }, extra || {}); }
+function auth103(res) { return res && String(res.code) === "103"; }
+// 到点才请求; 返回 {claimed, authFail, earned}
+async function claimBoxGift(st, lines) {
+  const now = Date.now();
+  let claimed = false, earned = 0;
+  if (now >= st.boxNext && !st.boxDone) {
+    const q = await post(st, ACT.boxQuery, oldBase(st, ACT.boxQuery));
+    if (auth103(q)) return { claimed, authFail: true, earned };
+    const b = (q && q.code === 0 && q.data) || null;
+    if (!b) { lines.push("宝箱：查询失败 " + ((q && (q.msg || q.code)) || "无响应")); st.boxNext = now + 5 * 60 * 1000; }
+    else if (!b.show || b.todayOpenCount >= b.maxDailyCount) { st.boxDone = true; lines.push("宝箱：今天已开满 " + b.todayOpenCount + " 次"); }
+    else if (b.status === "AVAILABLE") {
+      const o = await post(st, ACT.boxOpen, oldBase(st, ACT.boxOpen, { boxType: 1 }));
+      if (auth103(o)) return { claimed, authFail: true, earned };
+      const od = (o && o.data) || {};
+      if (o && o.code === 0 && od.success) {
+        st.boxN += 1; st.box += Number(od.rewardAmount) || 0; earned += Number(od.rewardAmount) || 0;
+        st.boxNext = Number(od.nextAvailableTime) || now + 5 * 60 * 1000; claimed = true;
+        lines.push("宝箱：+" + od.rewardAmount + " 奖励金（今天第 " + od.todayOpenCount + " 次）");
+      } else { st.boxNext = now + 5 * 60 * 1000; lines.push("宝箱：没开成 " + ((o && (o.msg || o.code)) || "") + "，稍后再试"); }
+    } else { st.boxNext = Number(b.nextAvailableTime) || now + 5 * 60 * 1000; lines.push("宝箱：冷却中，" + bjClock(st.boxNext) + " 可开"); }
+  }
+  if (Date.now() >= st.giftNext) {
+    const g = await post(st, ACT.gift, oldBase(st, ACT.gift));
+    if (auth103(g)) return { claimed, authFail: true, earned };
+    if (g && g.code === 0 && g.data && g.data.nextCycleStartTime) {
+      st.giftN += 1; st.giftNext = Number(g.data.nextCycleStartTime); claimed = true;
+      lines.push("限时礼物：已领取，下一轮 " + bjClock(st.giftNext));
+    } else if (g && g.code === 0) { st.giftNext = Date.now() + 5 * 60 * 1000; lines.push("限时礼物：还没到下一轮"); }
+    else { st.giftNext = Date.now() + 5 * 60 * 1000; lines.push("限时礼物：领取失败 " + ((g && (g.msg || g.code)) || "无响应")); }
+  }
+  return { claimed, authFail: false, earned };
+}
+function authFailNotify(st) {
+  if (!st.warned) { st.warned = true; save(st); notify("登录态已失效", "打开哈啰 App「福利中心」页自动重抓"); }
+}
+// 轻量 cron (每 5 分钟): 凌晨首签 + 到点领宝箱/礼物; 无收获静默
+async function lightMain() {
+  const st = load();
+  if (!st.token) return;
+  const today = ensureDay(st);
+  if (st.lockAt && Date.now() - st.lockAt < 15 * 60 * 1000) return; // 全功能运行中, 不并发
+  const lines = [];
+  let signedNow = false;
+  if (st.signDay !== today) {
+    const r = await post(st, ACT.sign, oldBase(st, ACT.sign, { newWelfare: true }));
+    if (auth103(r)) { authFailNotify(st); return; }
+    const d = (r && r.code === 0 && r.data) || null;
+    if (d) {
+      st.signDay = today;
+      if (d.doSignThisTime) { signedNow = true; lines.push("每日签到：+" + (Number(d.bountyCountToday) || 0) + " 奖励金" + (d.title ? "（" + d.title + "）" : "")); }
+    } else if (!st.signWarned) { st.signWarned = true; save(st); notify("签到失败", (r && (r.msg || ("code=" + r.code))) || "无响应"); return; }
+  }
+  const due = (Date.now() >= st.boxNext && !st.boxDone) || Date.now() >= st.giftNext;
+  let claimed = false;
+  if (due) {
+    const r = await claimBoxGift(st, lines);
+    claimed = r.claimed;
+    if (r.authFail) { save(st); authFailNotify(st); return; }
+  }
+  save(st);
+  if (!signedNow && !claimed) { if (lines.length) console.log(lines.join("\n")); return; }
+  if (st.boxN || st.giftN) lines.push("今天累计：" + [st.boxN ? "宝箱 " + st.boxN + " 次 +" + st.box : "", st.giftN ? "限时礼物 " + st.giftN + " 次" : ""].filter(Boolean).join(" · "));
+  try { const me = await post(st, ACT.point, base(st, ACT.point, { pointType: 1 })); if (me.code === 0 && me.data) lines.push("奖励金 " + me.data.points + "（¥" + me.data.amount + "）"); } catch (e) {}
+  notify(signedNow ? "签到成功" : "宝箱/礼物已领", lines.join("\n"));
+}
+
 async function main() {
   const st = load();
-  if (!st.token) { notify("还没存 CK", "打开微信小程序「哈啰出行」福利中心一次完成抓取"); return; }
+  if (!st.token) { notify("还没存 CK", "打开哈啰 App「福利中心」页一次完成抓取"); return; }
+  const today = ensureDay(st);
+  st.lockAt = Date.now(); save(st);
   const lines = [];
   let earned = 0, pointsBefore = null;
   try { const me = await post(st, ACT.point, base(st, ACT.point, { pointType: 1 })); if (me.code === 0 && me.data) pointsBefore = Number(me.data.points); } catch (e) {}
   try {
     const chk = await post(st, ACT.checkToken, { from: "weChat", action: ACT.checkToken, oldToken: st.token, systemCode: String(CLIENT.systemCode) });
-    if (!(chk.code === 0 && chk.data === true)) { notify("登录态已失效", "重开微信小程序「哈啰出行」福利中心自动重抓"); return; }
+    if (!(chk.code === 0 && chk.data === true)) { st.lockAt = 0; save(st); notify("登录态已失效", "重开哈啰 App「福利中心」页自动重抓"); return; }
   } catch (e) { lines.push("登录态探活失败（继续跑）：" + e.message); }
   const info = await signInfo(st);
   // 签到
-  if (info.didSignToday) lines.push("签到：今日已签 · " + (info.signBtnText || "明天再来"));
+  if (info.didSignToday) { st.signDay = today; lines.push("签到：今日已签 · " + (info.signBtnText || "明天再来")); }
   else {
     const res = await post(st, ACT.sign, base(st, ACT.sign, { newWelfare: true }));
-    if (res.code === 0) { const c = Number((res.data && res.data.bountyCountToday) || info.bountyCountToday || 0); earned += c; lines.push("签到：成功" + ((res.data && res.data.title) ? " · " + res.data.title : "") + (c ? " +" + c : "")); }
-    else if (/已签|重复/.test(res.msg || "")) lines.push("签到：今日已签");
+    if (res.code === 0) { st.signDay = today; const c = Number((res.data && res.data.bountyCountToday) || info.bountyCountToday || 0); earned += c; lines.push("签到：成功" + ((res.data && res.data.title) ? " · " + res.data.title : "") + (c ? " +" + c : "")); }
+    else if (/已签|重复/.test(res.msg || "")) { st.signDay = today; lines.push("签到：今日已签"); }
     else lines.push("签到：失败 " + (res.msg || res.code));
   }
+  // 宝箱 + 限时礼物
+  try { const r = await claimBoxGift(st, lines); earned += r.earned; if (r.authFail) lines.push("宝箱/礼物：登录态已失效"); } catch (e) { lines.push("宝箱/礼物：异常 " + e.message); }
+  save(st);
   // 拆红包看视频阶梯（刷满）
   const mods = videoModules(info);
   if (!mods.length) lines.push("看视频：当前账号无激励视频任务");
@@ -201,11 +289,14 @@ async function main() {
     const me = await post(st, ACT.point, base(st, ACT.point, { pointType: 1 }));
     if (me.code === 0 && me.data) {
       const delta = pointsBefore === null || me.data.points === undefined ? earned : Number(me.data.points) - pointsBefore;
+      if (st.boxN || st.giftN) lines.push("今天累计：" + [st.boxN ? "宝箱 " + st.boxN + " 次 +" + st.box : "", st.giftN ? "限时礼物 " + st.giftN + " 次" : ""].filter(Boolean).join(" · "));
       lines.push("余额：" + me.data.points + " 积分 / " + me.data.amount + " 元（本次 +" + delta + "）");
+      st.lockAt = 0; save(st);
       notify(delta ? "本次 +" + delta + " 积分" : "运行完成", lines.join("\n"));
       return;
     }
     lines.push("余额：读取失败 " + (me.msg || me.code));
   } catch (e) { lines.push("余额：读取失败 " + e.message); }
+  st.lockAt = 0; save(st);
   notify(earned ? "本次 +" + earned + " 积分" : "运行完成", lines.join("\n"));
 }
