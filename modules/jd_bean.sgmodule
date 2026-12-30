@@ -1,11 +1,11 @@
 #!name=京东京豆签到
-#!desc=每天 06:10 自动京豆签到。移植自 vivio325/Sign sign.py。安装后打开京东 App 一次(任意页面), 弹出「CK 已获取」即完成 pt_pin/pt_key 抓取。
+#!desc=每天 06:10 京豆签到 + 逛首页 + 做任务赚京豆 (最多10个, 随机间隔防风控)。按 jd-qinglong jd_daily.py 2026-10 实测口径。刮京豆为混淆代码不移植; 京喜已下线, 超市/农场/牧场需 h5st 不支持。安装后打开京东 App 一次, 弹出「CK 已获取」即完成抓取。
 #!category=签到
 #!homepage=https://github.com/Uu1819/Uu1819
 
 [Script]
 京东CK抓取 = type=http-request, pattern=^https?:\/\/api\.m\.jd\.com\/, script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/jd_bean_checkin.js
-京东京豆签到 = type=cron, cronexp=10 6 * * *, script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/jd_bean_checkin.js, timeout=120, wake-system=1
+京东京豆签到 = type=cron, cronexp=10 6 * * *, script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/jd_bean_checkin.js, timeout=600, wake-system=1
 
 [MITM]
 hostname = %APPEND% api.m.jd.com

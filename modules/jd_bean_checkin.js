@@ -1,4 +1,10 @@
-// 京东京豆签到 (Surge/Loon)
+// 京东京豆签到 + 做任务赚京豆 (Surge/Loon)
+// 2026-12-30 扩全功能: 按 993052100-sketch/jd-qinglong jd_daily.py (2026-10 实测)
+// 增加逛首页 (beanHomeIconDoTask) 与做任务赚京豆 (beanTaskList/beanDoTask,
+// 浏览类任务等 waitDuration 再领取, 单次最多 10 个子任务, 随机间隔防风控)。
+// 天天刮京豆 jd_guagua.js 为重度混淆代码 (字符串数组加密 + Env/require +
+// 远程 evaluate), 无法核实它请求什么、把 CK 发给谁, Surge 也无 require,
+// 不移植。京喜已下线, 超市/农场/牧场需 h5st 签名, 纯脚本不支持。
 // 接口 signBeanAct 本身未下线、无需 h5st (993052100-sketch/jd-qinglong 2026-10 实测可用)。
 // 2026-12-30 排查: 旧版移植时丢了 body 与 clientVersion/uuid 等参数, 且 UA 是安卓
 // okhttp 却传 client=apple, 指纹不一致被风控软限流, 任何时间都回「当前签到人数较多」
@@ -213,6 +219,72 @@ async function jdSignBean(cookie) {
   return "京豆签到失败: " + jdErrText(j);
 }
 
+// ---- 做任务赚京豆 (jd_daily.py task_bean_tasks) ----
+function jdSleep(ms) { return new Promise(r => setTimeout(r, ms)); }
+function jdRand(min, max) { return min + Math.random() * (max - min); }
+function jdOk(j) {
+  return j && (String(j.code) === "0" || j.success) && !j.errorCode && !j._http && !j._raw;
+}
+
+async function jdBeanTasks(cookie) {
+  const log = [];
+  let done = 0, throttled = 0;
+  // 1) 逛首页: flag=0 做任务, flag=1 领奖
+  try {
+    await jdApi(cookie, "beanHomeIconDoTask", { flag: "0", viewChannel: "myjd" });
+    await jdSleep(jdRand(2000, 4000));
+    const r2 = await jdApi(cookie, "beanHomeIconDoTask", { flag: "1", viewChannel: "AppHome" });
+    if (jdIsThrottled(r2)) { log.push("逛首页:限流"); throttled++; }
+    else if (jdOk(r2)) { log.push("逛首页:OK"); done++; }
+    else log.push("逛首页:-");
+  } catch (e) {
+    log.push("逛首页异常:" + (e && e.message ? e.message : e));
+  }
+  // 2) 任务列表逐个完成, 最多 10 个子任务
+  const res = await jdApi(cookie, "beanTaskList", { viewChannel: "AppHome", beanVersion: 1 });
+  if (!res || res._http || res._raw) {
+    log.push("任务列表失败:" + (res && res._http ? "HTTP " + res._http : "返回非 JSON"));
+    return "赚京豆: " + log.join(" | ");
+  }
+  const tasks = (res.data && res.data.taskInfos) || [];
+  if (!tasks.length) {
+    log.push("任务列表:0个");
+    return "赚京豆: " + log.join(" | ");
+  }
+  const MAX = 10;
+  for (const t of tasks) {
+    if (done >= MAX) break;
+    const tName = t.taskName || "?";
+    if ((t.times || 0) >= (t.maxTimes || 1)) continue;
+    for (const sub of t.subTaskVOS || []) {
+      if (done >= MAX) break;
+      if (sub.status !== 1 || !sub.taskToken) continue;
+      const r1 = await jdApi(cookie, "beanDoTask", { actionType: 1, taskToken: sub.taskToken });
+      if (jdIsThrottled(r1)) {
+        throttled++;
+        await jdSleep(jdRand(3000, 6000));
+        continue;
+      }
+      if (t.taskType === 8 || t.taskType === 9) {
+        // 浏览类: 等 waitDuration 再领取
+        await jdSleep(Math.min(t.waitDuration || 5, 15) * 1000 + jdRand(1000, 3000));
+        const r0 = await jdApi(cookie, "beanDoTask", { actionType: 0, taskToken: sub.taskToken });
+        if (jdIsThrottled(r0)) throttled++;
+        else if (jdOk(r0)) { done++; log.push(tName + ":OK"); }
+        else log.push(tName + ":" + jdErrText(r0));
+      } else if (jdOk(r1)) {
+        done++; log.push(tName + ":OK");
+      } else {
+        log.push(tName + ":" + jdErrText(r1));
+      }
+      await jdSleep(jdRand(3000, 8000));
+      break; // 每个任务当天做一次
+    }
+  }
+  log.push("完成:" + done + "个" + (throttled ? "(限流:" + throttled + "次)" : ""));
+  return "赚京豆: " + log.join(" | ");
+}
+
 async function jdRun() {
   const st = jdLoad();
   if (!st.pt_pin || !st.pt_key) {
@@ -226,6 +298,12 @@ async function jdRun() {
     lines.push(await jdSignBean(cookie));
   } catch (e) {
     lines.push("京豆签到失败: " + (e && e.message ? e.message : e));
+  }
+  await jdSleep(jdRand(3000, 8000));
+  try {
+    lines.push(await jdBeanTasks(cookie));
+  } catch (e) {
+    lines.push("赚京豆异常: " + (e && e.message ? e.message : e));
   }
   const body = lines.join("\n");
   console.log("[京东京豆] " + jdMaskPin(st.pt_pin) + "\n" + body);
