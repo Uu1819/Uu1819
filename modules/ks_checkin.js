@@ -37,11 +37,23 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 // ---- 抓取 ----
 if (typeof $request !== "undefined" && $request && $request.headers) {
   const cookie = hdr($request.headers, "cookie");
-  if (cookie && /kuaishou\.api_st=/.test(cookie)) {
-    const st = load();
-    if (st.cookie !== cookie) {
-      save({ cookie, capturedAt: Date.now() });
-      if (!st.cookie) notify("CK 已获取", /egid=/.test(cookie) ? "含 egid，写接口免签可用" : "缺 egid，签到可能被签名拦");
+  const hasApiSt = /(?:^|;\s*)kuaishou\.api_st=/.test(cookie);
+  const hasWebSt = /(?:^|;\s*)kuaishou\.web\.api_st=/.test(cookie);
+  const hasEgid = /(?:^|;\s*)egid=/.test(cookie);
+  const score = (hasApiSt ? 2 : 0) + (hasEgid ? 1 : 0);
+  const st = load();
+  if (cookie && (hasApiSt || hasWebSt || (hasEgid && /(?:^|;\s*)userId=/.test(cookie)))) {
+    if (st.cookie !== cookie && score >= (st.score || 0)) {
+      save({ cookie, score, capturedAt: Date.now(), diagAt: st.diagAt || 0 });
+      notify("CK 已获取", (hasApiSt ? "含 api_st" : "网页版 web.api_st") + (hasEgid ? " + egid，写接口免签可用" : "，缺 egid，签到可能被签名拦"));
+    }
+  } else if (/nebula\.kuaishou\.com|encourage\.kuaishou\.com/.test($request.url || "")) {
+    // 诊断: 看到赚钱页请求但 Cookie 不合用, 10 分钟最多提示一次 (只报字段名)
+    const now = Date.now();
+    if (!st.cookie && now - (st.diagAt || 0) > 600000) {
+      const names = cookie ? cookie.split(";").map((x) => x.split("=")[0].trim()).filter(Boolean).slice(0, 12).join(",") : "无 Cookie 头";
+      save(Object.assign({}, st, { diagAt: now }));
+      notify("已看到赚钱页请求但没抓到 CK", "字段: " + names + "\n在赚钱页停留/下拉刷新再试");
     }
   }
   done({});
