@@ -12,6 +12,7 @@
 //       那些签名无法在脚本里复现, 重算 sign 也可能被拒 —— 通知会如实
 //       报服务端 ret, 那种情况只能手动签一次重新抓取, 本模块不假报成功。
 var KEY = "taobao_coin_sign_req_v2";
+var SEEN_KEY = "taobao_coin_coingame_seen_v1";
 
 function notify(sub, body) { $notification.post("淘宝淘金币签到", sub || "", body || ""); }
 function cleanHeaders(src) {
@@ -143,6 +144,18 @@ function bodyToString(body) {
 }
 
 if (typeof $request !== "undefined" && $request && $request.url) {
+  if ($request.url.indexOf("mtop.coingame.collect.reward") < 0) {
+    // Widened capture: any other coingame request only proves the MITM/capture
+    // path works; never store it as the sign template. Notify once.
+    if (!$persistentStore.read(SEEN_KEY)) {
+      $persistentStore.write("1", SEEN_KEY);
+      var apiMatch = $request.url.match(/mtop\.coingame\.([a-zA-Z0-9_.]+)/);
+      notify("已看到淘金币请求",
+        "抓取通道正常（" + (apiMatch ? "mtop.coingame." + apiMatch[1] : "coingame") +
+        "），但这不是签到提交；请在淘金币页手动点一次签到，弹「CK 已获取」才算存好");
+    }
+    $done({});
+  } else {
   var rec = {
     method: ($request.method || "GET").toUpperCase(),
     url: $request.url,
@@ -167,6 +180,7 @@ if (typeof $request !== "undefined" && $request && $request.url) {
       (hasTk ? "（含 _m_h5_tk，可重算签名）" : "（未见 _m_h5_tk，签名可能无法重算）"));
   }
   $done({});
+  }
 } else {
   var raw = $persistentStore.read(KEY);
   if (!raw) {
