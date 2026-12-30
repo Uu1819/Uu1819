@@ -1,0 +1,11 @@
+#!name = 淘宝闪购签到
+#!desc=每天 09:20 闪购抽免单(签到+抽卡+任务)+幸运星(签到+任务领奖)。打开饿了么 App 或微信小程序的免单/幸运星活动页逛一圈完成 CK 抓取 (需 SID+cookie2+unb, _m_h5_tk 自动申领)。移植自 yang7758258/ohhh_QL-Script shangou_daily.js v1.7; 不含作者助力/代理/桥接。撞 TMD 滑块时手动过一次后重开活动页抓 x5sec。
+#!homepage = https://github.com/Uu1819/Uu1819
+
+[Script]
+http-request ^https?:\/\/(waimai-guide\.ele\.me|h5api\.m\.taobao\.com|guide-acs\.m\.taobao\.com)\/ script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/shangou_checkin.js, tag=闪购CK抓取
+http-response ^https?:\/\/(waimai-guide\.ele\.me|h5api\.m\.taobao\.com|guide-acs\.m\.taobao\.com)\/ script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/shangou_checkin.js, tag=闪购CK续期
+cron "20 9 * * *" script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/shangou_checkin.js, tag=淘宝闪购签到, timeout=600
+
+[Mitm]
+hostname = waimai-guide.ele.me, h5api.m.taobao.com, guide-acs.m.taobao.com
