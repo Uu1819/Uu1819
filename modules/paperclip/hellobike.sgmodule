@@ -1,13 +1,13 @@
 #!name=哈啰签到
-#!desc=Paperclip 单独模块: 哈啰签到。先打开对应 App/小程序抓 Cookie(通知获取成功), 之后按原时间自动签到, 单独通知。capture 改成 # 可关抓取与 MITM 解密(签到照常)。
-#!author=MaYIHEI (拆分: Uu1819)
+#!desc=哈啰出行福利中心: 签到 + 拆红包看视频阶梯刷满 + 看视频抵扣 + 积分结算 (移植自 yang7758258 明文版, 替代 Paperclip 版)。先打开微信小程序「哈啰出行」福利中心抓 token(通知 CK 已获取), 之后每天 09:17/20:17 自动跑。capture 改成 # 可关抓取与 MITM 解密(签到照常)。
+#!author=yang7758258 (移植: Uu1819)
 #!category=签到
 #!arguments=capture:""
 #!arguments-desc=capture: 空=抓取开; #=关抓取与 MITM 解密, 定时签到不受影响
 
 [Script]
-哈啰签到 = type=cron,cronexp="0-59/5 * * * *",timeout=120,script-path=https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/hellobike/hellobike.js,argument="merge=false"
-{{{capture}}}哈啰签到 Cookie = type=http-request,pattern=^https:\/\/api\.hellobike\.com\/api\?common\.welfare\.,script-path=https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/hellobike/hellobike.js
+哈啰签到 = type=cron,cronexp="17 9,20 * * *",timeout=900,script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/paperclip/hellobike_checkin.js
+{{{capture}}}哈啰签到 Cookie = type=http-request,pattern=^https:\/\/api\.hellobike\.com\/api\?,requires-body=true,script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/paperclip/hellobike_checkin.js
 
 [MITM]
 {{{capture}}}hostname = %APPEND% api.hellobike.com

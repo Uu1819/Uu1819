@@ -52,7 +52,8 @@ def hosts_of(pattern):
 def main():
     checkin, cookie = fetch(URLS["checkin"]), fetch(URLS["cookie"])
     names = parse_args(checkin)
-    skip = {"merge", "summary_cron", "push_key", "widget_targets",
+    # hellobike 已换 yang7758258 移植版 (modules/paperclip/hellobike.*), 重拆不得覆盖
+    skip = {"hellobike", "merge", "summary_cron", "push_key", "widget_targets",
             "activity_start_target", "template_version"}
     services = [k for k in names if k not in skip]
     crons, captures = {}, {}

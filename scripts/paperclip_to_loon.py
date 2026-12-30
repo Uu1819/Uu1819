@@ -3,6 +3,7 @@
 import os,re,glob
 os.makedirs('modules/loon/paperclip',exist_ok=True)
 for path in sorted(glob.glob('modules/paperclip/*.sgmodule')):
+    if os.path.basename(path)=='hellobike.sgmodule': continue  # 移植版, 不覆盖 Loon 版
     name=os.path.basename(path)[:-9]
     txt=open(path).read()
     meta={}
