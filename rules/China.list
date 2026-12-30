@@ -2,7 +2,7 @@
 # AUTHOR: MultiClientProxyCore
 # REPO: https://github.com/Valiumlove/MultiClientProxyCore
 # SITE: https://lanxu-space.pages.dev
-# UPDATED: 2026-12-29 07:19:36
+# UPDATED: 2026-12-30 06:43:42
 # SOURCES: https://github.com/v2fly/domain-list-community https://raw.githubusercontent.com/GeQ1an/Rules/master/QuantumultX/Filter/Mainland.list https://raw.githubusercontent.com/Hackl0us/SS-Rule-Snippet/master/Rulesets/Surge/Basic/CN.list https://raw.githubusercontent.com/dler-io/Rules/main/Clash/Provider/Domestic.yaml https://raw.githubusercontent.com/sve1r/Rules-For-Quantumult-X/develop/Rules/Region/China.list https://ruleset.skk.moe/List/ip/china_ip.conf https://ruleset.skk.moe/List/ip/domestic.conf https://ruleset.skk.moe/List/non_ip/domestic.conf
 # LICENSE: MIT; 未声明许可证; AGPL-3.0 / CC BY-NC-SA 4.0（声明冲突）; AGPL-3.0
 # DOMAIN: 20
@@ -10,7 +10,7 @@
 # DOMAIN-KEYWORD: 10
 # DOMAIN-WILDCARD: 2
 # USER-AGENT: 31
-# IP-CIDR: 3871
+# IP-CIDR: 3868
 # IP-CIDR6: 4
 
 DOMAIN,api.blipsandchitz.me
@@ -7012,7 +7012,6 @@ IP-CIDR,103.205.252.0/22,no-resolve
 IP-CIDR,103.205.4.0/22,no-resolve
 IP-CIDR,103.207.228.0/22,no-resolve
 IP-CIDR,103.208.12.0/22,no-resolve
-IP-CIDR,103.208.48.0/22,no-resolve
 IP-CIDR,103.209.112.0/22,no-resolve
 IP-CIDR,103.209.136.0/22,no-resolve
 IP-CIDR,103.21.116.0/22,no-resolve
@@ -8775,7 +8774,6 @@ IP-CIDR,163.61.178.0/23,no-resolve
 IP-CIDR,163.61.202.0/23,no-resolve
 IP-CIDR,163.61.214.0/23,no-resolve
 IP-CIDR,165.101.70.0/24,no-resolve
-IP-CIDR,165.99.4.0/24,no-resolve
 IP-CIDR,166.111.0.0/16,no-resolve
 IP-CIDR,167.139.0.0/16,no-resolve
 IP-CIDR,167.220.244.0/22,no-resolve
@@ -9946,7 +9944,6 @@ IP-CIDR,27.0.128.0/24,no-resolve
 IP-CIDR,27.0.130.0/23,no-resolve
 IP-CIDR,27.0.164.0/22,no-resolve
 IP-CIDR,27.0.204.0/22,no-resolve
-IP-CIDR,27.0.208.0/21,no-resolve
 IP-CIDR,27.0.80.0/21,no-resolve
 IP-CIDR,27.106.204.0/22,no-resolve
 IP-CIDR,27.109.124.0/22,no-resolve
@@ -115783,6 +115780,7 @@ IP-CIDR,103.208.148.0/22,no-resolve
 IP-CIDR,103.208.16.0/22,no-resolve
 IP-CIDR,103.208.28.0/22,no-resolve
 IP-CIDR,103.208.40.0/21,no-resolve
+IP-CIDR,103.208.48.0/22,no-resolve
 IP-CIDR,103.209.200.0/22,no-resolve
 IP-CIDR,103.209.208.0/22,no-resolve
 IP-CIDR,103.209.216.0/22,no-resolve
@@ -118107,6 +118105,7 @@ IP-CIDR,165.154.112.0/20,no-resolve
 IP-CIDR,165.154.128.0/18,no-resolve
 IP-CIDR,165.154.192.0/19,no-resolve
 IP-CIDR,165.156.30.0/24,no-resolve
+IP-CIDR,165.99.4.0/24,no-resolve
 IP-CIDR,166.118.227.88/32,no-resolve
 IP-CIDR,167.167.208.0/22,no-resolve
 IP-CIDR,167.167.212.0/23,no-resolve
@@ -120807,6 +120806,7 @@ IP-CIDR,239.93.42.52/32,no-resolve
 IP-CIDR,27.0.128.0/21,no-resolve
 IP-CIDR,27.0.160.0/21,no-resolve
 IP-CIDR,27.0.188.0/22,no-resolve
+IP-CIDR,27.0.208.0/21,no-resolve
 IP-CIDR,27.103.0.0/16,no-resolve
 IP-CIDR,27.105.61.224/27,no-resolve
 IP-CIDR,27.106.128.0/18,no-resolve

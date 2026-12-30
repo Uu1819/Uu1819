@@ -6801,7 +6801,7 @@ ipv6.baidu.com,www.baidu.com,www1.baidu.com,xueshu.baidu.com###content_left > [c
 ipv6.baidu.com,www.baidu.com,www1.baidu.com,xueshu.baidu.com###content_left > [id*="00"]:not(.result):not(.result-op) > div
 ipv6.baidu.com,www.baidu.com,www1.baidu.com,xueshu.baidu.com###content_left > [id*="00"]:not(.result):not(.result-op) > tbody
 ipv6.baidu.com,www.baidu.com,www1.baidu.com,xueshu.baidu.com###content_left > [id*="00"]:not(.result):not(.result-op) > ul
-ipv6.baidu.com,www.baidu.com,www1.baidu.com,xueshu.baidu.com###content_left > div:not([class]) > div[data-placeid]
+ipv6.baidu.com,www.baidu.com,www1.baidu.com,xueshu.baidu.com###content_left > div > div[data-placeid]
 ipv6.baidu.com,www.baidu.com,www1.baidu.com,xueshu.baidu.com###content_left > div:not([id]) > div[id][data-rendered="true"]
 ipv6.baidu.com,www.baidu.com,www1.baidu.com,xueshu.baidu.com###content_left > div[class][style]:not([id])
 ipv6.baidu.com,www.baidu.com,www1.baidu.com,xueshu.baidu.com###content_left > div[id*="00"]:not(.result):not(.result-op) + div[class]:not(.result):not(.result-op)
@@ -8759,6 +8759,7 @@ riaway.com##.info_message_container
 right.com.cn###hd > div.wp > div.hdc > h2 img.boardlogo
 right.com.cn##.wp > .a_t:has(> table > tbody > tr > td > .adsbygoogle)
 right.com.cn##a[href^="https://jd.dangbei.com/"]
+right.com.cn##body > #enshan_grid_wrap
 rising.cn###left50
 rising.cn###lowerrightAd
 rising.cn###pageflip
@@ -10285,6 +10286,7 @@ zzzyk.com###Tinfo
 ||03in08p3r1.com^
 ||03mhpavj25.com^
 ||03mnj87wir.com^
+||03stxs0k92.com^
 ||042.cn/adver/
 ||0439.com/javascript.php?part=advertisement&
 ||049bv1hdzn.com^
@@ -14181,6 +14183,7 @@ zzzyk.com###Tinfo
 ||etf88.com/jjb/*_ad$script
 ||etf88.com/swf/
 ||etff5y04k.com^
+||etiquette33.com^
 ||etjkljs.beauty^
 ||etqu.cn^
 ||ettoday.net/ad/*_action.js
@@ -14433,6 +14436,7 @@ zzzyk.com###Tinfo
 ||fsclzs.com/Ad_User/
 ||fsfptzxqdvvnze.com^
 ||fsmnmorgb.com^
+||fspglsm.com^
 ||fsuooh.cc^
 ||fsxpdfugtwrzde.com^
 ||fsxqfjkg.com^
@@ -15257,6 +15261,7 @@ zzzyk.com###Tinfo
 ||huibaihe.net/js/dddd.js
 ||huibaihe.net/static/730-580.
 ||huiji-fs.oss-cn-qingdao.aliyuncs.com/huijiad/
+||huijiwiki.com/api/advertising/
 ||huimg.cn/e/hd.e.wap.
 ||humiliatedaboveboardwho.com^
 ||huo720.com/files/vidhub
@@ -17017,6 +17022,7 @@ zzzyk.com###Tinfo
 ||nahg4lhbr.com^
 ||nanfengyl.com/static/js/zdad.js
 ||nannvshuo.com^
+||naqcghaj5w.com^
 ||nar17stuqf.com^
 ||natgeomedia.com/js/ads-parallax.
 ||nauseated06.com^
@@ -17207,6 +17213,7 @@ zzzyk.com###Tinfo
 ||o522zsxbgf.com^
 ||o5y2zd1lq8.com^
 ||o8agbq0qwm.com^
+||o8aztu8uc.com^
 ||o9gvxuj9t6.com^
 ||o9m5znv8ta.com^
 ||oa-panther.data.aliyun.com^$third-party
@@ -18108,6 +18115,7 @@ zzzyk.com###Tinfo
 ||rnrjpr8gc.com^
 ||rnzmwexic.com^
 ||rofnjd.icu^
+||roilesonuz.icu^
 ||roj7ah16d.com^
 ||romwdc1mv.com^
 ||ronfjvonmo.com^
@@ -19242,6 +19250,7 @@ zzzyk.com###Tinfo
 ||uxkjxzq7wh.com^
 ||uxnsiyuew.com^
 ||uxtlrah.com^
+||uy2453txem.com^
 ||uyfv.cn^
 ||uyux77jurw.com^
 ||uzhrtuyij.com^
@@ -19957,6 +19966,7 @@ zzzyk.com###Tinfo
 ||xmgi1tqka.com^
 ||xmm.wxc.cc^
 ||xmrc.com.cn/net/info/html/
+||xmsv803b0q.com^
 ||xn--2ss830adjbqy7h.xn--fiqs8s^
 ||xn--p3tv7h.com/imgs/Uxuan2.jpg
 ||xnemz1rc5j.com^
@@ -20075,6 +20085,7 @@ zzzyk.com###Tinfo
 ||y40milgijh.com^
 ||y4g8fgj6ra.com^
 ||y55lspa2v6.com^
+||y5ey2l5686.com^
 ||y66xvgo5i.chuimg.com^
 ||y6a7ap3io3.com^
 ||y6p7022ep4.com^
