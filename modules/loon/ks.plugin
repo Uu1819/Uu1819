@@ -1,0 +1,10 @@
+#!name = 快手极速版签到
+#!desc=每天 08:05/12:05/18:05/21:05 签到+任务卡领奖+开宝箱。打开快手极速版赚钱页一次完成 CK 抓取 (需含 egid)。移植自 yang7758258/ohhh_QL-Script ks_nebula_daily.js 免签子集; 需 sig3 的接口/招财鸭/看视频不支持。CK 过期重开赚钱页重抓。
+#!homepage = https://github.com/Uu1819/Uu1819
+
+[Script]
+http-request ^https?:\/\/nebula\.kuaishou\.com\/ script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/ks_checkin.js, tag=快手CK抓取
+cron "5 8,12,18,21 * * *" script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/ks_checkin.js, tag=快手极速版签到, timeout=180
+
+[Mitm]
+hostname = nebula.kuaishou.com
