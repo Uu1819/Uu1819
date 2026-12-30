@@ -1,6 +1,6 @@
 # 去广告合并名单 (adrules + anti-AD + 1Blocker + In-AppTracker静态)
 # 由 scripts/merge_adblock.py 在每次同步时自动生成, 请勿手动编辑
-# DOMAIN-SUFFIX: 251473 (含 1Blocker 独有 233)
+# DOMAIN-SUFFIX: 251471 (含 1Blocker 独有 233)
 # DOMAIN-WILDCARD: 414
 # DOMAIN-KEYWORD: 23
 DOMAIN-KEYWORD,admarvel
@@ -58940,7 +58940,6 @@ DOMAIN-SUFFIX,dns.qiyipic.iqiyi.com
 DOMAIN-SUFFIX,dns.weibo.cn
 DOMAIN-SUFFIX,dns.weixin.qq.com
 DOMAIN-SUFFIX,dns.weixin.qq.com.cn
-DOMAIN-SUFFIX,dns.ximalaya.com
 DOMAIN-SUFFIX,dns1.rottne.com
 DOMAIN-SUFFIX,dns2.net1.it
 DOMAIN-SUFFIX,dnsafyhyqodmp.website
@@ -117359,7 +117358,6 @@ DOMAIN-SUFFIX,locateskill.com
 DOMAIN-SUFFIX,location.imsmetals.com
 DOMAIN-SUFFIX,location.nikkibeachresidencesantigua.com
 DOMAIN-SUFFIX,location.privateresidencesmauritius.com
-DOMAIN-SUFFIX,location.ximalaya.com
 DOMAIN-SUFFIX,locator1.corevm.com
 DOMAIN-SUFFIX,locatorpp.corevm.com
 DOMAIN-SUFFIX,locdrop.query.yahoo.com
