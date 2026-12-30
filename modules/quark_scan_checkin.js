@@ -113,6 +113,111 @@ function collectFields(json) {
   return map;
 }
 
+// 一次性防重放 token：真机实测原样重放 code=1005「参数token重复」，
+// 而刷新时间戳+替换同名字段 code=1002「参数校验不通过」（大概率签名覆盖
+// 时间戳/字段被改坏）。所以新版第一优先：从 filter 查询回包提取新鲜
+// token，只替换提交 body/URL/头里的 token 类字段，其余原样不动。
+const TOKEN_KEY = /token|nonce|ticket/i;
+
+function collectTokens(json) {
+  const out = [];
+  (function walk(o, path) {
+    if (!o || typeof o !== 'object') return;
+    for (const k in o) {
+      const v = o[k];
+      const p = path ? path + '.' + k : k;
+      if ((typeof v === 'string' || typeof v === 'number') && TOKEN_KEY.test(k) && String(v).length >= 4) {
+        out.push({ key: k, path: p, value: v, parent: o });
+      }
+      if (v && typeof v === 'object') walk(v, p);
+    }
+  })(json, '');
+  return out;
+}
+
+// filter 回包里若有与提交 body 同 id 的对象（如福利条目），优先用它的 token
+function matchedObjectToken(json, createBody) {
+  if (!json || !createBody) return null;
+  const ids = {};
+  (function walk(o) {
+    if (!o || typeof o !== 'object') return;
+    for (const k in o) {
+      const v = o[k];
+      if (/id$/i.test(k) && (typeof v === 'string' || typeof v === 'number')) ids[String(v)] = 1;
+      if (v && typeof v === 'object') walk(v);
+    }
+  })(createBody);
+  let found = null;
+  (function walk(o) {
+    if (found || !o || typeof o !== 'object') return;
+    let idHit = false; let tok = null;
+    for (const k in o) {
+      const v = o[k];
+      if (/id$/i.test(k) && ids[String(v)]) idHit = true;
+      if (TOKEN_KEY.test(k) && (typeof v === 'string' || typeof v === 'number') && String(v).length >= 4) tok = { key: k, value: v };
+    }
+    if (idHit && tok) { found = tok; return; }
+    for (const k in o) if (o[k] && typeof o[k] === 'object') walk(o[k]);
+  })(json);
+  return found;
+}
+
+function pickToken(candidates, wantKey, matched) {
+  if (matched) return matched.value;
+  const same = candidates.filter((c) => c.key.toLowerCase() === String(wantKey).toLowerCase());
+  const pool = same.length ? same : candidates;
+  if (!pool.length) return null;
+  // 优先 data 下、值较长的（更像一次性 token 而非状态码）
+  pool.sort((a, b) => ((/data/i.test(b.path) ? 1 : 0) - (/data/i.test(a.path) ? 1 : 0))
+    || (String(b.value).length - String(a.value).length));
+  return pool[0].value;
+}
+
+// 只替换 body 里 token 类字段，返回替换个数
+function injectToken(bodyObj, candidates, matched) {
+  let n = 0;
+  (function walk(o) {
+    if (!o || typeof o !== 'object') return;
+    for (const k in o) {
+      const v = o[k];
+      if (v && typeof v === 'object') { walk(v); continue; }
+      if (TOKEN_KEY.test(k)) {
+        const fresh = pickToken(candidates, k, matched);
+        if (fresh !== null && String(fresh) !== String(v)) {
+          o[k] = typeof v === 'number' && /^\d+$/.test(String(fresh)) ? Number(fresh) : String(fresh);
+          n++;
+        }
+      }
+    }
+  })(bodyObj);
+  return n;
+}
+
+function injectTokenUrl(url, candidates, matched) {
+  let changed = false;
+  const out = String(url).replace(/([?&])([^=&]+)=([^&]*)/g, (m, sep, k, v) => {
+    if (!TOKEN_KEY.test(k)) return m;
+    const fresh = pickToken(candidates, k, matched);
+    if (fresh === null || String(fresh) === decodeURIComponent(v)) return m;
+    changed = true;
+    return sep + k + '=' + encodeURIComponent(String(fresh));
+  });
+  return changed ? out : url;
+}
+
+function fieldNames(obj) {
+  if (!obj || typeof obj !== 'object') return '无';
+  const names = [];
+  (function walk(o, prefix) {
+    for (const k in o) {
+      const v = o[k];
+      if (v && typeof v === 'object' && !Array.isArray(v)) walk(v, prefix + k + '.');
+      else names.push(prefix + k);
+    }
+  })(obj, '');
+  return names.slice(0, 30).join(',');
+}
+
 function todayStr(sep) {
   const d = new Date();
   const p = (n) => (n < 10 ? '0' + n : '' + n);
@@ -205,38 +310,64 @@ async function cron() {
     if (fh.Cookie || fh.cookie) headers.Cookie = fh.Cookie || fh.cookie;
   }
 
-  // 1) 先查 filter：已签直接报，顺带拿新鲜字段和续期 Cookie
+  // 1) 先查 filter：已签直接报，顺带拿新鲜字段/token 和续期 Cookie
   let fields = {};
   let filterOk = false;
+  let tokenCandidates = [];
   const fr = await runFilter(s, headers);
   if (fr) {
     mergeSetCookie(headers, fr.headers);
     if (isSuccess(fr) || fr.json) {
       filterOk = isSuccess(fr);
       fields = collectFields(fr.json);
+      tokenCandidates = collectTokens(fr.json);
+      // 回包头里也可能下发 token
+      for (const hk in (fr.headers || {})) {
+        if (TOKEN_KEY.test(hk) && String(fr.headers[hk]).length >= 4) {
+          tokenCandidates.push({ key: hk, path: 'header.' + hk, value: fr.headers[hk] });
+        }
+      }
       if (looksSigned(fr.json)) { notify('今日已签到', '查询确认已签'); return; }
     }
   }
 
   const createBody = parseBody(s.create.body);
+  const matched = matchedObjectToken(fr && fr.json, createBody);
   const attempts = [];
-  if (createBody) {
-    // 尝试一：新鲜字段 + 刷新时间戳
-    const b1 = refreshBody(applyFreshFields(JSON.parse(JSON.stringify(createBody)), fields));
-    attempts.push({ name: '新鲜参数提交', body: JSON.stringify(b1) });
+  const seen = {};
+  const addAttempt = (name, body, url) => {
+    const key = (url || s.create.url) + '|' + body;
+    if (seen[key]) return;
+    seen[key] = 1;
+    attempts.push({ name, body, url: url || s.create.url });
+  };
+  if (createBody && tokenCandidates.length) {
+    // 尝试一（新）：只换新鲜 token，其余原样（不动时间戳/签名相关字段）
+    const bTok = JSON.parse(JSON.stringify(createBody));
+    const n = injectToken(bTok, tokenCandidates, matched);
+    const urlTok = injectTokenUrl(s.create.url, tokenCandidates, matched);
+    if (n > 0 || urlTok !== s.create.url) addAttempt('新鲜token提交', JSON.stringify(bTok), urlTok);
+    // 尝试二：新鲜 token + 同名新鲜字段，不刷新时间戳
+    const bTok2 = applyFreshFields(JSON.parse(JSON.stringify(createBody)), fields);
+    injectToken(bTok2, tokenCandidates, matched);
+    addAttempt('新鲜token+字段提交', JSON.stringify(bTok2), urlTok);
   }
-  // 尝试二：原样重放（签名覆盖时间戳时只有这个可能过）
-  attempts.push({ name: '原样重放', body: s.create.body });
   if (createBody) {
-    // 尝试三：只刷新时间戳/日期
+    // 尝试三：新鲜字段 + 刷新时间戳（上一版，实测 1002，保留靠后）
+    const b1 = refreshBody(applyFreshFields(JSON.parse(JSON.stringify(createBody)), fields));
+    if (tokenCandidates.length) injectToken(b1, tokenCandidates, matched);
+    addAttempt('新鲜参数提交', JSON.stringify(b1));
+  }
+  // 尝试四：原样重放（实测 1005 token 重复，兜底）
+  addAttempt('原样重放', s.create.body);
+  if (createBody) {
     const b3 = refreshBody(JSON.parse(JSON.stringify(createBody)));
-    const s3 = JSON.stringify(b3);
-    if (s3 !== s.create.body && s3 !== attempts[0].body) attempts.push({ name: '刷新时间戳提交', body: s3 });
+    addAttempt('刷新时间戳提交', JSON.stringify(b3));
   }
 
   const fails = [];
   for (const a of attempts) {
-    const r = await http('post', s.create.url, headers, a.body);
+    const r = await http('post', a.url, headers, a.body);
     mergeSetCookie(headers, r.headers);
     const msg = serverMsg(r);
     if (isAlreadySignedText(msg) && !/失败/.test(msg)) { notify('今日已签到', msg); return; }
@@ -253,7 +384,11 @@ async function cron() {
     }
     fails.push(a.name + '被拒: ' + msg);
   }
-  notify('未签上', fails.join('；') + '。打开夸克扫描王签到页手动签一次重新抓取');
+  // 失败时带字段名诊断（只有字段名，没有任何值），便于定位 token 在哪
+  const diag = '提交字段:' + fieldNames(createBody)
+    + '；查询回包token字段:' + (tokenCandidates.length
+      ? tokenCandidates.map((c) => c.path).slice(0, 10).join(',') : '无');
+  notify('未签上', fails.join('；') + '。' + diag + '。把这条通知发我定位');
 }
 
 function capture() {
