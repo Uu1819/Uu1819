@@ -1,5 +1,5 @@
-#!name=活力伊利签到
-#!desc=每天 08:23 自动签到。打开微信「伊利之家」小程序首页一次完成凭证捕获。原脚本 ZenmoFeiShi/Qx hlyl.js, Surge 适配版每小时随上游同步。
+#!name=活力伊利签到+抽奖
+#!desc=每天 08:23 自动签到+0元抽奖。打开微信「伊利之家」小程序首页一次完成凭证捕获。原脚本 ZenmoFeiShi/Qx hlyl.js, Surge 适配版每小时随上游同步。
 #!category=签到
 #!homepage=https://github.com/Uu1819/Uu1819
 
