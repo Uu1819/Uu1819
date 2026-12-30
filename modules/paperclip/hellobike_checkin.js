@@ -28,6 +28,12 @@ if (typeof $request !== "undefined" && $request && $request.headers) {
   let token = hdr($request.headers, "token");
   let cityCode = st.cityCode || "", adCode = st.adCode || "";
   try {
+    const q = new URL($request.url || "").searchParams;
+    if (!token && q.get("token")) token = q.get("token");
+    if (q.get("cityCode")) cityCode = q.get("cityCode");
+    if (q.get("adCode")) adCode = q.get("adCode");
+  } catch (e) {}
+  try {
     const body = JSON.parse($request.body || "{}");
     if (!token && body.token) token = String(body.token);
     const geo = (body.device && body.device.geo) || {};
@@ -36,16 +42,19 @@ if (typeof $request !== "undefined" && $request && $request.headers) {
     if (body.cityCode) cityCode = String(body.cityCode);
     if (body.adCode) adCode = String(body.adCode);
   } catch (e) {}
-  if (/^[0-9a-fA-F]{32}$/.test(token || "")) {
+  const score = (t) => /^[0-9a-fA-F]{32}$/.test(t || "") ? 3 : (t || "").length >= 32 ? 2 : (t || "").length >= 16 ? 1 : 0;
+  if (score(token) && score(token) >= score(st.token)) {
     if (st.token !== token || st.cityCode !== cityCode || st.adCode !== adCode) {
       save({ token, cityCode, adCode, userGuid: st.userGuid || "", capturedAt: Date.now(), diagAt: st.diagAt || 0 });
       notify("CK 已获取", "token 已存" + (cityCode ? "，cityCode " + cityCode : "（未抓到 cityCode，用默认）"));
     }
-  } else if (/api\.hellobike\.com/.test($request.url || "") && !st.token) {
+  } else if (/hellobike\.com/.test($request.url || "")) {
     const now = Date.now();
     if (now - (st.diagAt || 0) > 600000) {
       save(Object.assign({}, st, { diagAt: now }));
-      notify("已看到哈啰请求但没抓到 token", "请在微信小程序「哈啰出行」福利中心签到页停留/刷新");
+      let hostPath = "";
+      try { const u = new URL($request.url); hostPath = u.host + u.pathname; } catch (e) {}
+      notify("已看到哈啰请求但没抓到 token", hostPath + "；token 头" + (token ? "长度 " + token.length + "（格式不合用）" : "缺失") + "。请在微信小程序「哈啰出行」福利中心签到页停留/刷新，把这条发我");
     }
   }
   done({});

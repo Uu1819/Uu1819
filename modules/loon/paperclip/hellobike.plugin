@@ -4,7 +4,7 @@
 
 [Script]
 cron "17 9,20 * * *" script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/paperclip/hellobike_checkin.js, tag=哈啰签到, timeout=900
-http-request ^https:\/\/api\.hellobike\.com\/api\? script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/paperclip/hellobike_checkin.js, requires-body=true, tag=哈啰签到 Cookie
+http-request ^https:\/\/[^\/]*\.hellobike\.com\/ script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/paperclip/hellobike_checkin.js, requires-body=true, tag=哈啰签到 Cookie
 
 [Mitm]
-hostname = api.hellobike.com
+hostname = *.hellobike.com
