@@ -1,11 +1,11 @@
 #!name=喜马拉雅签到
-#!desc=每天 08:35 签到+看广告任务+特殊任务交还。打开喜马拉雅 App 首页/签到页完成 Cookie 抓取。移植自 lzwme/ql-scripts ql_xmlySign.ts (明文)。
+#!desc=每天 08:35 签到+看广告任务+特殊任务交还。打开喜马拉雅 App 首页/签到页完成 Cookie 抓取;抓取只拦截接口不碰福利页 H5,CK 抓到后可停用抓取脚本。移植自 lzwme/ql-scripts ql_xmlySign.ts (明文)。
 #!category=签到
 #!homepage=https://github.com/Uu1819/Uu1819
 
 [Script]
-喜马拉雅CK抓取 = type=http-request, pattern=^https:\/\/(hybrid|m)\.ximalaya\.com\/(web-activity|web-hybrid-server)\/, max-size=262144, timeout=5, script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/ximalaya_checkin.js
+喜马拉雅CK抓取 = type=http-request, pattern=^https:\/\/(m\.ximalaya\.com\/web-hybrid-server\/api\/|mobile\.ximalaya\.com\/chaos\/), max-size=262144, timeout=5, script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/ximalaya_checkin.js
 喜马拉雅签到 = type=cron, cronexp=35 8 * * *, script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/ximalaya_checkin.js, timeout=600, wake-system=1
 
 [MITM]
-hostname = %APPEND% hybrid.ximalaya.com, m.ximalaya.com, mobile.ximalaya.com, xmc.ximalaya.com
+hostname = %APPEND% m.ximalaya.com, mobile.ximalaya.com
