@@ -141,3 +141,22 @@ DOMAIN,shark-default.meituan.com
 DOMAIN,shark-ps.meituan.com
 DOMAIN,httpdnsvip.meituan.com
 DOMAIN-SUFFIX,ironsrc.mobi
+
+# 杏九/SummerSun 各 App 去广告干净增量 (2026-12-30 用户批准, 已逐条比对主表/AppAdblock 未覆盖)
+DOMAIN-SUFFIX,s-gm.mmstat.com
+DOMAIN,mtl.alibaba-inc.com
+DOMAIN,httpdnsmultiapi.meituan.com
+DOMAIN,httpdnsmultiapivip.meituan.com
+DOMAIN,youku-dsp-cdn.youku.com
+DOMAIN-SUFFIX,yunxish.com
+DOMAIN,cpc-service-square.iggrowth.cn
+DOMAIN,cap-rta-toc.wldmarket.com
+DOMAIN,sdk-log.partner.sm.cn
+DOMAIN,clickdsp.meituan.com
+DOMAIN,origin-api.vryfh.top
+DOMAIN,adtrack.qianwen.com
+DOMAIN-SUFFIX,sdk.meishu.cn
+DOMAIN,cpc-service-square.58iclick.com
+DOMAIN-SUFFIX,api.wangmai.cn
+DOMAIN,upload-tracking-cn.chagee.com
+DOMAIN,shark-wm.meituan.com

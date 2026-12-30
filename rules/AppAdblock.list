@@ -3,8 +3,8 @@
 #          + xiaolei7172/ADS 国内相关增量 (.cn 与国内大厂品牌域, 功能域已筛),
 #          剔除宽泛/高风险条目并减去 adblock-merged.list 已覆盖部分
 # 由 scripts/filter_app_adblock.py 在每次同步时自动生成, 请勿手动编辑
-# DOMAIN: 217, DOMAIN-SUFFIX: 1087, DOMAIN-KEYWORD: 77
-# TOTAL: 1381
+# DOMAIN: 230, DOMAIN-SUFFIX: 1091, DOMAIN-KEYWORD: 77
+# TOTAL: 1398
 DOMAIN,1194c00001-0.m.ctrmi.cn
 DOMAIN,180.76.76.200
 DOMAIN,39d83s.com
@@ -39,6 +39,7 @@ DOMAIN,adsfilebssdlbig.tx.kugou.com
 DOMAIN,adsmartget.guangtuikeji.com
 DOMAIN,adstats.tencentvideo.com
 DOMAIN,adsys.nineton.cn
+DOMAIN,adtrack.qianwen.com
 DOMAIN,adttrackingprd.hwwt8.com
 DOMAIN,adv-adlog.variflight.com
 DOMAIN,adv-ads.variflight.com
@@ -63,6 +64,7 @@ DOMAIN,appcloud.zhihu.com
 DOMAIN,appupdates.189.cn
 DOMAIN,axxd.xmseeyouyima.com
 DOMAIN,business.msstatic.com
+DOMAIN,cap-rta-toc.wldmarket.com
 DOMAIN,carlinaframh.com
 DOMAIN,cartoonapi.uc.cn
 DOMAIN,catdot.dianping.com
@@ -72,8 +74,11 @@ DOMAIN,cdl-p2.pddpic.com
 DOMAIN,cdn-new-ad.wtzw.com
 DOMAIN,cdn.adapi.fotoable.com
 DOMAIN,cdn.pocoiq.cn
+DOMAIN,clickdsp.meituan.com
 DOMAIN,cms.uc.cn
 DOMAIN,coral.uc.cn
+DOMAIN,cpc-service-square.58iclick.com
+DOMAIN,cpc-service-square.iggrowth.cn
 DOMAIN,credits.bz.mgtv.com
 DOMAIN,credits2.bz.mgtv.com
 DOMAIN,credits3.bz.mgtv.com
@@ -105,6 +110,8 @@ DOMAIN,ggmk.miguvideo.com
 DOMAIN,group-ssl-danmu-ori.youku.com
 DOMAIN,gwpgz.diditaxi.com.cn
 DOMAIN,holmeshelptest.uc.cn
+DOMAIN,httpdnsmultiapi.meituan.com
+DOMAIN,httpdnsmultiapivip.meituan.com
 DOMAIN,httpdnsvip.meituan.com
 DOMAIN,hudong.alicdn.com
 DOMAIN,huyafile.msstatic.com
@@ -145,12 +152,14 @@ DOMAIN,mon.toutiaocloud.net
 DOMAIN,mon11-misc.fqnovel.com
 DOMAIN,mon3-misc.fqnovel.com
 DOMAIN,msync-im1-vip6-std.easemob.com
+DOMAIN,mtl.alibaba-inc.com
 DOMAIN,navigis.uc.cn
 DOMAIN,nmobi.kuwo.cn
 DOMAIN,o2o-ad-log-gateway.alibaba.com
 DOMAIN,oct.pocoiq.cn
 DOMAIN,optimus-ads.amap.com.w.alikunlun.com
 DOMAIN,order.sm.cn
+DOMAIN,origin-api.vryfh.top
 DOMAIN,ossgw.alicdn.com
 DOMAIN,p11-webcast-sign.douyinpic.com
 DOMAIN,p3-developer.bytemaimg.com
@@ -172,6 +181,7 @@ DOMAIN,rttrack.ddxq.mobi
 DOMAIN,s3plus.meituan.net
 DOMAIN,safe.ucweb.com
 DOMAIN,scs.kakamobi.cn
+DOMAIN,sdk-log.partner.sm.cn
 DOMAIN,sdk.ad.sfys365.com
 DOMAIN,security-lq.snssdk.com
 DOMAIN,security.snssdk.com
@@ -179,6 +189,7 @@ DOMAIN,shark-default.meituan.com
 DOMAIN,shark-dp.meituan.com
 DOMAIN,shark-mt.meituan.com
 DOMAIN,shark-ps.meituan.com
+DOMAIN,shark-wm.meituan.com
 DOMAIN,shark-wm.sankuai.com
 DOMAIN,shark.dianping.com
 DOMAIN,short-video.kakamobi.cn
@@ -206,6 +217,7 @@ DOMAIN,ttnet-doh.feishu.cn
 DOMAIN,ucdc-upaas.uc.cn
 DOMAIN,ug-sinfonlinea.bytedance.com
 DOMAIN,umessage-online-zb.uc.cn
+DOMAIN,upload-tracking-cn.chagee.com
 DOMAIN,v6-novelapp.ixigua.com
 DOMAIN,vali-ugc.cp31.ott.cibntv.net
 DOMAIN,vas.snssdk.com
@@ -219,6 +231,7 @@ DOMAIN,wolong-dsp.sm.cn
 DOMAIN,wxsmsdy.video.qq.com
 DOMAIN,xg.pinduoduo.com
 DOMAIN,ymg-api.terabox.com
+DOMAIN,youku-dsp-cdn.youku.com
 DOMAIN,ysad.yy.com
 DOMAIN,yun.rili.cn
 DOMAIN,zlink.ugsdk.cn
@@ -629,6 +642,7 @@ DOMAIN-SUFFIX,api.launcher.intl.miui.com
 DOMAIN-SUFFIX,api.look.360.cn
 DOMAIN-SUFFIX,api.mintbrs.intl.miui.com
 DOMAIN-SUFFIX,api.muc.intl.miui.com
+DOMAIN-SUFFIX,api.wangmai.cn
 DOMAIN-SUFFIX,api.waptest.taobao.com
 DOMAIN-SUFFIX,api.wxcjgg.cn
 DOMAIN-SUFFIX,apisix-test.iqiyi.com
@@ -1101,6 +1115,7 @@ DOMAIN-SUFFIX,rtlog.zijieapi.com
 DOMAIN-SUFFIX,rus.miui.com
 DOMAIN-SUFFIX,ruvideo.cdn.pandora.intl.xiaomi.com
 DOMAIN-SUFFIX,ry51w.cn
+DOMAIN-SUFFIX,s-gm.mmstat.com
 DOMAIN-SUFFIX,s.img.mix.sina.com.cn
 DOMAIN-SUFFIX,s.toutiao.com
 DOMAIN-SUFFIX,s1-hb1az3-idc-music-promote.kuaishou.cn
@@ -1108,6 +1123,7 @@ DOMAIN-SUFFIX,sapi.sina.cn
 DOMAIN-SUFFIX,scs-x.iqiyi.com
 DOMAIN-SUFFIX,sdac.lenovomm.com
 DOMAIN-SUFFIX,sdb.amazonaws.com
+DOMAIN-SUFFIX,sdk.meishu.cn
 DOMAIN-SUFFIX,sdkconfig.ad.rus.xiaomi.com
 DOMAIN-SUFFIX,sdkconfig.eu.xiaomi.com
 DOMAIN-SUFFIX,sdkconfig.india.xiaomi.com
@@ -1303,6 +1319,7 @@ DOMAIN-SUFFIX,youku-jmacs.m.taobao.com
 DOMAIN-SUFFIX,youshiad.cn
 DOMAIN-SUFFIX,youxi.baidu.com
 DOMAIN-SUFFIX,yunxinfw.com
+DOMAIN-SUFFIX,yunxish.com
 DOMAIN-SUFFIX,yx.lenovomm.com
 DOMAIN-SUFFIX,yxfk.market.chinamobile.com
 DOMAIN-SUFFIX,zhaozecheng.cn
