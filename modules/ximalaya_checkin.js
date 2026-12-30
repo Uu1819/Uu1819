@@ -21,6 +21,19 @@ function save(st) { try { $persistentStore.write(JSON.stringify(st), KEY); } cat
 function notify(sub, body) { try { $notification.post("喜马拉雅签到", sub || "", body || ""); } catch (e) {} }
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
+function cookieFields(c) {
+  return String(c || "").split(";").map((x) => x.trim().split("=")[0]).filter(Boolean);
+}
+function mergeCookie(oldC, newC) {
+  const map = {};
+  for (const part of String(oldC || "").split(";")) {
+    const i = part.indexOf("="); if (i > 0) map[part.slice(0, i).trim()] = part.slice(i + 1).trim();
+  }
+  for (const part of String(newC || "").split(";")) {
+    const i = part.indexOf("="); if (i > 0) map[part.slice(0, i).trim()] = part.slice(i + 1).trim();
+  }
+  return Object.keys(map).map((k) => k + "=" + map[k]).join("; ");
+}
 function capture() {
   const headers = $request.headers || {};
   let cookie = "";
@@ -28,23 +41,22 @@ function capture() {
   const st = load();
   const now = Date.now();
   cookie = cookie.replace(/%26/g, "&");
-  if (!/1&_token=/.test(cookie)) {
-    if (cookie && now - (st.diagAt || 0) > 600000) {
+  if (!cookie) return;
+  const merged = mergeCookie(st.cookie, cookie);
+  if (!/1&_token=/.test(merged)) {
+    if (now - (st.diagAt || 0) > 600000) {
       st.diagAt = now; save(st);
       notify("已看到喜马拉雅请求但没抓到 token",
-        "host " + String($request.url || "").split("/")[2] + "，Cookie 长 " + cookie.length + "，请进签到/任务页刷新");
+        "host " + String($request.url || "").split("/")[2] + "，Cookie 字段: " + cookieFields(cookie).join(",") + "，请进签到/任务页刷新");
     }
     return;
   }
-  if (st.cookie === cookie) {
-    if (now - (st.notifyAt || 0) > 600000) { st.notifyAt = now; save(st); notify("CK 已获取", "Cookie 已就绪，签到/看广告/特殊任务可用"); }
-    return;
-  }
-  // 只用更完整的 Cookie 覆盖 (字段更多优先)
-  const score = (c) => String(c || "").split(";").filter(Boolean).length * 1000 + String(c || "").length;
-  if (st.cookie && score(cookie) < score(st.cookie)) return;
-  st.cookie = cookie; st.capturedAt = now; st.notifyAt = now; save(st);
-  notify("CK 已获取", "Cookie 已就绪，签到/看广告/特殊任务可用");
+  const changed = merged !== st.cookie;
+  if (changed) { st.cookie = merged; st.capturedAt = now; }
+  if (changed || now - (st.notifyAt || 0) > 600000) {
+    st.notifyAt = now; save(st);
+    notify("CK 已获取", "Cookie 字段(" + cookieFields(merged).length + "): " + cookieFields(merged).join(","));
+  } else if (changed) save(st);
 }
 
 let COOKIE = "";
@@ -75,7 +87,7 @@ async function run() {
   const st = load();
   COOKIE = st.cookie || "";
   if (!COOKIE) { notify("还没存 CK", "打开喜马拉雅 App 首页/签到页抓取 Cookie 后再跑"); return done(); }
-  const lines = [];
+  const lines = ["CK字段(" + cookieFields(COOKIE).length + "): " + cookieFields(COOKIE).join(",")];
 
   // 签到
   const sign = await postJson("https://hybrid.ximalaya.com/web-activity/signIn/v2/signIn?v=new", { aid: 87 });
