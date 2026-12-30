@@ -1,0 +1,12 @@
+#!name=同程旅行签到
+#!desc=每天 08:35 自动签到。修复版: signIndex 只是查询接口, 真正提交是 /index/sign; 本模块抓请求头后明文提交并验证 todaySign, 通知如实报结果。安装后打开同程 App 领福利页一次抓请求头; 若明文提交被拒, 在领福利页手动点一次签到抓真实提交请求作兜底。
+#!category=签到
+#!homepage=https://github.com/Uu1819/Uu1819
+
+[Script]
+同程CK抓取 = type=http-request, pattern=^https?:\/\/app\.17u\.cn\/welfarecenter\/index\/signIndex, script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/tongcheng_checkin.js
+同程签到请求抓取 = type=http-request, pattern=^https?:\/\/app\.17u\.cn\/welfarecenter\/index\/sign(\?|$), requires-body=true, binary-body-mode=true, script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/tongcheng_checkin.js
+同程签到 = type=cron, cronexp=35 8 * * *, script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/tongcheng_checkin.js, timeout=60, wake-system=1
+
+[MITM]
+hostname = %APPEND% app.17u.cn
