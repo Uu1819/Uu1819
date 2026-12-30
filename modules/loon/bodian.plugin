@@ -5,7 +5,7 @@
 #!arguments-desc = cookie: 可选, 直填完整 Cookie (含 uid/token); 留空靠抓取
 
 [Script]
-http-request ^https:\/\/bd-api\.kuwo\.cn\/ script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/bodian_checkin.js, tag=波点CK抓取, requires-body=true
+http-request ^https:\/\/bd-api\.kuwo\.cn\/api\/advert\/earning\/ script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/bodian_checkin.js, tag=波点CK抓取, requires-body=true, max-size=262144, timeout=5
 cron "15 8 * * *" script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/bodian_checkin.js, tag=波点音乐签到, timeout=600, argument="cookie={cookie}"
 
 [Mitm]

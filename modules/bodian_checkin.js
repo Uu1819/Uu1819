@@ -289,7 +289,7 @@ async function run() {
 
 if (typeof $request !== "undefined" && $request && $request.url) {
   try { capture(); } catch (e) {}
-  done();
+  done({}); // 必须显式空对象放行: 无参 $done() 在部分客户端 (Reka legacy) 会被当成空响应, 导致福利页活动不显示
 } else {
   run().catch((e) => { notify("运行异常", String(e)); done(); });
 }
