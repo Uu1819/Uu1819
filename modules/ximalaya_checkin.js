@@ -60,6 +60,15 @@ function activityDiag() {
     at: Date.now(),
   };
 }
+function extractAid() {
+  const url = String($request.url || "");
+  let m = url.match(/[?&]aid=(\d+)/);
+  if (m) return Number(m[1]);
+  const body = String($request.body || "");
+  try { const o = JSON.parse(body); if (o && o.aid !== undefined && /^\d+$/.test(String(o.aid))) return Number(o.aid); } catch (e) {}
+  m = body.match(/(?:^|&)aid=(\d+)/);
+  return m ? Number(m[1]) : null;
+}
 function diagText(st) {
   const list = Array.isArray(st.activityDiag) ? st.activityDiag : [];
   if (!list.length) return "最近活动接口: 无（进福利中心手动签到/做任务后重抓）";
@@ -85,6 +94,12 @@ function capture() {
   for (const k of Object.keys(picked)) {
     if (st.headers[k] !== picked[k]) { st.headers[k] = picked[k]; changed = true; }
   }
+  const aidVal = extractAid();
+  if (aidVal) {
+    const u = String($request.url || "");
+    const slot = /signIn/i.test(u) ? "signAid" : (/\/task\//.test(u) ? "taskAid" : "activityAid");
+    if (st[slot] !== aidVal) { st[slot] = aidVal; changed = true; }
+  }
   const diag = activityDiag();
   if (diag) {
     const list = Array.isArray(st.activityDiag) ? st.activityDiag : [];
@@ -109,7 +124,9 @@ function capture() {
   if (changed || now - (st.notifyAt || 0) > 600000) {
     st.notifyAt = now; save(st);
     notify("CK 已获取", "Cookie 字段(" + cookieFields(merged).length + "): " + cookieFields(merged).join(",") +
-      "\n请求头: " + Object.keys(st.headers).join(",") + "\n" + diagText(st));
+      "\n请求头: " + Object.keys(st.headers).join(",") +
+      "\naid: 签到 " + (st.signAid || "默认87") + " 任务 " + (st.taskAid || "默认112") + " 通用 " + (st.activityAid || "-") +
+      "\n" + diagText(st));
   }
 }
 
@@ -146,30 +163,34 @@ async function run() {
   const lines = ["CK字段(" + cookieFields(COOKIE).length + "): " + cookieFields(COOKIE).join(","),
     "请求头: " + (Object.keys(SAVED_HEADERS).join(",") || "无（进福利中心重抓）"),
     diagText(st)];
+  const signAid = st.signAid || st.activityAid || 87;
+  const taskAid = st.taskAid || st.activityAid || 112;
+  lines.push("aid: 签到 " + signAid + (st.signAid || st.activityAid ? "（抓取）" : "（默认）") +
+    " 任务 " + taskAid + (st.taskAid || st.activityAid ? "（抓取）" : "（默认）"));
 
   // 签到
-  const sign = await postJson("https://hybrid.ximalaya.com/web-activity/signIn/v2/signIn?v=new", { aid: 87 });
+  const sign = await postJson("https://hybrid.ximalaya.com/web-activity/signIn/v2/signIn?v=new", { aid: signAid });
   const signMsg = sign.json && (sign.json.msg || (sign.json.data && sign.json.data.msg));
   if (retOf(sign) === 0) lines.push("签到成功" + (signMsg ? "：" + signMsg : ""));
   else if (/已签|already/i.test(String(msgOf(sign)))) lines.push("今日已签到");
   else lines.push("签到未成功 [" + retOf(sign) + "] " + msgOf(sign) + "（Cookie 可能失效，进 App 签到页重抓）");
 
   // 积分
-  const pt = await httpReq("GET", "https://m.ximalaya.com/web-hybrid-server/api/point/info?aid=87");
+  const pt = await httpReq("GET", "https://m.ximalaya.com/web-hybrid-server/api/point/info?aid=" + signAid);
   if (retOf(pt) === 0 && pt.json.data) lines.push("当前积分 " + pt.json.data.point);
   else lines.push("积分查询失败 [" + retOf(pt) + "] " + msgOf(pt));
 
   // 看广告任务 6 档
   let watch = 0, watchDone = false;
   for (let i = 0; i < 6; i++) {
-    const tk = await postJson("https://m.ximalaya.com/web-activity/task/v2/genTaskToken", { aid: 112, taskId: 252 });
+    const tk = await postJson("https://m.ximalaya.com/web-activity/task/v2/genTaskToken", { aid: taskAid, taskId: 252 });
     const token = tk.json && tk.json.data && tk.json.data.token;
     if (retOf(tk) !== 0 || token === undefined || token === null || token === "") {
       lines.push("看广告取 token 失败 [" + retOf(tk) + "] " + msgOf(tk)); break;
     }
     await sleep(1000);
     const fin = await postJson("https://m.ximalaya.com/web-activity/task/v2/incrTaskProgress",
-      { aid: 112, taskId: 252, token: String(token), progress: 1 });
+      { aid: taskAid, taskId: 252, token: String(token), progress: 1 });
     const status = fin.json && fin.json.data && fin.json.data.status;
     if (retOf(fin) === 0 && status === 0) watch++;
     else if (retOf(fin) === 0 && status === -1) { watchDone = true; break; }
@@ -202,11 +223,11 @@ async function run() {
     if (commentId) await act("删评论", postForm("https://mobile.ximalaya.com/comment-mobile/delete", "commentId=" + commentId + "&trackId=424771991"));
   } else acts.push("评论✗(uid)");
 
-  await postJson("https://m.ximalaya.com/web-activity/task/v2/taskRecords?tag=pc", { aid: 112 });
+  await postJson("https://m.ximalaya.com/web-activity/task/v2/taskRecords?tag=pc", { aid: taskAid });
   let handed = 0;
   const taskIds = [96, 168, 169, 170, 171, 336];
   for (const id of taskIds) {
-    const r = await postJson("https://m.ximalaya.com/web-activity/task/v2/drawTaskAward", { aid: 112, taskId: id });
+    const r = await postJson("https://m.ximalaya.com/web-activity/task/v2/drawTaskAward", { aid: taskAid, taskId: id });
     const status = r.json && r.json.data && r.json.data.status;
     if (retOf(r) === 0 && (status === 0 || status === 1)) handed++;
     await sleep(500);
