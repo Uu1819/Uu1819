@@ -34,38 +34,93 @@ function mergeCookie(oldC, newC) {
   }
   return Object.keys(map).map((k) => k + "=" + map[k]).join("; ");
 }
+const HEADER_WHITELIST = {
+  "user-agent": "User-Agent",
+  "referer": "Referer",
+  "origin": "Origin",
+  "x-xuid-fp": "X-Xuid-Fp",
+};
+function bodyFieldNames(body) {
+  const s = String(body || "").trim();
+  if (!s) return [];
+  try {
+    const o = JSON.parse(s);
+    if (o && typeof o === "object" && !Array.isArray(o)) return Object.keys(o);
+  } catch (e) {}
+  return s.split("&").map((x) => x.split("=")[0]).filter((x) => /^[A-Za-z0-9_.-]+$/.test(x));
+}
+function activityDiag() {
+  const url = String($request.url || "");
+  if (url.indexOf("/web-activity/") < 0) return null;
+  const path = url.replace(/^https?:\/\/[^/]+/, "").split("?")[0];
+  return {
+    method: String($request.method || "GET").toUpperCase(),
+    path,
+    bodyFields: bodyFieldNames($request.body),
+    at: Date.now(),
+  };
+}
+function diagText(st) {
+  const list = Array.isArray(st.activityDiag) ? st.activityDiag : [];
+  if (!list.length) return "最近活动接口: 无（进福利中心手动签到/做任务后重抓）";
+  return "最近活动接口: " + list.map((x) =>
+    x.method + " " + x.path + " body字段[" + (x.bodyFields || []).join(",") + "]"
+  ).join("；");
+}
 function capture() {
   const headers = $request.headers || {};
   let cookie = "";
-  for (const k of Object.keys(headers)) if (k.toLowerCase() === "cookie") cookie = String(headers[k] || "");
+  const picked = {};
+  for (const k of Object.keys(headers)) {
+    const lk = k.toLowerCase();
+    if (lk === "cookie") cookie = String(headers[k] || "");
+    else if (HEADER_WHITELIST[lk] && String(headers[k] || "").trim()) {
+      picked[HEADER_WHITELIST[lk]] = String(headers[k]).trim();
+    }
+  }
   const st = load();
   const now = Date.now();
+  let changed = false;
+  st.headers = st.headers && typeof st.headers === "object" ? st.headers : {};
+  for (const k of Object.keys(picked)) {
+    if (st.headers[k] !== picked[k]) { st.headers[k] = picked[k]; changed = true; }
+  }
+  const diag = activityDiag();
+  if (diag) {
+    const list = Array.isArray(st.activityDiag) ? st.activityDiag : [];
+    const key = diag.method + " " + diag.path + " " + diag.bodyFields.join(",");
+    const next = list.filter((x) => (x.method + " " + x.path + " " + (x.bodyFields || []).join(",")) !== key);
+    next.unshift(diag);
+    st.activityDiag = next.slice(0, 5);
+    changed = true;
+  }
   cookie = cookie.replace(/%26/g, "&");
-  if (!cookie) return;
-  const merged = mergeCookie(st.cookie, cookie);
+  const merged = cookie ? mergeCookie(st.cookie, cookie) : (st.cookie || "");
   if (!/1&_token=/.test(merged)) {
     if (now - (st.diagAt || 0) > 600000) {
       st.diagAt = now; save(st);
       notify("已看到喜马拉雅请求但没抓到 token",
-        "host " + String($request.url || "").split("/")[2] + "，Cookie 字段: " + cookieFields(cookie).join(",") + "，请进签到/任务页刷新");
-    }
+        "host " + String($request.url || "").split("/")[2] + "，Cookie 字段: " + cookieFields(cookie).join(",") +
+        "\n请求头: " + Object.keys(st.headers).join(",") + "\n" + diagText(st) + "\n请进签到/任务页刷新");
+    } else if (changed) save(st);
     return;
   }
-  const changed = merged !== st.cookie;
-  if (changed) { st.cookie = merged; st.capturedAt = now; }
+  if (merged !== st.cookie) { st.cookie = merged; st.capturedAt = now; changed = true; }
   if (changed || now - (st.notifyAt || 0) > 600000) {
     st.notifyAt = now; save(st);
-    notify("CK 已获取", "Cookie 字段(" + cookieFields(merged).length + "): " + cookieFields(merged).join(","));
-  } else if (changed) save(st);
+    notify("CK 已获取", "Cookie 字段(" + cookieFields(merged).length + "): " + cookieFields(merged).join(",") +
+      "\n请求头: " + Object.keys(st.headers).join(",") + "\n" + diagText(st));
+  }
 }
 
 let COOKIE = "";
+let SAVED_HEADERS = {};
 function httpReq(method, url, body, ctype) {
   return new Promise((resolve) => {
-    const headers = {
-      Cookie: COOKIE,
-      "User-Agent": "ting/9.2.24.3 CFNetwork/1494.0.7 Darwin/23.4.0",
-    };
+    // 复用抓到的真实请求头白名单, 不再自造 UA (与 Cookie 设备信息不一致
+    // 可能被奖励接口校验拦下); 没抓到就不带, 与上游 Cookie+Content-Type 一致。
+    const headers = { Cookie: COOKIE };
+    for (const k of Object.keys(SAVED_HEADERS)) headers[k] = SAVED_HEADERS[k];
     if (ctype) headers["Content-Type"] = ctype;
     const opt = { url, headers, timeout: 20 };
     if (body !== undefined) opt.body = body;
@@ -86,8 +141,11 @@ const msgOf = (r) => (r.json && (r.json.msg || (r.json.data && r.json.data.msg))
 async function run() {
   const st = load();
   COOKIE = st.cookie || "";
+  SAVED_HEADERS = st.headers && typeof st.headers === "object" ? st.headers : {};
   if (!COOKIE) { notify("还没存 CK", "打开喜马拉雅 App 首页/签到页抓取 Cookie 后再跑"); return done(); }
-  const lines = ["CK字段(" + cookieFields(COOKIE).length + "): " + cookieFields(COOKIE).join(",")];
+  const lines = ["CK字段(" + cookieFields(COOKIE).length + "): " + cookieFields(COOKIE).join(","),
+    "请求头: " + (Object.keys(SAVED_HEADERS).join(",") || "无（进福利中心重抓）"),
+    diagText(st)];
 
   // 签到
   const sign = await postJson("https://hybrid.ximalaya.com/web-activity/signIn/v2/signIn?v=new", { aid: 87 });
@@ -106,10 +164,12 @@ async function run() {
   for (let i = 0; i < 6; i++) {
     const tk = await postJson("https://m.ximalaya.com/web-activity/task/v2/genTaskToken", { aid: 112, taskId: 252 });
     const token = tk.json && tk.json.data && tk.json.data.token;
-    if (retOf(tk) !== 0 || !token) { lines.push("看广告取 token 失败 [" + retOf(tk) + "] " + msgOf(tk)); break; }
+    if (retOf(tk) !== 0 || token === undefined || token === null || token === "") {
+      lines.push("看广告取 token 失败 [" + retOf(tk) + "] " + msgOf(tk)); break;
+    }
     await sleep(1000);
     const fin = await postJson("https://m.ximalaya.com/web-activity/task/v2/incrTaskProgress",
-      { aid: 112, taskId: 252, token: token, progress: 1 });
+      { aid: 112, taskId: 252, token: String(token), progress: 1 });
     const status = fin.json && fin.json.data && fin.json.data.status;
     if (retOf(fin) === 0 && status === 0) watch++;
     else if (retOf(fin) === 0 && status === -1) { watchDone = true; break; }
