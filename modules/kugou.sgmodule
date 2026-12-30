@@ -1,11 +1,11 @@
-#!name=酷狗概念版VIP
-#!desc=每日0:10自动领取VIP。首次打开酷狗概念版天天签到领VIP页面获取参数，提示获取成功即可。(镜像自 Alex0510/Eric, 脚本为混淆版; 只保留抓取+签到)
-#!author=Eric (镜像: Uu1819)
+#!name=酷狗概念版签到
+#!desc=任务中心全自动: 签到+全任务刷金币+免费领补领, 每天0/8/12/16/20点02分跑 (定时金币/提现窗口)。首次打开酷狗概念版任务中心/赚钱页获取CK。不自动提现 (通知报可提档位); 不含旧版天天领VIP (金币可兑换)。移植自 yang7758258/ohhh_QL-Script 明文版, 替换旧混淆版。
+#!author=yang7758258/Mist (移植: Uu1819)
 #!category=酷狗概念版
 
 [Script]
-酷狗领取VIP = type=cron,cronexp="10 0 * * *",script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/kugou/kugou_vip.js
-酷狗数据 = type=http-request,pattern=https://(gateway|gatewayretry|gateway3).kugou.com/youth/v1/activity/get_month_vip_record.*,requires-body=0,script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/kugou/kugou_cookie.js
+酷狗任务中心 = type=cron,cronexp="2 0,8,12,16,20 * * *",timeout=600,script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/kugou_checkin.js
+酷狗抓CK = type=http-request,pattern=https://(gateway|gatewayretry|gateway3)\.kugou\.com/yutc/youth/.*,requires-body=0,script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/kugou_checkin.js
 
 [MITM]
 hostname = %APPEND% gateway.kugou.com, gatewayretry.kugou.com, gateway3.kugou.com
