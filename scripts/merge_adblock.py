@@ -85,11 +85,6 @@ def main():
     # homePage/discovery-feed/playpage), anti-AD 误收; 拦了福利/活动等页面不显示
     # (2026-12-30 核查 fmz200 Ximalaya 插件 MITM/改写口径确认)
     suffixes.discard("mobwsa.ximalaya.com")
-    # dns/location.ximalaya.com -- HTTPDNS 解析 / 定位服务, 功能基础设施非广告;
-    # 2026-12-30 真机: 主名单开福利中心空白、关正常, mobwsa 剔除后仍空白,
-    # 剩余喜马拉雅条目中仅此两条非广告/追踪 (adse/ad/linkeye/xdcs 保留拦截)
-    suffixes.discard("dns.ximalaya.com")
-    suffixes.discard("location.ximalaya.com")
 
     if len(suffixes) < 150000:
         print(f"merge_adblock: suspicious suffix count {len(suffixes)}, aborting", file=sys.stderr)
