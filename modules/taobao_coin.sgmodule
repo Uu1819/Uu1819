@@ -1,0 +1,11 @@
+#!name=淘宝淘金币签到
+#!desc=每天 08:40 自动签到。修复版: 原版隔天原样重放, mtop 的 t/sign 已过期必被拒且通知假报完成; 本版抓整包后刷新 t 并尝试用 _m_h5_tk 重算 sign, 只认服务端 ret 如实报结果。若 App 请求带 x-sign/mini-wua 设备签名仍可能被拒, 通知会报 ret 原文, 需手动签一次重新抓取。安装后在淘宝 App 淘金币页手动签一次抓请求。
+#!category=签到
+#!homepage=https://github.com/Uu1819/Uu1819
+
+[Script]
+淘宝淘金币抓取 = type=http-request, pattern=^https?:\/\/guide-acs\.m\.taobao\.com\/gw\/mtop\.coingame\.collect\.reward, requires-body=true, script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/taobao_coin_checkin.js
+淘宝淘金币签到 = type=cron, cronexp=40 8 * * *, script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/taobao_coin_checkin.js, timeout=60, wake-system=1
+
+[MITM]
+hostname = %APPEND% guide-acs.m.taobao.com
