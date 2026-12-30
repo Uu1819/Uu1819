@@ -1,0 +1,11 @@
+#!name=夸克网盘签到
+#!desc=每天 09:10 自动签到领空间。修复版: 原版整包重放 App 签到请求, URL/头里的短时效签名参数隔天过期必被拒; 本版从请求提取长效参数 kps/sign/vcode 现拼查询+提交并复查验证, 如实报结果。安装后打开夸克网盘签到/领空间页一次, 弹「CK 已获取」即可。旧 Xiang-0925 插件请停用。
+#!category=签到
+#!homepage=https://github.com/Uu1819/Uu1819
+
+[Script]
+夸克CK抓取 = type=http-request, pattern=^https?:\/\/drive(-m|-member)?\.quark\.cn\/1\/clouddrive\/(capacity\/growth\/(info|sign)|act\/growth\/reward), requires-body=true, script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/quark_checkin.js
+夸克网盘签到 = type=cron, cronexp=10 9 * * *, script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/quark_checkin.js, timeout=60, wake-system=1
+
+[MITM]
+hostname = %APPEND% drive-m.quark.cn, drive-member.quark.cn
