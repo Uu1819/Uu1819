@@ -9,6 +9,8 @@ meta:
   homepage: https://github.com/Uu1819/Uu1819
   icon: cloud.sun.fill
   category: 面板
+  version: 1.1.0
+  platforms: [ios, macos]
 
 permissions:
   fetch:
@@ -53,6 +55,7 @@ scripts:
     name: 天气·彩云
     on: panel
     api: reka/1
+    enabled: true
     timeout: 20
     code: |
       export default async function (ctx) {
@@ -156,5 +159,6 @@ panels:
     icon: cloud.sun.fill
     script: weather
     interval: 1800
+    enabled: true
 
 
