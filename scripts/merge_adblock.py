@@ -81,6 +81,10 @@ def main():
             suffixes.add(domain)
 
     suffixes.discard("s.360.cn")
+    # mobwsa.ximalaya.com -- 喜马拉雅主 API 域名 (与 mobile/mobilehera 同级:
+    # homePage/discovery-feed/playpage), anti-AD 误收; 拦了福利/活动等页面不显示
+    # (2026-12-30 核查 fmz200 Ximalaya 插件 MITM/改写口径确认)
+    suffixes.discard("mobwsa.ximalaya.com")
 
     if len(suffixes) < 150000:
         print(f"merge_adblock: suspicious suffix count {len(suffixes)}, aborting", file=sys.stderr)

@@ -1,6 +1,6 @@
 # 去广告合并名单 (adrules + anti-AD + 1Blocker + In-AppTracker静态)
 # 由 scripts/merge_adblock.py 在每次同步时自动生成, 请勿手动编辑
-# DOMAIN-SUFFIX: 251474 (含 1Blocker 独有 233)
+# DOMAIN-SUFFIX: 251473 (含 1Blocker 独有 233)
 # DOMAIN-WILDCARD: 414
 # DOMAIN-KEYWORD: 23
 DOMAIN-KEYWORD,admarvel
@@ -134128,7 +134128,6 @@ DOMAIN-SUFFIX,mobvista.com
 DOMAIN-SUFFIX,mobwars-alternate.kano.link
 DOMAIN-SUFFIX,mobwars.kano.link
 DOMAIN-SUFFIX,mobwithad.com
-DOMAIN-SUFFIX,mobwsa.ximalaya.com
 DOMAIN-SUFFIX,mobylog.jp
 DOMAIN-SUFFIX,mobyt.com
 DOMAIN-SUFFIX,mobytrks.com
