@@ -1,0 +1,12 @@
+#!name = 波点音乐签到
+#!desc=每天 08:15 签到/宝箱/听歌/吃饭/抽奖免费任务。打开波点音乐赚钱页逛一圈完成 CK 抓取 (uid/token/payload/kwflag)。移植自 yang7758258/ohhh_QL-Script bodian_music_daily.py; 广告取票段需私有模板+设备盐, 不含视频拆红包/翻卡/广告升级/摇钱树。
+#!homepage = https://github.com/Uu1819/Uu1819
+#!arguments = cookie:input:""
+#!arguments-desc = cookie: 可选, 直填完整 Cookie (含 uid/token); 留空靠抓取
+
+[Script]
+http-request ^https:\/\/bd-api\.kuwo\.cn\/ script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/bodian_checkin.js, tag=波点CK抓取, requires-body=true
+cron "15 8 * * *" script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/bodian_checkin.js, tag=波点音乐签到, timeout=600, argument="cookie={cookie}"
+
+[Mitm]
+hostname = bd-api.kuwo.cn
