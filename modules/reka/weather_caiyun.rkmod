@@ -9,7 +9,7 @@ meta:
   homepage: https://github.com/Uu1819/Uu1819
   icon: cloud.sun.fill
   category: 面板
-  version: 1.1.0
+  version: 1.2.0
   platforms: [ios, macos]
 
 permissions:
@@ -65,7 +65,7 @@ scripts:
         if (!city || city === '自动') city = '福州';
         const token = args.token || '';
         let lat = '', lon = '';
-        const fail = msg => ({ title: city + ' 天气', content: msg, tone: 'warn' });
+        const fail = msg => ({ title: city + ' 天气', icon: 'cloud.sun.fill', content: msg, tone: 'warn', layout: 'list', cards: [{ id: 'status', label: city + ' 天气', value: msg, icon: 'exclamationmark.triangle.fill', tone: 'warn' }] });
         if (!token) return fail('请在模块参数填彩云 Token');
         const skyText = s => ({CLEAR_DAY:'晴',CLEAR_NIGHT:'晴',PARTLY_CLOUDY_DAY:'多云',PARTLY_CLOUDY_NIGHT:'多云',CLOUDY:'阴',LIGHT_HAZE:'轻雾霾',MODERATE_HAZE:'中雾霾',HEAVY_HAZE:'重雾霾',LIGHT_RAIN:'小雨',MODERATE_RAIN:'中雨',HEAVY_RAIN:'大雨',STORM_RAIN:'暴雨',FOG:'雾',LIGHT_SNOW:'小雪',MODERATE_SNOW:'中雪',HEAVY_SNOW:'大雪',STORM_SNOW:'暴雪',DUST:'浮尘',SAND:'沙尘',WIND:'大风'}[s] || s);
         const skyIcon = s => s.startsWith('CLEAR') ? (s.endsWith('NIGHT')?'moon.stars.fill':'sun.max.fill') : s.startsWith('PARTLY') ? (s.endsWith('NIGHT')?'cloud.moon.fill':'cloud.sun.fill') : s==='CLOUDY'?'cloud.fill' : s.includes('SNOW')?'cloud.snow.fill' : s.includes('RAIN')?'cloud.rain.fill' : s==='FOG'||s.includes('HAZE')?'cloud.fog.fill' : 'cloud.fill';
@@ -109,6 +109,8 @@ scripts:
         }
         return {
           title: '➤ ' + city,
+          icon: skyIcon(rt.skycon),
+          tone: 'accent',
           chrome: 'minimal',
           layout: 'hero-grid',
           cards: [
@@ -157,6 +159,7 @@ panels:
     title: 天气·彩云
     content: 点击刷新
     icon: cloud.sun.fill
+    tone: accent
     script: weather
     interval: 1800
     enabled: true
