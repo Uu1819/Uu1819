@@ -40,12 +40,24 @@ const HEADER_WHITELIST = {
   "origin": "Origin",
   "x-xuid-fp": "X-Xuid-Fp",
 };
+function bodyFormat(body) {
+  const s = String(body || "").trim();
+  if (!s) return "empty";
+  try {
+    const o = JSON.parse(s);
+    if (typeof o === "string") return "json-string";
+    if (o && typeof o === "object") return Array.isArray(o) ? "json-array" : "json";
+  } catch (e) {}
+  if (/^[A-Za-z0-9_.-]+=[^&]*(&[A-Za-z0-9_.-]+=[^&]*)*$/.test(s)) return "form";
+  return "other(len" + s.length + ")";
+}
 function bodyFieldNames(body) {
   const s = String(body || "").trim();
   if (!s) return [];
   try {
     const o = JSON.parse(s);
     if (o && typeof o === "object" && !Array.isArray(o)) return Object.keys(o);
+    if (typeof o === "string") return bodyFieldNames(o);
   } catch (e) {}
   return s.split("&").map((x) => x.split("=")[0]).filter((x) => /^[A-Za-z0-9_.-]+$/.test(x));
 }
@@ -57,23 +69,66 @@ function activityDiag() {
     method: String($request.method || "GET").toUpperCase(),
     path,
     bodyFields: bodyFieldNames($request.body),
+    bodyFormat: bodyFormat($request.body),
     at: Date.now(),
   };
 }
+function aidFromValue(v, depth) {
+  if (v === null || v === undefined || depth > 4) return null;
+  if (typeof v === "number" && v > 0) return v;
+  if (typeof v === "string") {
+    const s = v.trim();
+    if (/^\d+$/.test(s)) return Number(s);
+    // nested JSON string / form string / url-encoded payload
+    let dec = s;
+    try { dec = decodeURIComponent(s); } catch (e) {}
+    if (dec !== s) { const r = aidFromValue(dec, depth + 1); if (r) return r; }
+    try { const o = JSON.parse(s); const r = aidFromObject(o, depth + 1); if (r) return r; } catch (e) {}
+    const m = s.match(/(?:^|[&?{,]\s*"?)(?:aid|activityId|actId)"?\s*[:=]\s*"?(\d+)/);
+    return m ? Number(m[1]) : null;
+  }
+  if (typeof v === "object") return aidFromObject(v, depth + 1);
+  return null;
+}
+function aidFromObject(o, depth) {
+  if (!o || typeof o !== "object" || depth > 4) return null;
+  for (const k of ["aid", "activityId", "actId"]) {
+    if (o[k] !== undefined) { const r = aidFromValue(o[k], depth + 1); if (r) return r; }
+  }
+  for (const k of Object.keys(o)) {
+    const r = aidFromValue(o[k], depth + 1);
+    if (r) return r;
+  }
+  return null;
+}
 function extractAid() {
   const url = String($request.url || "");
-  let m = url.match(/[?&]aid=(\d+)/);
+  let m = url.match(/[?&](?:aid|activityId|actId)=(\d+)/);
   if (m) return Number(m[1]);
   const body = String($request.body || "");
-  try { const o = JSON.parse(body); if (o && o.aid !== undefined && /^\d+$/.test(String(o.aid))) return Number(o.aid); } catch (e) {}
-  m = body.match(/(?:^|&)aid=(\d+)/);
+  if (!body) return null;
+  // JSON / nested JSON string / form (values may be encoded JSON)
+  try { const r = aidFromValue(JSON.parse(body), 0); if (r) return r; } catch (e) {}
+  for (const pair of body.split("&")) {
+    const i = pair.indexOf("=");
+    if (i < 0) continue;
+    const k = pair.slice(0, i), v = pair.slice(i + 1);
+    if (k === "aid" || k === "activityId" || k === "actId") { const r = aidFromValue(v, 0); if (r) return r; }
+  }
+  for (const pair of body.split("&")) {
+    const i = pair.indexOf("=");
+    if (i < 0) continue;
+    const r = aidFromValue(pair.slice(i + 1), 0);
+    if (r) return r;
+  }
+  m = body.match(/(?:aid|activityId|actId)"?\s*[:=]\s*"?(\d+)/);
   return m ? Number(m[1]) : null;
 }
 function diagText(st) {
   const list = Array.isArray(st.activityDiag) ? st.activityDiag : [];
   if (!list.length) return "最近活动接口: 无（进福利中心手动签到/做任务后重抓）";
   return "最近活动接口: " + list.map((x) =>
-    x.method + " " + x.path + " body字段[" + (x.bodyFields || []).join(",") + "]"
+    x.method + " " + x.path + " " + (x.bodyFormat || "?") + " body字段[" + (x.bodyFields || []).join(",") + "]"
   ).join("；");
 }
 function capture() {
