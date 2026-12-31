@@ -70,14 +70,22 @@ if (typeof $request !== "undefined" && $request && $request.url) {
       $persistentStore.write(val, KEY_HDR);
       notify("CK 已获取", "请求头已保存，每天 08:35 自动签到");
     }
-  } else if (/\/welfarecenter\/index\/sign(\?|$)/.test(url)) {
+  } else if (/sign/i.test(url)) {
     var bytes = bodyBytes($request.body);
+    var path = url.replace(/^https?:\/\/[^/]+/, "").split("?")[0];
+    var fields = "";
     if (bytes && bytes.length) {
-      $persistentStore.write(JSON.stringify({
-        url: url, headers: cleanHeaders($request.headers), bodyB64: bytesToB64(bytes)
-      }), KEY_SUBMIT);
-      notify("签到请求已保存", "真实签到提交整包 " + bytes.length + " 字节，明文提交失败时作兜底重放");
+      var txt = "";
+      for (var i = 0; i < bytes.length; i++) txt += String.fromCharCode(bytes[i]);
+      try { fields = "字段[" + Object.keys(JSON.parse(txt)).join(",") + "]"; }
+      catch (e) { fields = "非JSON body(疑加密)"; }
     }
+    $persistentStore.write(JSON.stringify({
+      url: url, method: $request.method || "POST",
+      headers: cleanHeaders($request.headers),
+      bodyB64: bytes && bytes.length ? bytesToB64(bytes) : ""
+    }), KEY_SUBMIT);
+    notify("签到请求已保存", path + " " + (bytes ? bytes.length : 0) + "字节 " + fields);
   }
   $done({});
 } else {
@@ -118,13 +126,27 @@ if (typeof $request !== "undefined" && $request && $request.url) {
       var rawSub = $persistentStore.read(KEY_SUBMIT);
       var r = null;
       try { r = JSON.parse(rawSub); } catch (e) {}
-      if (!r || !r.url || !r.bodyB64) {
+      if (!r || !r.url) {
         notify("未签上", why + "；且没抓到真实签到请求，进 App 领福利页手动点一次签到抓取");
         $done();
         return;
       }
+      var rbody = r.bodyB64 ? b64ToBytes(r.bodyB64) : new Uint8Array(0);
+      var rheaders = r.headers || {};
+      try {
+        var rtxt = "";
+        for (var i2 = 0; i2 < rbody.length; i2++) rtxt += String.fromCharCode(rbody[i2]);
+        var robj = JSON.parse(rtxt);
+        var risky = Object.keys(robj).some(function (k) { return /sign|token|nonce|timestamp|time/i.test(k); });
+        if (!risky && ("day" in robj || "date" in robj)) {
+          if ("day" in robj) robj.day = today();
+          if ("date" in robj) robj.date = today();
+          rbody = JSON.stringify(robj);
+          rheaders["content-type"] = "application/json";
+        }
+      } catch (e) {}
       $httpClient.post({
-        url: r.url, headers: r.headers || {}, body: b64ToBytes(r.bodyB64),
+        url: r.url, headers: rheaders, body: rbody,
         timeout: 15000, "binary-mode": true
       }, function (err, resp, data) {
         if (err) { notify("未签上", why + "；兜底重放失败: " + String(err)); $done(); }
@@ -144,6 +166,8 @@ if (typeof $request !== "undefined" && $request && $request.url) {
         $done();
         return;
       }
+      var rawSub0 = $persistentStore.read(KEY_SUBMIT);
+      if (rawSub0) { replaySubmit("优先重放真实签到请求"); return; }
       post("/index/sign", { type: 1, day: today() }, function (err2, status2, j2) {
         if (!err2 && j2 && j2.code === 2200) verify("签到提交成功，");
         else replaySubmit("签到提交失败(" + (err2 ? String(err2) : describe(j2, status2)) + ")");

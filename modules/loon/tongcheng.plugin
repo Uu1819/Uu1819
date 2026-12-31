@@ -4,7 +4,7 @@
 
 [Script]
 http-request ^https?:\/\/app\.17u\.cn\/welfarecenter\/index\/signIndex script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/tongcheng_checkin.js, tag=同程CK抓取
-http-request ^https?:\/\/app\.17u\.cn\/welfarecenter\/index\/sign(\?|$) script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/tongcheng_checkin.js, tag=同程签到请求抓取, requires-body=true, binary-body-mode=true
+http-request ^https?:\/\/app\.17u\.cn\/welfarecenter\/[^?]*[Ss]ign[^?]*(\?|$) script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/tongcheng_checkin.js, tag=同程签到请求抓取, requires-body=true, binary-body-mode=true, max-size=262144, timeout=5
 cron "35 8 * * *" script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/tongcheng_checkin.js, tag=同程签到, timeout=60
 
 [Mitm]
