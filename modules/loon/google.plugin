@@ -9,4 +9,4 @@
 http-response ^https:\/\/www\.google\.com(?:\.[a-z]+|)\/(?:search\?(?:|.+?&)q=|$) script-path=https://raw.githubusercontent.com/NobyDa/Script/master/Surge/JS/Google_CAPTCHA.js, requires-body=true, tag=Google CAPTCHA, timeout=10
 
 [Mitm]
-hostname = www.g.cn, www.google.cn, www.google.com*
+hostname = google.cn, g.cn, www.google.cn, www.g.cn, www.google.com*
