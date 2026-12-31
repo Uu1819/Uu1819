@@ -2,10 +2,10 @@
 # AUTHOR: MultiClientProxyCore
 # REPO: https://github.com/Valiumlove/MultiClientProxyCore
 # SITE: https://lanxu-space.pages.dev
-# UPDATED: 2026-12-29 07:19:37
+# UPDATED: 2026-12-31 06:39:44
 # SOURCES: https://github.com/v2fly/domain-list-community https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Tencent.list https://raw.githubusercontent.com/LM-Firefly/Rules/master/Domestic-Services/Tencent.list
 # LICENSE: MIT; CC BY-SA 4.0; 未声明许可证
-# DOMAIN-SUFFIX: 2603
+# DOMAIN-SUFFIX: 2604
 # USER-AGENT: 5
 # IP-CIDR: 24
 
@@ -1909,6 +1909,7 @@ DOMAIN-SUFFIX,tencentmaas.com
 DOMAIN-SUFFIX,tencentmdb.cn
 DOMAIN-SUFFIX,tencentmdb.com
 DOMAIN-SUFFIX,tencentmdb.com.cn
+DOMAIN-SUFFIX,tencentmeeting.cn
 DOMAIN-SUFFIX,tencentmeeting.com
 DOMAIN-SUFFIX,tencentmfa.cn
 DOMAIN-SUFFIX,tencentmfa.com

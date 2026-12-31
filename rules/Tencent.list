@@ -1,8 +1,8 @@
 # NAME: Tencent (merged)
 # SOURCES: Valiumlove/MultiClientProxyCore Tencent.list + NobyDa WeChat.list
 # 由 scripts/merge_tencent.py 在每次同步时自动生成, 请勿手动编辑
-# DOMAIN: 10, DOMAIN-SUFFIX: 2621, DOMAIN-KEYWORD: 233, IP-CIDR: 27, IP-CIDR6: 69, USER-AGENT: 7
-# TOTAL: 2967
+# DOMAIN: 10, DOMAIN-SUFFIX: 2622, DOMAIN-KEYWORD: 233, IP-CIDR: 27, IP-CIDR6: 69, USER-AGENT: 7
+# TOTAL: 2968
 DOMAIN,apd-pcdnwxlogin.teg.tencent-cloud.net
 DOMAIN,btrace.qq.com
 DOMAIN,dldir1.qq.com
@@ -1922,6 +1922,7 @@ DOMAIN-SUFFIX,tencentmaas.com
 DOMAIN-SUFFIX,tencentmdb.cn
 DOMAIN-SUFFIX,tencentmdb.com
 DOMAIN-SUFFIX,tencentmdb.com.cn
+DOMAIN-SUFFIX,tencentmeeting.cn
 DOMAIN-SUFFIX,tencentmeeting.com
 DOMAIN-SUFFIX,tencentmfa.cn
 DOMAIN-SUFFIX,tencentmfa.com
