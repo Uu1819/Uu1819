@@ -250,6 +250,14 @@ else
   fail=1
 fi
 
+# 京东助手脚本: 每小时随上游更新, 套本地补丁 (锚点失效保留旧版并 visibly 失败)
+if python3 scripts/sync_jd_helper.py; then
+  echo "synced: jd_helper"
+else
+  echo "FAILED (kept local copy): jd_helper" >&2
+  fail=1
+fi
+
 # 蛋蛋不语: 上游 2026-12-20 转私库, 本地副本静态保留, 不再同步
 
 exit $fail

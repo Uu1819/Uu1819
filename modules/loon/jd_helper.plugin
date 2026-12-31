@@ -1,0 +1,12 @@
+#!name = 京东助手
+#!desc = 京东App商品详情页注入慢慢买历史价格表+趋势图, 填联盟/京推推参数后另做返利转链通知。先打开慢慢买App逛一下抓CK, 弹「获取CK成功」后再进京东商品页。原模块 githubdulong/Script JD_Helper, 与 Surge 版共用脚本。注: Loon 版无抓取启停参数, 抓完可在插件脚本列表停用「慢慢买CK抓取」, MITM 域名仍在解密列表。
+#!homepage = https://github.com/Uu1819/Uu1819
+#!arguments = JD_UNION_ID:input:"null",JD_POSITION_ID:input:"null",JTT_APPID:input:"null",JTT_APPKEY:input:"null",ENGINE:input:"auto",TIMEOUT:input:"120",DISABLE_NOTICE:input:"true",THEME_TIME:input:"7-19"
+#!arguments-desc = JD_UNION_ID: 京东联盟ID; JD_POSITION_ID: 推广位ID; JTT_APPID: 京推推AppID; JTT_APPKEY: 京推推AppKey; ENGINE: auto/jsc/webview; TIMEOUT: 超时秒; DISABLE_NOTICE: true=启用转链通知 false=仅比价; THEME_TIME: 明亮模式时段如7-19
+
+[Script]
+http-response ^https:\/\/(in|lite-in)\.m\.jd\.com\/product\/.+?\.html script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/jd_helper.js, requires-body=true, tag=京东助手, argument="jd_union_id={JD_UNION_ID}&jd_position_id={JD_POSITION_ID}&jtt_appid={JTT_APPID}&jtt_appkey={JTT_APPKEY}&engine={ENGINE}&timeout={TIMEOUT}&disable_notice={DISABLE_NOTICE}&theme_time={THEME_TIME}"
+http-request ^https?:\/\/apapia-sqk-weblogic\.manmanbuy\.com/baoliao\/center\/menu script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/jd_helper.js, requires-body=true, tag=慢慢买CK抓取, timeout=30
+
+[Mitm]
+hostname = in.m.jd.com, lite-in.m.jd.com, apapia-sqk-weblogic.manmanbuy.com
