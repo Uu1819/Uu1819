@@ -197,13 +197,7 @@ else
 fi
 
 
-# 美团每日领券脚本: 每小时随上游更新
-if python3 scripts/sync_meituan_coupon.py; then
-  echo "synced: meituan coupon"
-else
-  echo "FAILED (kept local copy): meituan coupon" >&2
-  fail=1
-fi
+# 美团每日领券: 上游文件 2026-12-31 已删除 (404), 本地副本静态保留, 不再同步
 
 
 

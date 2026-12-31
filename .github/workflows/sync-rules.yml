@@ -24,6 +24,7 @@ jobs:
         run: bash scripts/sync.sh
 
       - name: Commit and push if changed
+        if: always()
         run: |
           if [ -n "$(git status --porcelain rules modules/paperclip scripts/.paperclip_split_last)" ]; then
             git config user.name "github-actions[bot]"
