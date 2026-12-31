@@ -8,9 +8,7 @@ meta:
   author: Uu1819
   homepage: https://github.com/Uu1819/Uu1819
   icon: cloud.sun.fill
-  category: 面板
-  version: 1.2.0
-  platforms: [ios, macos]
+  version: 1.3.0
 
 permissions:
   fetch:
@@ -51,7 +49,7 @@ rules:
   - DOMAIN-SUFFIX, openstreetmap.org, direct
 
 scripts:
-  - id: weather
+  - id: weather-script
     name: 天气·彩云
     on: panel
     api: reka/1
@@ -111,7 +109,6 @@ scripts:
           title: '➤ ' + city,
           icon: skyIcon(rt.skycon),
           tone: 'accent',
-          chrome: 'minimal',
           layout: 'hero-grid',
           cards: [
             { id: 'temp', label: city + ' ' + skyText(rt.skycon), value: Math.round(rt.temperature) + '°', subtitle: `高 ${Math.round(dt[0].max)}° 低 ${Math.round(dt[0].min)}°`, icon: skyIcon(rt.skycon), tone: 'accent' },
@@ -120,47 +117,17 @@ scripts:
             { id: 'humidity', label: '湿度', value: Math.round(rt.humidity*100) + '%', icon: 'humidity.fill' },
             { id: 'wind', label: '风', value: windDir(rt.wind.direction) + ' ' + windLevel(rt.wind.speed) + '级', icon: 'wind' }
           ],
-          content: `${Math.round(rt.temperature)}° ${skyText(rt.skycon)} 高 ${Math.round(dt[0].max)}° 低 ${Math.round(dt[0].min)}° ${aqiText}`,
-          view: { type: 'vstack', spacing: 8, children: [
-            { type: 'hstack', spacing: 6, children: [ txt('➤ ' + city, 'headline', { color: 'tide', weight: 'semibold' }), { type: 'spacer' }, txt(timeStr, 'caption', { color: 'secondary' }) ] },
-            { type: 'hstack', spacing: 8, children: [
-              txt(Math.round(rt.temperature) + '°', 'hero', { weight: 'bold', monospacedDigits: true }),
-              { type: 'icon', symbol: skyIcon(rt.skycon), size: 36, color: '#8b9cf9' },
-              { type: 'spacer' },
-              { type: 'vstack', spacing: 2, align: 'leading', children: [
-                txt(`${now.getMonth()+1}月${now.getDate()}日 · ${dayNames[now.getDay()]}`, 'caption', { color: 'secondary' }),
-                txt('农历' + lunar, 'caption', { color: '#e11d48' }) ] },
-              { type: 'spacer' },
-              { type: 'vstack', spacing: 2, align: 'trailing', children: [
-                txt(skyText(rt.skycon), 'headline', { weight: 'semibold' }),
-                txt(`高 ${Math.round(dt[0].max)}°  低 ${Math.round(dt[0].min)}°`, 'caption', { color: 'secondary' }) ] }
-            ]},
-            { type: 'hstack', spacing: 6, children: [
-              { type: 'vstack', spacing: 3, align: 'leading', children: [
-                txt(`🌡 体感 ${Math.round(rt.apparent_temperature)}°`, 'caption', { color: '#ea580c' }),
-                txt(`👁 能见度 ${rt.visibility}km`, 'caption', { color: '#4f46e5' }) ] },
-              { type: 'spacer' },
-              { type: 'vstack', spacing: 3, align: 'leading', children: [
-                txt(`💨 ${windDir(rt.wind.direction)} ${windLevel(rt.wind.speed)}级`, 'caption', { color: '#0d9488' }),
-                txt(`🌧 降水 ${rt.precipitation.local.intensity}mm`, 'caption', { color: '#0284c7' }) ] },
-              { type: 'spacer' },
-              { type: 'vstack', spacing: 3, align: 'trailing', children: [
-                txt('✦ ' + aqiText, 'caption', { color: '#059669' }),
-                txt(`💧 湿度 ${Math.round(rt.humidity*100)}%`, 'caption', { color: '#0891b2' }) ] }
-            ]},
-            { type: 'divider' },
-            { type: 'hstack', spacing: 6, children: days.flatMap((d,i) => i ? [{ type: 'spacer' }, d] : [d]) }
-          ]}
+          content: `${Math.round(rt.temperature)}° ${skyText(rt.skycon)} 高 ${Math.round(dt[0].max)}° 低 ${Math.round(dt[0].min)}° ${aqiText}`
         };
       }
 
 panels:
-  - id: weather
+  - id: weather-panel
     title: 天气·彩云
     content: 点击刷新
     icon: cloud.sun.fill
     tone: accent
-    script: weather
+    script: weather-script
     interval: 1800
     enabled: true
 
