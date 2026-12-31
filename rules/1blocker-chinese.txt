@@ -3298,6 +3298,7 @@ $websocket,domain=wap.yushuwu.cloud
 @@||int.mwbbiz.com/static/*/app.js$domain=91porny.com
 @@||int.mwbbiz.com/static/*/videoShow.js$domain=91porny.com
 @@||ipfs-lab.com^$generichide
+@@||iphoned.nl/wp-content/themes/bigspark/scripts/ads-frontend.min.js
 @@||iphonesoft.fr^$generichide
 @@||ipip.net/ping.php?
 @@||ipstatp.com/business_center/dist/img/ad-$domain=tiktok.com
@@ -10630,6 +10631,7 @@ zzzyk.com###Tinfo
 ||1hkhec0jk0.com^
 ||1hmklj60i.com^
 ||1hotu9uyll.com^
+||1i6h3c0gnw.com^
 ||1iuh5l.com^
 ||1iw9r46xh5.com^
 ||1j397opcuw.com^
@@ -13090,6 +13092,7 @@ zzzyk.com###Tinfo
 ||cbjs.baidu.com^
 ||cboufsrelp.com^
 ||cbqh4uqmzm.com^
+||cbrbbe4dv.com^
 ||cbxp9xqbnh.com^
 ||cc.8181zx.com^
 ||cc.xiaodapei.com^
@@ -13738,6 +13741,7 @@ zzzyk.com###Tinfo
 ||dioguitar23.*/images/*.gif
 ||dioimg.net/images/*.gif
 ||diouidlf98.com^
+||directory88.com^
 ||disability29.top^
 ||discuss.com.hk/dfp_forum.php?au=Discuss_Web_
 ||discuss.com.hk/oath/
@@ -15347,6 +15351,7 @@ zzzyk.com###Tinfo
 ||i5rp73ne9h.com^
 ||i6nnwepgm.com^
 ||i7bqmgn87.com^
+||i7ehpuusw.com^
 ||i7kawpnwhb.com^
 ||i7xkqmhjw.com^
 ||i82jic36v.com^
@@ -16337,6 +16342,7 @@ zzzyk.com###Tinfo
 ||lenovo.com.cn/cms/2018-07-20/201807201014498251793.png
 ||lenovo.com.cn/lenovo/bid?clientType=
 ||leotard54.com^
+||leqeitdrii.icu^
 ||letv.com/pzt/hyhmzq/index.shtml
 ||letvdbrwhbnhrs.com^
 ||lezplamgzs.com^
@@ -16742,6 +16748,7 @@ zzzyk.com###Tinfo
 ||mg.xhkvff.cn^
 ||mg0pfou5o.com^
 ||mg21.com/wp-content/uploads/ad/
+||mg2pevzr4.com^
 ||mgfikuktpi.com^
 ||mgky6yjwq.com^
 ||mgpl5pqg29.com^
@@ -17372,6 +17379,7 @@ zzzyk.com###Tinfo
 ||p5si0mu8u7.com^
 ||p5y45sk1v3.com^
 ||p66jed4iv.com^
+||p6cjje4bpy.com^
 ||p6kw8oizo.com^
 ||p6p5ux6ki.com^
 ||p6q6qpze3f.com^
@@ -19793,10 +19801,12 @@ zzzyk.com###Tinfo
 ||x8s007rgs.com^
 ||x8wyxfxul.com^
 ||x94pjnejo.com^
+||x9flmz1gp.com^
 ||x9flqeptn.com^
 ||xajlxv.icu^
 ||xav*.icu/base/js/other.js
 ||xayjbz.com/static/images/apc.
+||xb5lywbfg.com^
 ||xbam7box6.com^
 ||xbiqu5.com/12345678.
 ||xbiquge99.cc/js/dj
@@ -19945,6 +19955,7 @@ zzzyk.com###Tinfo
 ||xjwhtz8.com^
 ||xjwhtz9.com^
 ||xkblzuz.com^
+||xkfrhal.com^
 ||xkp30u4pxh.com^
 ||xktoy8fub.com^
 ||xkum.cn^
