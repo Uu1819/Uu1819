@@ -63,10 +63,12 @@ function bodyFieldNames(body) {
 }
 function activityDiag() {
   const url = String($request.url || "");
-  if (url.indexOf("/web-activity/") < 0) return null;
+  if (!/ximalaya\.com\//.test(url)) return null;
+  const host = url.split("/")[2] || "";
   const path = url.replace(/^https?:\/\/[^/]+/, "").split("?")[0];
   return {
     method: String($request.method || "GET").toUpperCase(),
+    host,
     path,
     bodyFields: bodyFieldNames($request.body),
     bodyFormat: bodyFormat($request.body),
@@ -128,7 +130,8 @@ function diagText(st) {
   const list = Array.isArray(st.activityDiag) ? st.activityDiag : [];
   if (!list.length) return "最近活动接口: 无（进福利中心手动签到/做任务后重抓）";
   return "最近活动接口: " + list.map((x) =>
-    x.method + " " + x.path + " " + (x.bodyFormat || "?") + " body字段[" + (x.bodyFields || []).join(",") + "]"
+    x.method + " " + (x.host || "") + x.path + " " + (x.bodyFormat || "?") + " body字段[" + (x.bodyFields || []).join(",") + "]" +
+    (x.aid ? " aid=" + x.aid : "")
   ).join("；");
 }
 function capture() {
@@ -152,17 +155,28 @@ function capture() {
   const aidVal = extractAid();
   if (aidVal) {
     const u = String($request.url || "");
-    const slot = /signIn/i.test(u) ? "signAid" : (/\/task\//.test(u) ? "taskAid" : "activityAid");
+    const slot = /sign|check-?in/i.test(u) ? "signAid" : (/task/i.test(u) ? "taskAid" : "activityAid");
     if (st[slot] !== aidVal) { st[slot] = aidVal; changed = true; }
   }
   const diag = activityDiag();
   if (diag) {
+    if (aidVal) diag.aid = aidVal;
     const list = Array.isArray(st.activityDiag) ? st.activityDiag : [];
-    const key = diag.method + " " + diag.path + " " + diag.bodyFields.join(",");
-    const next = list.filter((x) => (x.method + " " + x.path + " " + (x.bodyFields || []).join(",")) !== key);
+    const key = diag.method + " " + (diag.host || "") + diag.path + " " + diag.bodyFields.join(",");
+    const next = list.filter((x) => (x.method + " " + (x.host || "") + x.path + " " + (x.bodyFields || []).join(",")) !== key);
     next.unshift(diag);
     st.activityDiag = next.slice(0, 5);
     changed = true;
+  }
+  // 手动签到真实请求模板: 只存本机, 通知只报 host/path/body字段名。
+  // 若 body 含签名/时间戳字段则不回放 (签名可能覆盖时间戳), 仅作诊断。
+  const reqUrl = String($request.url || "");
+  if (/sign|check-?in/i.test(reqUrl) && String($request.method || "").toUpperCase() === "POST") {
+    const fields = bodyFieldNames($request.body);
+    const risky = fields.some((f) => /sign|token|timestamp|nonce|date|time/i.test(f) && f !== "aid");
+    const tpl = { url: reqUrl.split("?")[0], query: (reqUrl.split("?")[1] || ""),
+      body: String($request.body || ""), fields, risky, at: now };
+    if (JSON.stringify(st.signReq || {}) !== JSON.stringify(tpl)) { st.signReq = tpl; changed = true; }
   }
   cookie = cookie.replace(/%26/g, "&");
   const merged = cookie ? mergeCookie(st.cookie, cookie) : (st.cookie || "");
@@ -223,8 +237,21 @@ async function run() {
   lines.push("aid: 签到 " + signAid + (st.signAid || st.activityAid ? "（抓取）" : "（默认）") +
     " 任务 " + taskAid + (st.taskAid || st.activityAid ? "（抓取）" : "（默认）"));
 
-  // 签到
-  const sign = await postJson("https://hybrid.ximalaya.com/web-activity/signIn/v2/signIn?v=new", { aid: signAid });
+  // 签到: 有抓到的真实签到模板且无签名/时间字段时原样回放, 否则构造请求
+  let sign;
+  if (st.signReq && !st.signReq.risky && st.signReq.url) {
+    lines.push("签到接口: 抓取模板 " + st.signReq.url.replace(/^https?:\/\//, "") +
+      " body字段[" + (st.signReq.fields || []).join(",") + "]");
+    const ct = bodyFormat(st.signReq.body) === "form"
+      ? "application/x-www-form-urlencoded" : "application/json";
+    sign = await httpReq("POST",
+      st.signReq.url + (st.signReq.query ? "?" + st.signReq.query : ""),
+      st.signReq.body || undefined, st.signReq.body ? ct : undefined);
+  } else {
+    if (st.signReq && st.signReq.risky) lines.push("签到接口: 已抓到但含签名/时间字段[" +
+      (st.signReq.fields || []).join(",") + "]，不回放，用构造请求");
+    sign = await postJson("https://hybrid.ximalaya.com/web-activity/signIn/v2/signIn?v=new", { aid: signAid });
+  }
   const signMsg = sign.json && (sign.json.msg || (sign.json.data && sign.json.data.msg));
   if (retOf(sign) === 0) lines.push("签到成功" + (signMsg ? "：" + signMsg : ""));
   else if (/已签|already/i.test(String(msgOf(sign)))) lines.push("今日已签到");
