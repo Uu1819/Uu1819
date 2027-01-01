@@ -43,7 +43,7 @@ export default async function (ctx) {
     days.push({ type: 'vstack', spacing: 1, align: 'center', children: [
       txt(i===1?'明天':dayNames[d.getDay()], 'caption', i===1?{weight:'semibold',color:'tide'}:{color:'secondary'}),
       { type: 'icon', symbol: skyIcon(ds[i].value), size: 13, color: '#f59e0b' },
-      txt(`${skyText(ds[i].value)}${Math.round(dt[i].max)}/${Math.round(dt[i].min)}°`, 'micro', { color: 'secondary', monospacedDigits: true })
+      txt(`${Math.round(dt[i].max)}/${Math.round(dt[i].min)}°`, 'micro', { color: 'secondary', monospacedDigits: true })
     ]});
   }
   return {
@@ -66,7 +66,7 @@ export default async function (ctx) {
         { type: 'icon', symbol: skyIcon(rt.skycon), size: 24, color: '#8b9cf9' },
         { type: 'spacer' },
         { type: 'vstack', spacing: 1, align: 'leading', children: [
-          txt(`➤${city} ${now.getMonth()+1}月${now.getDate()}日·${dayNames[now.getDay()]} ${timeStr}`, 'micro', { color: 'secondary' }),
+          txt(`➤${city} ${now.getMonth()+1}/${now.getDate()} ${dayNames[now.getDay()]} ${timeStr}`, 'micro', { color: 'secondary' }),
           txt('农历' + lunar, 'micro', { color: '#e11d48' }) ] },
         { type: 'spacer' },
         { type: 'vstack', spacing: 1, align: 'trailing', children: [
