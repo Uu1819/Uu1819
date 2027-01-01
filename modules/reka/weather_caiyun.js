@@ -92,7 +92,9 @@ export default async function (ctx) {
       { type: 'hstack', spacing: 6, children: [
         txt('➤ ' + city, 'caption', { weight: 'semibold', color: '#2563eb' }),
         { type: 'spacer' },
-        txt(timeStr, 'micro', { color: 'secondary', padding: { trailing: 32 } }) ] },
+        txt(timeStr, 'micro', { color: 'secondary' }),
+        { type: 'spacer' },
+        txt('➤ ' + city, 'caption', { color: '#00000000', padding: { trailing: 32 } }) ] },
       { type: 'hstack', spacing: 6, children: [
         txt(Math.round(rt.temperature) + '°', 'hero', { weight: 'bold', monospacedDigits: true }),
         { type: 'icon', symbol: skyIcon(rt.skycon), size: 30, color: '#8b9cf9' },
