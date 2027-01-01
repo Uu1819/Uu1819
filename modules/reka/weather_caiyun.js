@@ -93,7 +93,8 @@ export default async function (ctx) {
       { type: 'hstack', spacing: 6, children: [
         txt('➤ ' + city, 'micro', { weight: 'semibold', color: '#2563eb' }),
         { type: 'spacer' },
-        txt(timeStr, 'micro', { color: 'secondary' }) ] },
+        txt(timeStr, 'micro', { color: 'secondary' }),
+        { type: 'spacer', minLength: 28 } ] },
       { type: 'hstack', spacing: 6, children: [
         txt(Math.round(rt.temperature) + '°', 'headline', { weight: 'bold', monospacedDigits: true }),
         { type: 'icon', symbol: skyIcon(rt.skycon), size: 20, color: '#8b9cf9' },
