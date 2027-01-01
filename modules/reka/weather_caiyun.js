@@ -66,7 +66,7 @@ export default async function (ctx) {
   const days = [];
   for (let i = 1; i < Math.min(6, dt.length); i++) {
     const d = new Date(dt[i].date);
-    days.push({ type: 'vstack', spacing: 2, align: 'center', children: [
+    days.push({ type: 'vstack', spacing: 3, align: 'center', children: [
       txt(i===1?'明天':dayNames[d.getDay()], 'micro', i===1?{color:'#2563eb'}:{color:'secondary'}),
       { type: 'hstack', spacing: 2, children: [
         { type: 'icon', symbol: skyIcon(ds[i].value), size: 10, color: '#f59e0b' },
@@ -88,39 +88,37 @@ export default async function (ctx) {
       { id: 'wind', label: '风', value: windDir(rt.wind.direction) + ' ' + windLevel(rt.wind.speed) + '级', icon: 'wind' }
     ],
     content: `${Math.round(rt.temperature)}° ${skyText(rt.skycon)} 高 ${Math.round(dt[0].max)}° 低 ${Math.round(dt[0].min)}° ${aqiText}`,
-    view: { type: 'vstack', spacing: 7, children: [
+    view: { type: 'vstack', spacing: 12, children: [
       { type: 'hstack', spacing: 6, children: [
         txt('➤ ' + city, 'micro', { weight: 'semibold', color: '#2563eb' }),
         { type: 'spacer' },
-        txt(timeStr, 'micro', { color: 'secondary' }),
-        { type: 'spacer', minLength: 28 } ] },
+        txt(timeStr, 'micro', { color: 'secondary', padding: { trailing: 32 } }) ] },
       { type: 'hstack', spacing: 6, children: [
         txt(Math.round(rt.temperature) + '°', 'headline', { weight: 'bold', monospacedDigits: true }),
         { type: 'icon', symbol: skyIcon(rt.skycon), size: 20, color: '#8b9cf9' },
         { type: 'spacer' },
-        { type: 'vstack', spacing: 1, align: 'leading', children: [
+        { type: 'vstack', spacing: 2, align: 'leading', children: [
           txt(`${now.getMonth()+1}月${now.getDate()}日 · ${dayNames[now.getDay()]}`, 'micro', { color: 'secondary' }),
           txt('农历' + lunar, 'micro', { color: '#e11d48' }) ] },
         { type: 'spacer' },
-        { type: 'vstack', spacing: 1, align: 'trailing', children: [
+        { type: 'vstack', spacing: 2, align: 'trailing', children: [
           txt(skyText(rt.skycon), 'micro', { weight: 'semibold' }),
           txt(`高 ${Math.round(dt[0].max)}°  低 ${Math.round(dt[0].min)}°`, 'micro', { color: 'secondary' }) ] }
       ]},
       { type: 'hstack', spacing: 6, children: [
-        { type: 'vstack', spacing: 1, align: 'leading', children: [
+        { type: 'vstack', spacing: 2, align: 'leading', children: [
           txt(`🌡 体感 ${Math.round(rt.apparent_temperature)}°`, 'micro', { color: '#ea580c' }),
           txt(`👁 能见度 ${rt.visibility}km`, 'micro', { color: '#4f46e5' }) ] },
         { type: 'spacer' },
-        { type: 'vstack', spacing: 1, align: 'leading', children: [
+        { type: 'vstack', spacing: 2, align: 'leading', children: [
           txt(`💨 ${windDir(rt.wind.direction)} ${windLevel(rt.wind.speed)}级`, 'micro', { color: '#0d9488' }),
           txt(`🌧 降水 ${rt.precipitation.local.intensity}mm`, 'micro', { color: '#0284c7' }) ] },
         { type: 'spacer' },
-        { type: 'vstack', spacing: 1, align: 'trailing', children: [
+        { type: 'vstack', spacing: 2, align: 'trailing', children: [
           txt('✦ ' + aqiText, 'micro', { color: '#059669' }),
           txt(`💧 湿度 ${Math.round(rt.humidity*100)}%`, 'micro', { color: '#0891b2' }) ] }
       ]},
-      { type: 'hstack', spacing: 2, children: days.flatMap((d,i) => i ? [{ type: 'spacer' }, d] : [d]) },
-      { type: 'spacer' }
+      { type: 'hstack', spacing: 2, children: days.flatMap((d,i) => i ? [{ type: 'spacer' }, d] : [d]) } 
     ]}
   };
 }
