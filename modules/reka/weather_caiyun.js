@@ -66,7 +66,7 @@ export default async function (ctx) {
   const days = [];
   for (let i = 1; i < Math.min(6, dt.length); i++) {
     const d = new Date(dt[i].date);
-    days.push({ type: 'vstack', spacing: 2, align: 'center', children: [
+    days.push({ type: 'vstack', spacing: 1, align: 'center', children: [
       txt(i===1?'明天':dayNames[d.getDay()], 'caption', i===1?{weight:'semibold',color:'tide'}:{color:'secondary'}),
       { type: 'hstack', spacing: 3, children: [
         { type: 'icon', symbol: skyIcon(ds[i].value), size: 14, color: '#f59e0b' },
@@ -88,14 +88,14 @@ export default async function (ctx) {
       { id: 'wind', label: '风', value: windDir(rt.wind.direction) + ' ' + windLevel(rt.wind.speed) + '级', icon: 'wind' }
     ],
     content: `${Math.round(rt.temperature)}° ${skyText(rt.skycon)} 高 ${Math.round(dt[0].max)}° 低 ${Math.round(dt[0].min)}° ${aqiText}`,
-    view: { type: 'vstack', spacing: 4, children: [
+    view: { type: 'vstack', spacing: 2, children: [
       { type: 'hstack', spacing: 8, children: [
         txt('➤ ' + city, 'caption', { weight: 'semibold', color: '#2563eb' }),
         { type: 'spacer' },
         txt(timeStr, 'micro', { color: 'secondary' }) ] },
       { type: 'hstack', spacing: 8, children: [
-        txt(Math.round(rt.temperature) + '°', 'headline', { weight: 'bold', monospacedDigits: true }),
-        { type: 'icon', symbol: skyIcon(rt.skycon), size: 24, color: '#8b9cf9' },
+        txt(Math.round(rt.temperature) + '°', 'hero', { weight: 'bold', monospacedDigits: true }),
+        { type: 'icon', symbol: skyIcon(rt.skycon), size: 34, color: '#8b9cf9' },
         { type: 'spacer' },
         { type: 'vstack', spacing: 1, align: 'leading', children: [
           txt(`${now.getMonth()+1}月${now.getDate()}日 · ${dayNames[now.getDay()]}`, 'micro', { color: 'secondary' }),
