@@ -43,7 +43,7 @@ export default async function (ctx) {
     days.push({ type: 'vstack', spacing: 1, align: 'center', children: [
       txt(i===1?'明天':dayNames[d.getDay()], 'caption', i===1?{weight:'semibold',color:'tide'}:{color:'secondary'}),
       { type: 'icon', symbol: skyIcon(ds[i].value), size: 13, color: '#f59e0b' },
-      txt(`${Math.round(dt[i].max)}/${Math.round(dt[i].min)}°`, 'micro', { color: 'secondary', monospacedDigits: true })
+      txt(`${skyText(ds[i].value)}${Math.round(dt[i].max)}/${Math.round(dt[i].min)}°`, 'micro', { color: 'secondary', monospacedDigits: true, lines: 1 })
     ]});
   }
   return {
@@ -87,7 +87,7 @@ export default async function (ctx) {
           txt(`💧 湿度 ${Math.round(rt.humidity*100)}%`, 'caption', { color: '#0891b2' }) ] }
       ]},
       { type: 'divider' },
-      { type: 'hstack', spacing: 6, children: days.flatMap((d,i) => i ? [{ type: 'spacer' }, d] : [d]) }
+      { type: 'hstack', spacing: 2, children: days.flatMap((d,i) => i ? [{ type: 'spacer' }, d] : [d]) }
     ]}
   };
 }
