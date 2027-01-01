@@ -258,14 +258,6 @@ else
   fail=1
 fi
 
-# B站签到脚本: 每小时随上游更新, 套本地补丁 (锚点失效保留旧版并 visibly 失败)
-if python3 scripts/sync_bili.py; then
-  echo "synced: bili"
-else
-  echo "FAILED (kept local copy): bili" >&2
-  fail=1
-fi
-
 # 蛋蛋不语: 上游 2026-12-20 转私库, 本地副本静态保留, 不再同步
 
 # 无忧行签到脚本: 每小时随上游更新
