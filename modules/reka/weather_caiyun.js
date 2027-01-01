@@ -89,6 +89,7 @@ export default async function (ctx) {
     ],
     content: `${Math.round(rt.temperature)}° ${skyText(rt.skycon)} 高 ${Math.round(dt[0].max)}° 低 ${Math.round(dt[0].min)}° ${aqiText}`,
     view: { type: 'vstack', spacing: 7, children: [
+      { type: 'spacer' },
       { type: 'hstack', spacing: 6, children: [
         txt('➤ ' + city, 'micro', { weight: 'semibold', color: '#2563eb' }),
         { type: 'spacer' },
@@ -118,7 +119,8 @@ export default async function (ctx) {
           txt('✦ ' + aqiText, 'micro', { color: '#059669' }),
           txt(`💧 湿度 ${Math.round(rt.humidity*100)}%`, 'micro', { color: '#0891b2' }) ] }
       ]},
-      { type: 'hstack', spacing: 2, children: days.flatMap((d,i) => i ? [{ type: 'spacer' }, d] : [d]) }
+      { type: 'hstack', spacing: 2, children: days.flatMap((d,i) => i ? [{ type: 'spacer' }, d] : [d]) },
+      { type: 'spacer' }
     ]}
   };
 }
