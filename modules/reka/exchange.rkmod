@@ -9,7 +9,7 @@ meta:
   homepage: https://github.com/Uu1819/Uu1819
   icon: yensign.circle.fill
   category: 面板
-  version: 1.0.2
+  version: 1.0.1
   platforms: [ios, macos]
 
 permissions:
@@ -22,7 +22,7 @@ rules:
 
 script-sources:
   exchange:
-    url: https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/reka/exchange.js?v=2
+    url: https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/reka/exchange.js
     interval: 86400
 
 scripts:

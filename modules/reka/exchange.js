@@ -1,5 +1,5 @@
 export default async function (ctx) {
-  const fail = msg => ({ type: 'widget', content: msg, cards: [{ id: 'status', label: '汇率', value: msg, icon: 'exclamationmark.triangle.fill', tone: 'warn' }], children: [{ type: 'text', text: '汇率', style: 'headline', weight: 'bold' }, { type: 'text', text: msg, style: 'body', color: 'secondary' }] });
+  const fail = msg => ({ title: '汇率', icon: 'yensign.circle.fill', content: msg, tone: 'warn', layout: 'list', cards: [{ id: 'status', label: '汇率', value: msg, icon: 'exclamationmark.triangle.fill', tone: 'warn' }] });
   let rates;
   try { const r = await (await reka.fetch('https://open.er-api.com/v6/latest/CNY', { timeout: 10 })).json(); rates = r && r.rates; } catch (e) { return fail('数据获取失败，稍后刷新'); }
   if (!rates) return fail('数据获取失败，稍后刷新');
@@ -19,12 +19,16 @@ export default async function (ctx) {
   const row = it => ({ type: 'hstack', spacing: 6, children: [ txt(it[0] + ' ' + it[1], 'caption', { color: 'secondary' }), { type: 'spacer' }, txt(it[2], 'body', { weight: 'semibold', monospacedDigits: true }) ] });
   const col = arr => ({ type: 'vstack', spacing: 10, children: arr.map(row) });
   return {
-    type: 'widget',
+    title: '汇率',
+    icon: 'yensign.circle.fill',
+    tone: 'accent',
+    chrome: 'minimal',
+    layout: 'grid',
     cards: items.map((it,i) => ({ id: 'c'+i, label: it[1], value: it[2] })),
     content: items.map(it => it[1] + ' ' + it[2]).join(' · '),
-    children: [
+    view: { type: 'vstack', spacing: 10, children: [
       { type: 'hstack', spacing: 6, children: [ txt('汇率', 'headline', { weight: 'bold' }), { type: 'spacer' }, txt(timeStr, 'caption', { color: 'secondary' }) ] },
       { type: 'hstack', spacing: 12, children: [ col(items.slice(0,4)), col(items.slice(4)) ] }
-    ]
+    ]}
   };
 }
