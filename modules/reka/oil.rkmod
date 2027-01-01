@@ -9,7 +9,7 @@ meta:
   homepage: https://github.com/Uu1819/Uu1819
   icon: fuelpump.fill
   category: 面板
-  version: 1.0.10
+  version: 1.0.11
   platforms: [ios, macos]
 
 permissions:
@@ -22,10 +22,10 @@ permissions:
 arguments:
   region:
     type: string
-    default: "福州"
+    default: "四川"
     label: 城市或地区
-    description: 直接填写城市名，如：福州、深圳；也可填"省份-城市"（福建-福州）或省份名（福建）
-    placeholder: 福州
+    description: 直接填写城市名，如：成都、深圳；也可填"省份-城市"（四川-成都）或省份名（四川）
+    placeholder: 四川
   notify:
     type: bool
     default: true
@@ -39,43 +39,24 @@ rules:
 
 script-sources:
   oil:
-    url: https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/reka/oil.js?v=13
+    url: https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/reka/oil.js?v=14
     interval: 86400
 
 scripts:
-  - id: oil-small
-    name: 全国油价（小组件）
+  - id: oil
+    name: 全国油价
     on: panel
     api: reka/1
     enabled: true
     timeout: 30
     source: oil
-    args:
-      layout: small
-  - id: oil-large
-    name: 全国油价（中/大组件）
-    on: panel
-    api: reka/1
-    enabled: true
-    timeout: 30
-    source: oil
-    args:
-      layout: large
 
 panels:
-  - id: oil-small
-    title: 全国油价（小组件）
+  - id: oil
+    title: 全国油价
     content: 点击刷新
     icon: fuelpump.fill
     tone: accent
-    script: oil-small
-    interval: 21600
-    enabled: true
-  - id: oil-large
-    title: 全国油价（中/大组件）
-    content: 点击刷新
-    icon: fuelpump.fill
-    tone: accent
-    script: oil-large
+    script: oil
     interval: 21600
     enabled: true
