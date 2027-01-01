@@ -213,8 +213,9 @@ function authFailNotify(st) {
 }
 // 轻量 cron (每 5 分钟): 凌晨首签 + 到点领宝箱/礼物; 无收获静默
 async function lightMain() {
+  console.log("[哈啰] 轻量心跳 " + new Date().toLocaleString("zh-CN", { hour12: false }));
   const st = load();
-  if (!st.token) return;
+  if (!st.token) { console.log("[哈啰] 轻量跳过: 无 token"); return; }
   const today = ensureDay(st);
   if (st.lockAt && Date.now() - st.lockAt < 15 * 60 * 1000) return; // 全功能运行中, 不并发
   const lines = [];

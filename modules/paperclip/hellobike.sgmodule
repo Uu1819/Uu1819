@@ -6,8 +6,8 @@
 #!arguments-desc=capture: 空=抓取开; #=关抓取与 MITM 解密, 定时签到不受影响
 
 [Script]
-哈啰签到 = type=cron,cronexp="17 9,20 * * *",timeout=900,script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/paperclip/hellobike_checkin.js,argument="mode=full"
-哈啰宝箱礼物 = type=cron,cronexp="0-59/5 * * * *",timeout=120,script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/paperclip/hellobike_checkin.js,argument="mode=light"
+哈啰签到 = type=cron,cronexp="17 9,20 * * *",timeout=900,script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/paperclip/hellobike_checkin.js?mode=full,argument="mode=full"
+哈啰宝箱礼物 = type=cron,cronexp="0,5,10,15,20,25,30,35,40,45,50,55 * * * *",timeout=120,script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/paperclip/hellobike_checkin.js?mode=light,argument="mode=light"
 {{{capture}}}哈啰签到 Cookie = type=http-request,pattern=^https:\/\/api\.hellobike\.com\/api\?,requires-body=true,script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/paperclip/hellobike_checkin.js
 
 [MITM]

@@ -3,8 +3,8 @@
 #!author=yang7758258 + MaYIHEI (移植合并: Uu1819)
 
 [Script]
-cron "17 9,20 * * *" script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/paperclip/hellobike_checkin.js, tag=哈啰签到, timeout=900, argument="mode=full"
-cron "0-59/5 * * * *" script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/paperclip/hellobike_checkin.js, tag=哈啰宝箱礼物, timeout=120, argument="mode=light"
+cron "17 9,20 * * *" script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/paperclip/hellobike_checkin.js?mode=full, tag=哈啰签到, timeout=900, argument="mode=full"
+cron "0,5,10,15,20,25,30,35,40,45,50,55 * * * *" script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/paperclip/hellobike_checkin.js?mode=light, tag=哈啰宝箱礼物, timeout=120, argument="mode=light"
 http-request ^https:\/\/api\.hellobike\.com\/api\? script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/paperclip/hellobike_checkin.js, requires-body=true, tag=哈啰签到 Cookie
 
 [Mitm]
