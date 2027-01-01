@@ -89,12 +89,13 @@ export default async function (ctx) {
     ],
     content: `${Math.round(rt.temperature)}° ${skyText(rt.skycon)} 高 ${Math.round(dt[0].max)}° 低 ${Math.round(dt[0].min)}° ${aqiText}`,
     view: { type: 'vstack', spacing: 6, padding: { h: 14, v: 2 }, children: [
-      { type: 'hstack', spacing: 6, children: [
-        txt('➤ ' + city, 'caption', { weight: 'semibold', color: '#2563eb' }),
-        { type: 'spacer' },
-        txt(timeStr, 'micro', { color: 'secondary' }),
-        { type: 'spacer' },
-        txt('➤ ' + city, 'caption', { color: '#00000000', padding: { trailing: 32 } }) ] },
+      { type: 'hstack', spacing: 0, children: [
+        { type: 'vstack', align: 'leading', frame: { maxWidth: 'infinity' }, children: [
+          txt('➤ ' + city, 'caption', { weight: 'semibold', color: '#2563eb' }) ] },
+        { type: 'vstack', align: 'center', frame: { maxWidth: 'infinity' }, children: [
+          txt(timeStr, 'micro', { color: 'secondary', align: 'center', padding: { leading: 16 } }) ] },
+        { type: 'vstack', align: 'trailing', frame: { maxWidth: 'infinity' }, children: [
+          txt(' ', 'micro', { color: '#00000000' }) ] } ] },
       { type: 'hstack', spacing: 6, children: [
         txt(Math.round(rt.temperature) + '°', 'hero', { weight: 'bold', monospacedDigits: true }),
         { type: 'icon', symbol: skyIcon(rt.skycon), size: 30, color: '#8b9cf9' },
