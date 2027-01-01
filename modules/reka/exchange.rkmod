@@ -22,7 +22,7 @@ rules:
 
 script-sources:
   exchange:
-    url: https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/reka/exchange.js
+    url: https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/reka/exchange.js?v=2
     interval: 86400
 
 scripts:

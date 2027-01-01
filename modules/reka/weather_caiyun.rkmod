@@ -52,7 +52,7 @@ rules:
 
 script-sources:
   weather:
-    url: https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/reka/weather_caiyun.js
+    url: https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/reka/weather_caiyun.js?v=2
     interval: 86400
 
 scripts:
