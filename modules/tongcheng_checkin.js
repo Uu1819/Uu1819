@@ -81,7 +81,7 @@ if (typeof $request !== "undefined" && $request && $request.url) {
       catch (e) { fields = "非JSON body(疑加密)"; }
     }
     $persistentStore.write(JSON.stringify({
-      url: url, method: $request.method || "POST",
+      url: url, method: $request.method || "POST", capturedAt: Date.now(),
       headers: cleanHeaders($request.headers),
       bodyB64: bytes && bytes.length ? bytesToB64(bytes) : ""
     }), KEY_SUBMIT);
@@ -167,7 +167,9 @@ if (typeof $request !== "undefined" && $request && $request.url) {
         return;
       }
       var rawSub0 = $persistentStore.read(KEY_SUBMIT);
-      if (rawSub0) { replaySubmit("优先重放真实签到请求"); return; }
+      var sub0 = null; try { sub0 = JSON.parse(rawSub0); } catch (e) {}
+      // 只优先重放今天抓到的真实请求; 旧的加密 body 多半已过期, 先走明文提交
+      if (sub0 && sub0.capturedAt && new Date(sub0.capturedAt).toDateString() === new Date().toDateString()) { replaySubmit("优先重放今日真实签到请求"); return; }
       post("/index/sign", { type: 1, day: today() }, function (err2, status2, j2) {
         if (!err2 && j2 && j2.code === 2200) verify("签到提交成功，");
         else replaySubmit("签到提交失败(" + (err2 ? String(err2) : describe(j2, status2)) + ")");
