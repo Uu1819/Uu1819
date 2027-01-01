@@ -1,0 +1,10 @@
+#!name = 达美乐分享抽奖
+#!desc = 每天 08:41 自动分享+游戏抽奖优惠券。微信打开达美乐公众号有奖游戏，手动分享/玩一次抓取 openid 与活动 ID；活动换期后手动玩一次重抓。移植自 666fy666/WebMoniter，与 Surge 版共用脚本。
+#!homepage = https://github.com/Uu1819/Uu1819
+
+[Script]
+http-request ^https?:\/\/game\.dominos\.com\.cn\/[^\/]+\/game\/(sharingDone|gameDone) script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/dml_checkin.js, requires-body=true, tag=达美乐抓取
+cron "41 8 * * *" script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/dml_checkin.js, tag=达美乐抽奖, timeout=120
+
+[Mitm]
+hostname = game.dominos.com.cn
