@@ -1,4 +1,4 @@
-schema-version: 1.0.13
+schema-version: 1
 kind: module
 
 meta:
@@ -9,7 +9,7 @@ meta:
   homepage: https://github.com/Uu1819/Uu1819
   icon: chart.line.uptrend.xyaxis
   category: 面板
-  version: 1.0.13
+  version: 1.0.14
   platforms: [ios, macos]
 
 permissions:
@@ -43,7 +43,3 @@ panels:
     script: gold
     interval: 1200
     enabled: true
-    # GUESS TEST undocumented Egern-style size variants
-    sizes: [systemSmall, systemMedium, systemLarge]
-    widgetFamilies: [systemSmall, systemMedium, systemLarge]
-    widgetFamily: [systemSmall, systemMedium, systemLarge]

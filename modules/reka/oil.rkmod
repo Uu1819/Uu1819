@@ -1,4 +1,4 @@
-schema-version: 1.0.12
+schema-version: 1
 kind: module
 
 meta:
@@ -9,7 +9,7 @@ meta:
   homepage: https://github.com/Uu1819/Uu1819
   icon: fuelpump.fill
   category: 面板
-  version: 1.0.12
+  version: 1.0.13
   platforms: [ios, macos]
 
 permissions:
@@ -60,7 +60,3 @@ panels:
     script: oil
     interval: 21600
     enabled: true
-    # GUESS TEST undocumented Egern-style size variants
-    sizes: [systemSmall, systemMedium, systemLarge]
-    widgetFamilies: [systemSmall, systemMedium, systemLarge]
-    widgetFamily: [systemSmall, systemMedium, systemLarge]
