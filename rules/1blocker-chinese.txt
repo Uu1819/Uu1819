@@ -1438,6 +1438,7 @@ $websocket,domain=wap.yushuwu.cloud
 /scr/wtixyd.js
 /scrollgg_index.js
 /sda/*$domain=chineseinla.com
+/sdk/ad/request$domain=oflgrjnqr.cc
 /secretmine_out.js
 /sfsafsadfjbbj-dsafjnb-1321533417.
 /shangvsnhfbrq220923.js
@@ -2090,26 +2091,9 @@ $websocket,domain=wap.yushuwu.cloud
 40407.com##.bg_r
 40407.com##.con_tj
 40407.com,lzep.cn,qudong.com,xitong8.com##.top_banner
-423down.com##.content > a
 423down.com##.content > h3 > a[rel="external nofollow"][target="_blank"]
-423down.com##.content > p[style]
-423down.com##.entry > p > strong
-423down.com##.entry > p[align="center"]:first-child
-423down.com##.entry > p[style$="111"]
-423down.com##.entry > p[style="font-size: 20px;"]
-423down.com##.entry > p[style^="color:red"]
-423down.com##.entry > p[style^="font-size"] > a[href*="/go."]
-423down.com##.entry > strong > p
-423down.com##.menu > .menu-item:nth-child(n+6)
-423down.com##.widget_d_banner
-423down.com##a[href*="/go."] > img
 423down.com##h3 > a[href^="https://mp.weixin.qq.com/s/"][target="_blank"] > span
-423down.com##span > a > b
 423down.com#?#.excerpt > li:has(.info .cat a[rel$="tag"]):contains(产品推荐)
-423down.com#?#.post-related > ul > li:has(> a[href^="http"]:not([href*="423down."]))
-423down.com#?#li:has(> .info > .cat > a[rel="category tag"]:contains(推广))
-423down.com#?#li:has(> .item-thumb > .item-category:contains(推广))
-423down.com#?#li:has(> .pic[href^="http"]:not([href*="423down."]))
 4275.com##div[style="width:580px;margin:0 auto;"]
 42xz.com##.xzbox-lf > ul:not(:last-child)
 42xz.com##[onclick*="godownload"]
@@ -2710,7 +2694,6 @@ $websocket,domain=wap.yushuwu.cloud
 @@||3dpchip.com^$generichide
 @@||3gmfw.cn/js/wap/8.js
 @@||40017.cn/cn/min/???/
-@@||423down.com^$generichide
 @@||4399sj.com^*/adview_pic_
 @@||4gtv.tv/4gtv/Data/GetAD.ashx
 @@||4horlover.com^$generichide
@@ -10505,6 +10488,7 @@ zzzyk.com###Tinfo
 ||13ymospvsp.com^
 ||141h.com/data/attachment/noblock/cf/
 ||148a0hqnen.com^
+||151hu9et2.com^
 ||151xrobgqz.com^
 ||154.7.80.158^
 ||156.233.32.123^$third-party
@@ -11258,6 +11242,7 @@ zzzyk.com###Tinfo
 ||5dmail.net/image/ad_
 ||5dmail.net/js/
 ||5dycay3rr.com^
+||5e0styd60.com^
 ||5e2hf0q3a.com^
 ||5e770lhs7b.com^
 ||5e9rwtjh1s.com^
@@ -12323,6 +12308,7 @@ zzzyk.com###Tinfo
 ||apis301.com^
 ||apk-01.oss-cn-beijing.aliyuncs.com/dp/
 ||apk.tw/static/js/showpic.js
+||apkmotzux.com^
 ||apmcx60sm5.com^
 ||app-g.39.net/NNN/
 ||apparatus49.top^
@@ -13411,6 +13397,7 @@ zzzyk.com###Tinfo
 ||contemplate23.top^
 ||contortionist08.com^
 ||contrive73.top^
+||convenient74.com^
 ||convergent16.top^
 ||coolaler.com/index_ads/
 ||coolpc.com.tw/home/img/right2.html
@@ -13666,6 +13653,7 @@ zzzyk.com###Tinfo
 ||dealmoon.com/hotdeals/hotdeals_scroller.php
 ||dealmoon.com/upload/dealmoon_app.jpg
 ||debugease.com/static/js/show.js
+||defmsixrof.icu^
 ||dehua.ixinfan.com^
 ||dehudoz.com^
 ||deliver.ifeng.com^
@@ -14382,6 +14370,7 @@ zzzyk.com###Tinfo
 ||fly0g99vw.com^
 ||flyzy2005.com/wp-content/*/bandwagonhost-top.
 ||fm086.com/Plugins/search
+||fmcyjkx.com^
 ||fmgmh.com/template/wap/default/js/lunbo.js
 ||fmhua.com/template/*/images/g_js/*.html
 ||fmnmuuo7c.com^
@@ -14486,6 +14475,7 @@ zzzyk.com###Tinfo
 ||fx8rurzhbf.com^
 ||fxjs.2541.com^
 ||fxsc6.net/js/
+||fxuota966.com^
 ||fxxz.com/skin/know/all.js
 ||fy1vifdn5.com^
 ||fyaxqe5gn.com^
@@ -15734,6 +15724,7 @@ zzzyk.com###Tinfo
 ||j6gi9jgjpb.com^
 ||j7kuo30qtn.com^
 ||j7kv55pr70.com^
+||j7yfj0pn6.com^
 ||j85izots6.com^
 ||j8n60aooj.com^
 ||ja*.gamersky.com^
@@ -15877,6 +15868,7 @@ zzzyk.com###Tinfo
 ||jk6wmqcut2.com^
 ||jk8ineoqdj.com^
 ||jke1.jianke.com^
+||jko6qst83.com^
 ||jkpzthxjt.com^
 ||jlmhk.com/images/data/
 ||jlpcn.net/img/300p-
@@ -17112,8 +17104,10 @@ zzzyk.com###Tinfo
 ||nhgbdjs.com^
 ||nhlrzf.icu^
 ||nhnehvef.icu^
+||nhu33dnzd.com^
 ||nhuk707eex.com^
 ||nhwqjyn.icu^
+||nhxtomb39.com^
 ||nie8fe9far.com^
 ||niepo.net/api/arrayid/analytics.
 ||niljvt71w5.com^
@@ -17197,6 +17191,7 @@ zzzyk.com###Tinfo
 ||nyaa.*/static/js/ccheck.js
 ||nychinaren.com/houbei/
 ||nyfmjnegeupjxu.com^
+||nymyxtd.com^
 ||nyv388w6lc.com^
 ||nz04com.com/aabdd/
 ||nzht.cn^
@@ -17387,6 +17382,7 @@ zzzyk.com###Tinfo
 ||p78vz5tcho.com^
 ||p7kgoxrho.com^
 ||p7w3bmhmns.com^
+||p86ynzme7.com^
 ||p8u.hinet.net^
 ||p8v8ww8rs.com^
 ||p99c3kwxg.com^
@@ -17916,6 +17912,7 @@ zzzyk.com###Tinfo
 ||qsne.cn^
 ||qsptv.com/tpl/newstyle/js/extension.js
 ||qt4wieces3.com^
+||qtcqacxq.cc^
 ||qtevriko.com^
 ||qtmojo.com^$third-party
 ||qttroiey.com^
@@ -18448,6 +18445,7 @@ zzzyk.com###Tinfo
 ||slprwfs5k.com^
 ||slz99md2o.com^
 ||sm-cloud.yunsafe.top^
+||smartrecoedge.com^
 ||smashing64.com^
 ||smkqwa.icu^
 ||smqg05dab.com^
@@ -18887,6 +18885,7 @@ zzzyk.com###Tinfo
 ||tkll12181nb.com^
 ||tkpenntaispfdm.com^
 ||tkvfayv59.com^
+||tkwb4poq9.com^
 ||tl86tv.com/52
 ||tl9q49ffi.com^
 ||tlanyan.pp.ua/wp-content/uploads/meomiao.png
@@ -20393,6 +20392,7 @@ zzzyk.com###Tinfo
 ||zgcuq93h5s.com^
 ||zgisp.net^
 ||zgm1.com^
+||zgqqdllqu.cc^
 ||zgqsc3shr.com^
 ||zgttfnkcztzpjc.com^
 ||zgzxm.weathercn.com^

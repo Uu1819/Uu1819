@@ -24,6 +24,8 @@ $third-party,xmlhttprequest,domain=opensubtitles.org
 &event_name=page_view&
 &event_name=view_item_list&
 &ga_blocked=$image
+&gtm=*&cx=
+&gtm=*&gcd=
 &gtm=*&tag_exp=
 &hitType=pageview&
 &http_referer=$script,xmlhttprequest,domain=~biletomat.pl|~facebook.com|~jobscore.com
@@ -6140,8 +6142,8 @@ account.bhvr.com##+js(set, Osano, {})
 account.bhvr.com##+js(set, Osano.cm, {})
 account.bhvr.com##+js(set, Osano.cm.addEventListener, noopFunc)
 account.bhvr.com##+js(set, Osano.cm.removeEventListener, noopFunc)
-accuweather.com,acmemarkets.com,aiskillsnavigator.microsoft.com,boston.com,capezio.com,chime.com,costco.com,crunchyroll.com,deezer.com,delta.com,dnb.co.uk,dnb.com,dollargeneral.com,engadget.com,espn.com,eventbrite.com,filson.com,flyfrontier.com,formula1.com,geizhals.de,gizmodo.com,gladiatorgarageworks.com,harborfreight.com,hopwtr.com,jdsports.com,kkrt.com,lenscrafters.com,livewithkellyandmark.com,madewell.com,mail.yahoo.com,mazdausa.com,michaels.com,milesplit.live,monsterenergy.com,newyorker.com,norton.com,pandora.com,payment.nba.com,porsche.com,qobuz.com,rivals.com,soundcloud.com,spotify.com,subway.com,techcrunch.com,ticketmaster.*,tidal.com,tirerack.com,twitter.com,uber.com,ubereats.com,usaa.com,vimeo.com,visible.com,weather.com,wunderground.com,www.yahoo.com,x.com##+js(set, Navigator.prototype.globalPrivacyControl, false)
-accuweather.com,acmemarkets.com,aiskillsnavigator.microsoft.com,boston.com,capezio.com,chime.com,costco.com,crunchyroll.com,deezer.com,delta.com,dnb.co.uk,dnb.com,dollargeneral.com,engadget.com,espn.com,eventbrite.com,filson.com,flyfrontier.com,formula1.com,geizhals.de,gizmodo.com,gladiatorgarageworks.com,harborfreight.com,hopwtr.com,jdsports.com,kkrt.com,lenscrafters.com,livewithkellyandmark.com,madewell.com,mail.yahoo.com,mazdausa.com,michaels.com,milesplit.live,monsterenergy.com,newyorker.com,norton.com,pandora.com,payment.nba.com,porsche.com,qobuz.com,rivals.com,soundcloud.com,spotify.com,subway.com,techcrunch.com,ticketmaster.*,tidal.com,tirerack.com,twitter.com,uber.com,ubereats.com,usaa.com,vimeo.com,visible.com,weather.com,wunderground.com,www.yahoo.com,x.com##+js(set, navigator.globalPrivacyControl, false)
+accuweather.com,acmemarkets.com,aiskillsnavigator.microsoft.com,boston.com,capezio.com,chime.com,costco.com,crunchyroll.com,deezer.com,delta.com,dnb.co.uk,dnb.com,dollargeneral.com,engadget.com,espn.com,eventbrite.com,filson.com,flyfrontier.com,formula1.com,geizhals.de,gizmodo.com,gladiatorgarageworks.com,harborfreight.com,hopwtr.com,jdsports.com,kkrt.com,kotaku.com,lenscrafters.com,livewithkellyandmark.com,madewell.com,mail.yahoo.com,mazdausa.com,michaels.com,milesplit.live,monsterenergy.com,newyorker.com,norton.com,pandora.com,payment.nba.com,porsche.com,qobuz.com,rivals.com,soundcloud.com,spotify.com,subway.com,techcrunch.com,ticketmaster.*,tidal.com,tirerack.com,twitter.com,uber.com,ubereats.com,usaa.com,vimeo.com,visible.com,weather.com,wunderground.com,www.yahoo.com,x.com##+js(set, Navigator.prototype.globalPrivacyControl, false)
+accuweather.com,acmemarkets.com,aiskillsnavigator.microsoft.com,boston.com,capezio.com,chime.com,costco.com,crunchyroll.com,deezer.com,delta.com,dnb.co.uk,dnb.com,dollargeneral.com,engadget.com,espn.com,eventbrite.com,filson.com,flyfrontier.com,formula1.com,geizhals.de,gizmodo.com,gladiatorgarageworks.com,harborfreight.com,hopwtr.com,jdsports.com,kkrt.com,kotaku.com,lenscrafters.com,livewithkellyandmark.com,madewell.com,mail.yahoo.com,mazdausa.com,michaels.com,milesplit.live,monsterenergy.com,newyorker.com,norton.com,pandora.com,payment.nba.com,porsche.com,qobuz.com,rivals.com,soundcloud.com,spotify.com,subway.com,techcrunch.com,ticketmaster.*,tidal.com,tirerack.com,twitter.com,uber.com,ubereats.com,usaa.com,vimeo.com,visible.com,weather.com,wunderground.com,www.yahoo.com,x.com##+js(set, navigator.globalPrivacyControl, false)
 adhs-zentrum.de##+js(no-xhr-if, method:POST body:/"track"|adblock/)
 advocate-news.com,akronnewsreporter.com,bocopreps.com,bostonherald.com,broomfieldenterprise.com,brushnewstribune.com,buffzone.com,burlington-record.com,canoncitydailyrecord.com,chicagotribune.com,chicoer.com,coloradodaily.com,coloradohometownweekly.com,courant.com,dailybreeze.com,dailybulletin.com,dailycamera.com,dailydemocrat.com,dailyfreeman.com,dailylocal.com,dailynews.com,dailypress.com,dailytribune.com,delcotimes.com,denverpost.com,eastbaytimes.com,eastbaytimes.com,eptrail.com,excelsiorcalifornia.com,fortmorgantimes.com,greeleytribune.com,journal-advocate.com,julesburgadvocate.com,lamarledger.com,lowellsun.com,macombdaily.com,mainlinemedianews.com,marinij.com,mcall.com,mendocinobeacon.com,mercurynews.com,mercurynews.com,montereyherald.com,morningjournal.com,nashobavalleyvoice.com,news-herald.com,nydailynews.com,ocregister.com,oneidadispatch.com,orlandosentinel.com,orovillemr.com,paradisepost.com,pasadenastarnews.com,pilotonline.com,pottsmerc.com,pressandguide.com,pressenterprise.com,presstelegram.com,readingeagle.com,record-bee.com,redbluffdailynews.com,redlandsdailyfacts.com,reporterherald.com,sandiegouniontribune.com,santacruzsentinel.com,saratogian.com,sbsun.com,sentinelandenterprise.com,sgvtribune.com,siliconvalley.com,southplattesentinel.com,sun-sentinel.com,themorningsun.com,thenewsherald.com,theoaklandpress.com,thereporter.com,thereporteronline.com,times-standard.com,timescall.com,timesherald.com,timesheraldonline.com,trentonian.com,troyrecord.com,twincities.com,ukiahdailyjournal.com,voicenews.com,whittierdailynews.com,willitsnews.com##+js(set-session-storage-item, nxt_is_incognito, false)
 aihumanizer.ai,humbot.ai##+js(set-local-storage-item, /__anon_id|browserId/, $remove$)
@@ -15983,6 +15985,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||bin.cartwire.co/js/analytics.js
 ||binarycrest.com^
 ||binarykite.com^
+||binaryshine.com^
 ||bing.com/fd/ls/l?IG=
 ||bing.com/fd/ls/lsp.aspx
 ||bing.com/mouselog
@@ -16548,6 +16551,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||brespark.eccocar.com^
 ||brevnet.eccocar.com^
 ||brewthing.com^
+||brewtropic.com^
 ||brfeneval.eccocar.com^
 ||brfree2move.eccocar.com^
 ||brgoazen.eccocar.com^
@@ -16992,6 +16996,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||camel*/lib/exposure.min.js$redirect=noopjs
 ||camel*/lib/sensorsdata.full.min.js$redirect=sensors-analytics.js
 ||camel.headfarming.com^
+||camelean.com^
 ||camelsfestival.com^
 ||camelspark.com^
 ||camgirls.casa/p.php
@@ -17477,7 +17482,6 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||chartsurfer.de/uscoll.php?
 ||chase.com/apps/services/clientBeacon.html
 ||chat.deepseek.com/api/v0/telemetry
-||chat.deepseek.com/static/fp.min.js
 ||chat.forddirectdealers.com^
 ||chat.groq.com/global_stats
 ||chat.vica.gov.sg/api/v1/unleash/proxy/client/metrics
@@ -19062,6 +19066,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||couponrail.com^
 ||courageousbaby.com^
 ||courrierinternational.com/*.pa.js
+||coursecolors.com^
 ||coursecopy.com^
 ||coursehero.com/v1/data-tracking
 ||coursera.org/*/eventing/
@@ -21171,6 +21176,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||discovertrail.net^$third-party
 ||discovery.evvnt.com/prd/evvnt_discovery_plugin-latest.min.js
 ||discreetfield.com^
+||discreetmath.com^
 ||discreetquarter.com^
 ||discusfishinfo.com^
 ||dispatchunique.com^
@@ -24377,6 +24383,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||foxpush.com^$third-party
 ||foxpush.net^$third-party
 ||foxsports.com.au/akam/
+||foxstacks.net^
 ||foxt.actonservice.com^
 ||foxtinfo.foxt.com^
 ||fp-cdn.azureedge.net^
@@ -24587,6 +24594,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||frogator.com^
 ||froglytics.eventfrog.ch^
 ||fromhttptohttps.atea.fi^
+||fromscratchmag.com^
 ||frontend-logger.flippback.com/api/logging
 ||frontierconsul02.tsunagaru-office.com^
 ||frontiermetal.actonservice.com^
@@ -24676,6 +24684,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||fulmar.net.anwalt.de^
 ||fumblingform.com^
 ||fun-hits.com^$third-party
+||funbabyshower.com^
 ||functionalcrown.com^
 ||functionalfeather.com^
 ||fundguidebook.com^
@@ -25340,6 +25349,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||gkx.gokwik.co/gke/
 ||gkx.gokwik.co/kp/api/v1/fp/
 ||gl5g98t0vfjb.panprices.com^
+||gladiatordab.com^
 ||gladysway.com^
 ||glam.com/cece/agof/
 ||glam.com/ctagsimgcmd.act?
@@ -26485,6 +26495,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||hauzdj.quellogiusto.it^
 ||havasedge.com^$third-party
 ||haveamint.com^$third-party
+||haverooms.com^
 ||haxdym.min-breeder.com^
 ||haymarket.com/injector/deliver/
 ||haymarketstat.de^$third-party
@@ -29116,6 +29127,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||instantfox.co^
 ||instapage.com^$third-party,domain=~pagedemo.co
 ||instapagemetrics.com^$third-party
+||instassociate.com^
 ||instore.biz^$third-party
 ||instreamatic.com^$third-party
 ||instructables.com/counter
@@ -30066,6 +30078,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||keyade.com^$third-party
 ||keyade.ooreka.fr^
 ||keyade.uniqlo.com^
+||keyclubs.com^
 ||keyes.myre.io^
 ||keymetric.net^$third-party
 ||keymono.net^
@@ -42102,6 +42115,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||runconverge.com^$third-party
 ||rup5.destinia.ru^
 ||ruralrobin.com^
+||rushkit.net^
 ||rusticfrench.com^
 ||rusticprice.com^
 ||rutarget.ru^$third-party
@@ -42155,7 +42169,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||rztrkr.com^$third-party
 ||s-adobe.wacoal.jp^
 ||s-adobeanalytics.vice.com^
-||s-cdn.anthropic.com/s.js
+||s-cdn.anthropic.com^
 ||s-microsoft.com/mscc/$~stylesheet
 ||s-omniture.yell.com^
 ||s-onetag.com^
@@ -43844,6 +43858,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||sedotracker.de^$third-party
 ||see.wasteorshare.com^
 ||see.yousoon.com^
+||seecoderun.com^
 ||seedr.ru^*/stats/
 ||seedscissors.com^
 ||seehits.com^$third-party
@@ -44747,6 +44762,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||smarthint.co/track/
 ||smartico.ai^$third-party
 ||smartiwheel.com^
+||smartlifecafe.com^
 ||smartlink-api.amuse.io/api/analytics/
 ||smartlook.com^$third-party
 ||smartmetrics.co.uk^
@@ -48447,6 +48463,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||specialscissors.com^
 ||specialstat.com^$third-party
 ||specialtypin.com^
+||specialyeti.com^
 ||speciesjewelry.com^
 ||spectacularstamp.com^
 ||spectate.com^$third-party
@@ -57670,6 +57687,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||visitping.rossel.be^
 ||visits.lt^$third-party
 ||visitstreamer.com^$third-party
+||visitthefix.com^
 ||visma.e-conomic.dk^
 ||vismaturva.visma.fi^
 ||visor.sberbank.ru^
@@ -57737,6 +57755,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||vkvideo.ru/al_video.php?act=track
 ||vkxyjj.g2a.com^
 ||vl037.net.anwalt.de^
+||vli-platform.github.io/adb-analytics/
 ||vllsuv.skatedeluxe.com^
 ||vlogs.deja.media^
 ||vm.target-video.com^
