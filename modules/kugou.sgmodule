@@ -1,11 +1,13 @@
 #!name=酷狗概念版签到
-#!desc=任务中心全自动: 签到+全任务刷金币+免费领补领, 每天0/8/12/16/20点02分跑 (定时金币/提现窗口)。首次打开酷狗概念版任务中心/赚钱页获取CK。不自动提现 (通知报可提档位); 不含旧版天天领VIP (金币可兑换)。移植自 yang7758258/ohhh_QL-Script 明文版, 替换旧混淆版。
+#!desc=任务中心全自动: 签到+全任务刷金币+免费领补领+自动提现, 每天0/8/12/16/20点02分跑, 整点前2分钟提现巡检抢库存。首次打开任务中心抓CK; App内手动提现一次抓openid后自动提现 (优先10000金币档)。参数 withdraw=0关提现/dry=1只报不提/prefer=档位。不含旧版天天领VIP (金币可兑换)。移植自 yang7758258 明文版全功能。
 #!author=yang7758258/Mist (移植: Uu1819)
 #!category=酷狗概念版
 
 [Script]
 酷狗任务中心 = type=cron,cronexp="2 0,8,12,16,20 * * *",timeout=600,script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/kugou_checkin.js
+酷狗提现巡检 = type=cron,cronexp="58 23,7,11,15,19 * * *",timeout=300,argument=onlyWithdraw=1,script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/kugou_checkin.js
 酷狗抓CK = type=http-request,pattern=https://(gateway|gatewayretry|gateway3)\.kugou\.com/yutc/youth/.*,requires-body=0,script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/kugou_checkin.js
+酷狗抓openid = type=http-request,pattern=https://(gateway|gatewayretry|gateway3)\.kugou\.com/yutc/youth/v1/withdraw/apply,requires-body=1,script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/kugou_checkin.js
 
 [MITM]
 hostname = %APPEND% gateway.kugou.com, gatewayretry.kugou.com, gateway3.kugou.com
