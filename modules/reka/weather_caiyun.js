@@ -69,7 +69,7 @@ export default async function (ctx) {
     days.push({ type: 'vstack', spacing: 2, align: 'center', children: [
       txt(i===1?'明天':dayNames[d.getDay()], 'micro', i===1?{color:'#2563eb',weight:'semibold'}:{color:'secondary'}),
       { type: 'hstack', spacing: 3, children: [
-        { type: 'icon', symbol: skyIcon(ds[i].value), size: 16, color: '#f59e0b' },
+        { type: 'icon', symbol: skyIcon(ds[i].value), size: 14, color: '#f59e0b' },
         txt(skyText(ds[i].value), 'micro', { color: 'secondary', lines: 1 }) ] },
       txt(`${Math.round(dt[i].max)}° ${Math.round(dt[i].min)}°`, 'micro', { lines: 1 })
     ]});
@@ -88,7 +88,7 @@ export default async function (ctx) {
       { id: 'wind', label: '风', value: windDir(rt.wind.direction) + ' ' + windLevel(rt.wind.speed) + '级', icon: 'wind' }
     ],
     content: `${Math.round(rt.temperature)}° ${skyText(rt.skycon)} 高 ${Math.round(dt[0].max)}° 低 ${Math.round(dt[0].min)}° ${aqiText}`,
-    view: { type: 'vstack', spacing: 8, padding: { h: 14, v: 2 }, children: [
+    view: { type: 'vstack', spacing: 6, padding: { h: 14, v: 2 }, children: [
       { type: 'hstack', spacing: 6, children: [
         txt('➤ ' + city, 'caption', { weight: 'semibold', color: '#2563eb' }),
         { type: 'spacer' },
