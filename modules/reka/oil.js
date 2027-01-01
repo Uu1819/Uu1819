@@ -2,6 +2,7 @@
 // 全国油价 Reka 面板 (数据源 m.qiyoujiage.com + 东方财富/金联创预测, 原 IBL3ND/module Oil_Widget Egern 版移植)
 export default async function (ctx) {
   const args = ctx.args || {};
+  const large = args.layout === 'large';
   const REGION_MAP = {
     '北京': 'beijing',
     '上海': 'shanghai',
@@ -558,7 +559,25 @@ export default async function (ctx) {
     layout: 'grid',
     cards: rows.map((r, i) => ({ id: 'c' + i, label: r.label, value: r.price.toFixed(2) })),
     content: rows.map(r => r.label + ' ' + r.price.toFixed(2)).join(' · ') + ' 元/升',
-    view: { type: 'vstack', spacing: 12, padding: { v: 12, h: 14 }, children: [
+    view: large ? { type: 'vstack', spacing: 8, children: [
+      { type: 'hstack', spacing: 6, children: [
+        { type: 'icon', symbol: 'fuelpump.fill', size: 14, color: '#FF9F0A' },
+        txt((regionName ? regionName + '实时油价' : '实时油价'), 'caption', { weight: 'semibold', color: 'secondary' }),
+        { type: 'spacer' },
+        txt(timeStr, 'micro', { color: 'secondary' }) ] },
+      { type: 'grid', columns: 4, spacing: 6, children: rows.map(r => ({ type: 'vstack', spacing: 4, align: 'center', padding: { v: 8, h: 4 }, background: 'well', cornerRadius: 12, children: [
+        txt(r.label, 'micro', { weight: 'bold', color: r.color, align: 'center' }),
+        txt(r.price.toFixed(2), 'headline', { weight: 'semibold', monospacedDigits: true, align: 'center' }) ] })) },
+      { type: 'hstack', spacing: 6, children: [
+        txt('下轮预测', 'micro', { color: 'secondary' }),
+        txt(forecastText, 'micro', { weight: 'bold', color: forecastColor }),
+        { type: 'spacer' },
+        ...(adjText ? [txt(adjText, 'micro', { color: 'secondary' })] : []) ] },
+      { type: 'hstack', spacing: 6, children: [
+        txt(fillText, 'micro', { color: 'secondary' }),
+        { type: 'spacer' },
+        txt('元/升', 'micro', { color: 'secondary' }) ] }
+    ]} : { type: 'vstack', spacing: 12, padding: { v: 12, h: 14 }, children: [
       { type: 'hstack', spacing: 6, align: 'center', children: [
         { type: 'icon', symbol: 'fuelpump.fill', size: 22, color: '#FF9F0A' },
         txt(titleText, 'headline', { weight: 'bold', lines: 1 }),

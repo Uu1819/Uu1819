@@ -1,6 +1,7 @@
 // 今日黄金 Reka 面板 (东方财富数据源, 同 Egern 版 modules/egern/gold.js)
 // 国际黄金/白银 (122.XAU/XAG, 美元/盎司换算人民币/克), 上海黄金/白银 (118.AU9999/AG9999, 元/克)
 export default async function (ctx) {
+  const large = ctx && ctx.args && ctx.args.layout === 'large';
   const fail = msg => ({ title: '今日黄金', icon: 'chart.line.uptrend.xyaxis', content: msg, tone: 'warn', layout: 'list', cards: [{ id: 'status', label: '今日黄金', value: msg, icon: 'exclamationmark.triangle.fill', tone: 'warn' }] });
   const kline = async (secid, lmt) => {
     const url = `https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=${secid}&klt=101&fqt=0&lmt=${lmt}&end=20500101&fields1=f1,f2&fields2=f51,f52,f53,f54,f55`;
@@ -36,7 +37,7 @@ export default async function (ctx) {
   if (au.length) rows.push(['上海黄金', last(au).close, (last(au).close - prev(au).close) / prev(au).close * 100]);
   if (ag.length) rows.push(['上海白银', last(ag).close / 1000, (last(ag).close - prev(ag).close) / prev(ag).close * 100]);
   const row = r => ({ type: 'hstack', spacing: 6, children: [
-    txt(r[0], 'body', { lines: 1 }), { type: 'spacer' },
+    txt(r[0], large ? 'caption' : 'body', large ? { color: 'secondary' } : { lines: 1 }), { type: 'spacer' },
     txt('¥' + r[1].toFixed(2), 'body', { weight: 'semibold', monospacedDigits: true, lines: 1 }),
     txt((r[2] >= 0 ? '+' : '') + r[2].toFixed(2) + '%', 'caption', { color: chgColor(r[2]), monospacedDigits: true, lines: 1 }) ] });
   const now = new Date();
@@ -50,7 +51,16 @@ export default async function (ctx) {
     cards: [{ id: 'xau', label: '国际黄金', value: '¥' + goldCny.toFixed(2) + '/克' }]
       .concat(rows.map((r, i) => ({ id: 'c' + i, label: r[0], value: '¥' + r[1].toFixed(2) }))),
     content: '国际黄金 ¥' + goldCny.toFixed(2) + '/克 ' + pct(goldCny, goldPrev),
-    view: { type: 'vstack', spacing: 10, padding: { v: 12, h: 14 }, children: [
+    view: large ? { type: 'vstack', spacing: 8, children: [
+      { type: 'hstack', spacing: 6, children: [ txt('国际黄金', 'caption', { color: 'secondary' }), { type: 'spacer' }, txt(last(xau).date + ' ' + timeStr, 'micro', { color: 'secondary' }) ] },
+      { type: 'hstack', spacing: 6, align: 'bottom', children: [
+        txt('¥' + goldCny.toFixed(2), 'hero', { weight: 'bold', monospacedDigits: true }),
+        txt('/克', 'caption', { color: 'secondary' }),
+        txt(pct(goldCny, goldPrev), 'body', { weight: 'semibold', color: chgColor(goldCny - goldPrev), monospacedDigits: true }) ] },
+      txt(`近30日均价 ¥${avg30.toFixed(2)}/克 · 汇率 ${rate.toFixed(4)}`, 'micro', { color: 'secondary' }),
+      { type: 'divider' },
+      ...rows.map(row)
+    ]} : { type: 'vstack', spacing: 10, padding: { v: 12, h: 14 }, children: [
       { type: 'hstack', spacing: 6, children: [ txt('国际黄金', 'body', { color: 'secondary', lines: 1 }), { type: 'spacer' }, txt(last(xau).date, 'caption', { color: 'secondary', lines: 1 }) ] },
       { type: 'hstack', spacing: 8, align: 'center', children: [
         txt('¥' + goldCny.toFixed(2), 'title', { weight: 'bold', monospacedDigits: true, lines: 1 }),

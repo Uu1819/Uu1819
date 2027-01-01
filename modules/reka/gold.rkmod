@@ -9,7 +9,7 @@ meta:
   homepage: https://github.com/Uu1819/Uu1819
   icon: chart.line.uptrend.xyaxis
   category: 面板
-  version: 1.0.2
+  version: 1.0.3
   platforms: [ios, macos]
 
 permissions:
@@ -22,7 +22,7 @@ rules:
 
 script-sources:
   gold:
-    url: https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/reka/gold.js?v=3
+    url: https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/reka/gold.js?v=4
     interval: 86400
 
 scripts:
@@ -34,12 +34,30 @@ scripts:
     timeout: 20
     source: gold
 
+  - id: gold-large
+    name: 今日黄金（中/大组件）
+    on: panel
+    api: reka/1
+    enabled: true
+    timeout: 20
+    source: gold
+    args:
+      layout: large
+
 panels:
   - id: gold
-    title: 今日黄金
+    title: 今日黄金（小组件）
     content: 点击刷新
     icon: chart.line.uptrend.xyaxis
     tone: accent
     script: gold
+    interval: 1200
+    enabled: true
+  - id: gold-large
+    title: 今日黄金（中/大组件）
+    content: 点击刷新
+    icon: chart.line.uptrend.xyaxis
+    tone: accent
+    script: gold-large
     interval: 1200
     enabled: true
