@@ -559,11 +559,11 @@ export default async function (ctx) {
     cards: rows.map((r, i) => ({ id: 'c' + i, label: r.label, value: r.price.toFixed(2) })),
     content: rows.map(r => r.label + ' ' + r.price.toFixed(2)).join(' · ') + ' 元/升',
     view: { type: 'vstack', spacing: 10, padding: { v: 8, h: 8 }, children: [
-      { type: 'hstack', spacing: 6, align: 'center', children: [
-        { type: 'icon', symbol: 'fuelpump.fill', size: 22, color: '#FF9F0A' },
-        txt(titleText, 'headline', { weight: 'bold', lines: 1 }),
+      { type: 'hstack', spacing: 4, align: 'center', children: [
+        { type: 'icon', symbol: 'fuelpump.fill', size: 18, color: '#FF9F0A' },
+        txt(titleText, 'body', { weight: 'bold', lines: 1 }),
         { type: 'spacer' },
-        txt('↻ ' + timeStr, 'body', { color: 'secondary', lines: 1, padding: { trailing: 28 } }) ] },
+        txt('↻ ' + timeStr, 'micro', { color: 'secondary', lines: 1, padding: { trailing: 24 } }) ] },
       { type: 'grid', columns: 2, spacing: 10, children: rows.map(card) }
     ]}
   };
