@@ -67,9 +67,9 @@ export default async function (ctx) {
   for (let i = 1; i < Math.min(6, dt.length); i++) {
     const d = new Date(dt[i].date);
     days.push({ type: 'vstack', spacing: 1, align: 'center', children: [
-      txt(i===1?'明天':dayNames[d.getDay()], 'micro', i===1?{weight:'semibold',color:'#2563eb'}:{color:'secondary'}),
-      { type: 'hstack', spacing: 3, children: [
-        { type: 'icon', symbol: skyIcon(ds[i].value), size: 13, color: '#f59e0b' },
+      txt(i===1?'明天':dayNames[d.getDay()], 'micro', i===1?{color:'#2563eb'}:{color:'secondary'}),
+      { type: 'hstack', spacing: 2, children: [
+        { type: 'icon', symbol: skyIcon(ds[i].value), size: 10, color: '#f59e0b' },
         txt(skyText(ds[i].value), 'micro', { color: 'secondary', lines: 1 }) ] },
       txt(`${Math.round(dt[i].max)}° ${Math.round(dt[i].min)}°`, 'micro', { lines: 1 })
     ]});
