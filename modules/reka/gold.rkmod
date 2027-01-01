@@ -1,0 +1,45 @@
+schema-version: 1
+kind: module
+
+meta:
+  id: uu1819.gold
+  name: 今日黄金
+  description: 国际黄金/白银、上海金银价格面板 (东方财富数据源)
+  author: Uu1819
+  homepage: https://github.com/Uu1819/Uu1819
+  icon: chart.line.uptrend.xyaxis
+  category: 面板
+  version: 1.0.0
+  platforms: [ios, macos]
+
+permissions:
+  fetch:
+    - "*.eastmoney.com"
+  notify: false
+
+rules:
+  - DOMAIN-SUFFIX, eastmoney.com, direct
+
+script-sources:
+  gold:
+    url: https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/reka/gold.js
+    interval: 86400
+
+scripts:
+  - id: gold
+    name: 今日黄金
+    on: panel
+    api: reka/1
+    enabled: true
+    timeout: 20
+    source: gold
+
+panels:
+  - id: gold
+    title: 今日黄金
+    content: 点击刷新
+    icon: chart.line.uptrend.xyaxis
+    tone: accent
+    script: gold
+    interval: 1200
+    enabled: true

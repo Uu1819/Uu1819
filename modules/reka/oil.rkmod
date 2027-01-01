@@ -1,0 +1,62 @@
+schema-version: 1
+kind: module
+
+meta:
+  id: uu1819.oil
+  name: 全国油价
+  description: 92/95/98号汽油与柴油价格、下轮调价预测面板 (原 IBL3ND Oil_Widget)
+  author: Uu1819
+  homepage: https://github.com/Uu1819/Uu1819
+  icon: fuelpump.fill
+  category: 面板
+  version: 1.0.0
+  platforms: [ios, macos]
+
+permissions:
+  fetch:
+    - "*.qiyoujiage.com"
+    - "*.eastmoney.com"
+    - "*.315i.com"
+  notify: true
+
+arguments:
+  region:
+    type: string
+    default: "四川"
+    label: 城市或地区
+    description: 直接填写城市名，如：成都、深圳；也可填"省份-城市"（四川-成都）或省份名（四川）
+    placeholder: 四川
+  notify:
+    type: bool
+    default: true
+    label: 调价通知
+    description: 距调价3天内且预测涨跌时推送通知，同一轮同一预测只发一次
+
+rules:
+  - DOMAIN-SUFFIX, qiyoujiage.com, direct
+  - DOMAIN-SUFFIX, eastmoney.com, direct
+  - DOMAIN-SUFFIX, 315i.com, direct
+
+script-sources:
+  oil:
+    url: https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/reka/oil.js
+    interval: 86400
+
+scripts:
+  - id: oil
+    name: 全国油价
+    on: panel
+    api: reka/1
+    enabled: true
+    timeout: 30
+    source: oil
+
+panels:
+  - id: oil
+    title: 全国油价
+    content: 点击刷新
+    icon: fuelpump.fill
+    tone: accent
+    script: oil
+    interval: 21600
+    enabled: true
