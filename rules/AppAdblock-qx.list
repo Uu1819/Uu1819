@@ -1,6 +1,6 @@
 # NAME: App Adblock (Quantumult X)
 # 由 scripts/convert_app_adblock_qx.py 从 AppAdblock.list 自动生成, 请勿手动编辑
-# TOTAL: 1388
+# TOTAL: 1398
 host, 1194c00001-0.m.ctrmi.cn, reject
 host, 180.76.76.200, reject
 host, 39d83s.com, reject
@@ -643,6 +643,12 @@ host-suffix, api.waptest.taobao.com, reject
 host-suffix, api.wxcjgg.cn, reject
 host-suffix, apisix-test.iqiyi.com, reject
 host-suffix, apiv4-iyes.youku.com, reject
+host-suffix, apm-ap.yun.hihonor.com, reject
+host-suffix, apm-eu.yun.hihonor.com, reject
+host-suffix, apm-fr.yun.hihonor.com, reject
+host-suffix, apm-ru.yun.hihonor.com, reject
+host-suffix, apm-sg.yun.hihonor.com, reject
+host-suffix, apm.yun.hihonor.com, reject
 host-suffix, app-preload.iqiyi.com, reject
 host-suffix, app.360.cn, reject
 host-suffix, app.greengurad.sec.miui.com, reject
@@ -845,6 +851,7 @@ host-suffix, global-ad-intl-pri-alisgp.alb.xiaomi.com, reject
 host-suffix, global-ad-pri-alisgp.alb.xiaomi.com, reject
 host-suffix, global-api.grow.360.cn, reject
 host-suffix, globalvideo.cdn.pandora.intl.xiaomi.com, reject
+host-suffix, grayr.abx.ipd.hihonor.com, reject
 host-suffix, gtglobal.intl.miui.com, reject
 host-suffix, gu.qlogo.cn, reject
 host-suffix, guang.lesports.com, reject
@@ -1015,6 +1022,7 @@ host-suffix, multi-az-ad.kuaishou.com, reject
 host-suffix, mus-nettech.youku.com, reject
 host-suffix, muses-ugc.iqiyi.com, reject
 host-suffix, muxq8.cn, reject
+host-suffix, nebula-collector.huawei.com, reject
 host-suffix, neptune-platform.zijieapi.com, reject
 host-suffix, nginx.34.sec.miui.com, reject
 host-suffix, notify.oupeng.com, reject
@@ -1097,6 +1105,7 @@ host-suffix, resolver.msg.xiaomi.net, reject
 host-suffix, revjet.com, reject
 host-suffix, rhdc-acs.youku.com, reject
 host-suffix, richmob.cn, reject
+host-suffix, rnd-cbgpas01.huawei.com, reject
 host-suffix, router.gwdang.com, reject
 host-suffix, rtlog.zijieapi.com, reject
 host-suffix, rus.miui.com, reject
@@ -1239,6 +1248,7 @@ host-suffix, tuiguang.178.com, reject
 host-suffix, tw13b093.sandai.net, reject
 host-suffix, u3.ucweb.com, reject
 host-suffix, uba.cmft.com.cn, reject
+host-suffix, uc-track-ru.oneplus.com, reject
 host-suffix, uczzd.cn, reject
 host-suffix, ud.click.taobao.com, reject
 host-suffix, udpolimeok.baidu.com, reject
