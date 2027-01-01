@@ -9,7 +9,7 @@ meta:
   homepage: https://github.com/Uu1819/Uu1819
   icon: fuelpump.fill
   category: 面板
-  version: 1.0.6
+  version: 1.0.7
   platforms: [ios, macos]
 
 permissions:
@@ -22,10 +22,10 @@ permissions:
 arguments:
   region:
     type: string
-    default: "福州"
+    default: "四川"
     label: 城市或地区
     description: 直接填写城市名，如：成都、深圳；也可填"省份-城市"（四川-成都）或省份名（四川）
-    placeholder: 福州
+    placeholder: 四川
   notify:
     type: bool
     default: true
@@ -39,7 +39,7 @@ rules:
 
 script-sources:
   oil:
-    url: https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/reka/oil.js?v=7
+    url: https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/reka/oil.js?v=8
     interval: 86400
 
 scripts:
