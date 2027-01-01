@@ -38,23 +38,41 @@ function plain(s) { return String(s == null ? "" : s).replace(/<[^>]+>/g, ""); }
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // ---- 抓取 ----
+// 字段级合并: 不同域名/请求携带的 Cookie 子集不同 (egid 可能只在部分请求里),
+// 整串评分会让缺 egid 的高分串挡住后来带 egid 的串 (2027-01-01 抓鸭子
+// result=50 实测)。改为逐字段合并, 新值覆盖旧值, egid/api_st 只进不出。
+function cookieMap(c) {
+  const m = {};
+  for (const part of String(c || "").split(";")) {
+    const i = part.indexOf("=");
+    if (i <= 0) continue;
+    const k = part.slice(0, i).trim(), v = part.slice(i + 1).trim();
+    if (k && v) m[k] = v;
+  }
+  return m;
+}
 if (typeof $request !== "undefined" && $request && $request.headers) {
   const cookie = hdr($request.headers, "cookie");
-  const hasApiSt = /(?:^|;\s*)kuaishou\.api_st=/.test(cookie);
-  const hasWebSt = /(?:^|;\s*)kuaishou\.web\.api_st=/.test(cookie);
-  const hasEgid = /(?:^|;\s*)egid=/.test(cookie);
-  const score = (hasApiSt ? 2 : 0) + (hasEgid ? 1 : 0);
+  const incoming = cookieMap(cookie);
   const st = load();
-  if (cookie && (hasApiSt || hasWebSt || (hasEgid && /(?:^|;\s*)userId=/.test(cookie)))) {
-    if (st.cookie !== cookie && score >= (st.score || 0)) {
-      save({ cookie, score, capturedAt: Date.now(), diagAt: st.diagAt || 0 });
-      notify("CK 已获取", (hasApiSt ? "含 api_st" : "网页版 web.api_st") + (hasEgid ? " + egid，写接口免签可用" : "，缺 egid，签到可能被签名拦"));
+  const merged = Object.assign({}, cookieMap(st.cookie || ""), incoming);
+  const hasApiSt = !!merged["kuaishou.api_st"];
+  const hasWebSt = !!merged["kuaishou.web.api_st"];
+  const hasEgid = !!merged.egid;
+  const usable = hasApiSt || hasWebSt || (hasEgid && merged.userId);
+  if (cookie && usable) {
+    const mergedStr = Object.keys(merged).map((k) => k + "=" + merged[k]).join("; ");
+    if (mergedStr !== st.cookie) {
+      const gainedEgid = hasEgid && !cookieMap(st.cookie || "").egid;
+      save({ cookie: mergedStr, score: (hasApiSt ? 2 : 0) + (hasEgid ? 1 : 0), capturedAt: Date.now(), diagAt: st.diagAt || 0 });
+      if (!st.cookie || gainedEgid) {
+        notify("CK 已获取", (hasApiSt ? "含 api_st" : "网页版 web.api_st") + (hasEgid ? " + egid，写接口免签可用" : "，缺 egid，进赚钱页/抓鸭子页再停留抓一次"));
+      }
     }
-  } else if (/nebula\.kuaishou\.com|encourage\.kuaishou\.com/.test($request.url || "")) {
-    // 诊断: 看到赚钱页请求但 Cookie 不合用, 10 分钟最多提示一次 (只报字段名)
+  } else if (/nebula\.kuaishou\.com|encourage\.kuaishou\.com|ppg\.viviv\.com/.test($request.url || "")) {
     const now = Date.now();
     if (!st.cookie && now - (st.diagAt || 0) > 600000) {
-      const names = cookie ? cookie.split(";").map((x) => x.split("=")[0].trim()).filter(Boolean).slice(0, 12).join(",") : "无 Cookie 头";
+      const names = Object.keys(incoming).slice(0, 12).join(",") || "无 Cookie 头";
       save(Object.assign({}, st, { diagAt: now }));
       notify("已看到赚钱页请求但没抓到 CK", "字段: " + names + "\n在赚钱页停留/下拉刷新再试");
     }
@@ -74,7 +92,7 @@ function call(cookie, path, o) {
     const q = Object.keys(o.params).map((k) => encodeURIComponent(k) + "=" + encodeURIComponent(o.params[k])).join("&");
     if (q) url += "?" + q;
   }
-  const headers = { Cookie: cookie, "User-Agent": o.ua || KS_UA, Referer: o.referer || HOST + "/nebula/task/cash?layoutType=4" };
+  const headers = { Cookie: cookie, "User-Agent": o.ua || KS_UA, Accept: "application/json", Referer: o.referer || HOST + "/nebula/task/cash?layoutType=4" };
   if (o.origin) headers.Origin = o.origin;
   const method = o.method || "GET";
   const opt = { url, method, headers };
@@ -197,7 +215,7 @@ async function main() {
         lines.push("抓鸭子今日次数已用完 (" + (d.playTimes || 0) + "/" + (d.totalFreeTimes || 3) + ") 鸭鸭币 " + (d.gameCoinsAmount || 0));
       } else {
         let okRounds = 0;
-        const gameOpt = { host: HOST_GAME, origin: HOST_GAME, referer: HOST_GAME + "/" };
+        const gameOpt = { host: HOST_GAME, origin: HOST_GAME, referer: HOST_GAME + "/", ua: "Mozilla/5.0 (iPad; CPU OS 16_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 ksNebula/14.10.30.4489" };
         for (let i = 0; i < free; i++) {
           const init = await call(cookie, "/rest/activity/game/common/catch-duck/v2/init", Object.assign({}, gameOpt, {
             method: "POST",
