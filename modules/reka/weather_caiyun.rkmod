@@ -9,7 +9,7 @@ meta:
   homepage: https://github.com/Uu1819/Uu1819
   icon: cloud.sun.fill
   category: 面板
-  version: 1.2.24
+  version: 1.2.25
   platforms: [ios, macos]
 
 permissions:
@@ -52,7 +52,7 @@ rules:
 
 script-sources:
   weather:
-    url: https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/reka/weather_caiyun.js?v=24
+    url: https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/reka/weather_caiyun.js?v=25
     interval: 86400
 
 scripts:

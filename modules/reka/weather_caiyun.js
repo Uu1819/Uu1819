@@ -93,7 +93,7 @@ export default async function (ctx) {
         { type: 'vstack', align: 'leading', frame: { maxWidth: 'infinity' }, children: [
           txt('➤ ' + city, 'caption', { weight: 'semibold', color: '#2563eb' }) ] },
         { type: 'vstack', align: 'center', frame: { maxWidth: 'infinity' }, children: [
-          txt(timeStr, 'micro', { color: 'secondary', align: 'center', padding: { leading: 16 } }) ] },
+          txt(timeStr, 'micro', { color: 'secondary', align: 'center', padding: { leading: 24 } }) ] },
         { type: 'vstack', align: 'trailing', frame: { maxWidth: 'infinity' }, children: [
           txt(' ', 'micro', { color: '#00000000' }) ] } ] },
       { type: 'hstack', spacing: 6, children: [
