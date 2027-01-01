@@ -1,0 +1,87 @@
+schema-version: 1
+kind: module
+
+meta:
+  id: uu1819.bili
+  name: B站签到
+  description: B站每日直播签到与任务，每天 08:00 自动执行；扫码登录或参数填 Cookie
+  author: Uu1819
+  homepage: https://github.com/Uu1819/Uu1819
+  icon: play.tv.fill
+  category: 签到
+  version: 1.0.0
+  platforms: [ios, macos]
+
+permissions:
+  fetch:
+    - "*.bilibili.com"
+  notify: true
+
+arguments:
+  share:
+    type: bool
+    default: true
+    label: 自动分享视频
+    description: 每日任务未完成时自动分享 1 次热门视频
+  coin:
+    type: number
+    default: 0
+    min: 0
+    max: 2
+    step: 1
+    label: 自动投币数量
+    description: 每天投币数（0/1/2，默认 0 不投币）
+  cookie:
+    type: secret
+    label: 手动填写 Cookie
+    description: 含 SESSDATA 与 bili_jct 的单行 Cookie；留空使用扫码登录态，只存本地
+
+script-sources:
+  bili:
+    url: https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/reka/bili.js
+    interval: 86400
+
+scripts:
+  - id: bili-cron
+    name: B站自动签到
+    on: cron
+    cron: "0 8 * * *"
+    wake: true
+    api: reka/1
+    enabled: true
+    timeout: 120
+    source: bili
+    entry: cron
+  - id: bili-manual
+    name: B站立即签到
+    on: manual
+    api: reka/1
+    enabled: true
+    timeout: 120
+    source: bili
+    entry: manual
+  - id: bili-scan
+    name: B站扫码登录
+    on: manual
+    api: reka/1
+    enabled: true
+    timeout: 200
+    source: bili
+    entry: scan
+  - id: bili-panel
+    name: B站签到状态
+    on: panel
+    api: reka/1
+    enabled: true
+    timeout: 20
+    source: bili
+
+panels:
+  - id: bili
+    title: B站签到
+    content: 点击查看状态
+    icon: play.tv.fill
+    tone: accent
+    script: bili-panel
+    interval: 3600
+    enabled: true
