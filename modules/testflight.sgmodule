@@ -1,0 +1,9 @@
+#!name=TestFlight 监控
+#!desc=每分钟监控 TestFlight 名额, 有名额通知并可点开加入。参数填 ID, 多个逗号分隔。
+#!category=监控
+#!homepage=https://github.com/Uu1819/Uu1819
+#!arguments=tfIds:""
+#!arguments-desc=tfIds: TestFlight ID, 多个用逗号分隔, 示例 hmC52rdF,b6X29Sva
+
+[Script]
+TestFlight监控 = type=cron, cronexp=* * * * *, script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/testflight_monitor.js, timeout=60, wake-system=1, argument="tfIds={{{tfIds}}}"
