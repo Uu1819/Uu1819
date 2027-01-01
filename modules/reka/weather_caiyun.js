@@ -40,10 +40,10 @@ export default async function (ctx) {
   const days = [];
   for (let i = 1; i < Math.min(6, dt.length); i++) {
     const d = new Date(dt[i].date);
-    days.push({ type: 'vstack', spacing: 1, align: 'center', children: [
+    days.push({ type: 'vstack', spacing: 3, align: 'center', children: [
       txt(i===1?'明天':dayNames[d.getDay()], 'caption', i===1?{weight:'semibold',color:'tide'}:{color:'secondary'}),
-      { type: 'icon', symbol: skyIcon(ds[i].value), size: 13, color: '#f59e0b' },
-      txt(`${skyText(ds[i].value)}${Math.round(dt[i].max)}/${Math.round(dt[i].min)}°`, 'micro', { color: 'secondary', monospacedDigits: true, lines: 1 })
+      { type: 'icon', symbol: skyIcon(ds[i].value), size: 16, color: '#f59e0b' },
+      txt(`${skyText(ds[i].value)}${Math.round(dt[i].max)}/${Math.round(dt[i].min)}°`, 'caption', { color: 'secondary', lines: 1 })
     ]});
   }
   return {
@@ -60,7 +60,7 @@ export default async function (ctx) {
       { id: 'wind', label: '风', value: windDir(rt.wind.direction) + ' ' + windLevel(rt.wind.speed) + '级', icon: 'wind' }
     ],
     content: `${Math.round(rt.temperature)}° ${skyText(rt.skycon)} 高 ${Math.round(dt[0].max)}° 低 ${Math.round(dt[0].min)}° ${aqiText}`,
-    view: { type: 'vstack', spacing: 4, children: [
+    view: { type: 'vstack', spacing: 6, children: [
       { type: 'hstack', spacing: 8, children: [
         txt(Math.round(rt.temperature) + '°', 'headline', { weight: 'bold', monospacedDigits: true }),
         { type: 'icon', symbol: skyIcon(rt.skycon), size: 24, color: '#8b9cf9' },
