@@ -88,9 +88,9 @@ export default async function (ctx) {
       { id: 'wind', label: '风', value: windDir(rt.wind.direction) + ' ' + windLevel(rt.wind.speed) + '级', icon: 'wind' }
     ],
     content: `${Math.round(rt.temperature)}° ${skyText(rt.skycon)} 高 ${Math.round(dt[0].max)}° 低 ${Math.round(dt[0].min)}° ${aqiText}`,
-    view: { type: 'vstack', spacing: 12, children: [
+    view: { type: 'vstack', spacing: 12, padding: { h: 16 }, children: [
       { type: 'hstack', spacing: 6, children: [
-        txt('➤ ' + city, 'micro', { weight: 'semibold', color: '#2563eb' }),
+        txt('➤ ' + city, 'caption', { weight: 'semibold', color: '#2563eb' }),
         { type: 'spacer' },
         txt(timeStr, 'micro', { color: 'secondary', padding: { trailing: 32 } }) ] },
       { type: 'hstack', spacing: 6, children: [
