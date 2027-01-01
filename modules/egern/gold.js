@@ -7,7 +7,9 @@ const txt = (text, size, color, weight) => ({ type: 'text', text, font: { size, 
 
 async function kline(ctx, secid, lmt) {
   const url = `https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=${secid}&klt=101&fqt=0&lmt=${lmt}&end=20500101&fields1=f1,f2&fields2=f51,f52,f53,f54,f55`;
-  const r = await (await ctx.http.get(url, { timeout: 12000 })).json();
+  let r;
+  try { r = await (await ctx.http.get(url, { timeout: 12000 })).json(); }
+  catch (e) { r = await (await ctx.http.get(url, { timeout: 12000 })).json(); }
   const ks = (r && r.data && r.data.klines) || [];
   return ks.map(s => { const p = s.split(','); return { date: p[0], open: +p[1], close: +p[2], high: +p[3], low: +p[4] }; });
 }
@@ -23,9 +25,11 @@ export default async function (ctx) {
   const fail = msg => ({ type: 'widget', backgroundColor: BG, padding: 14, children: [txt('今日黄金', 15, C, 'semibold'), txt(msg, 12, SUB)] });
   let xau, xag, au, ag, rate;
   try {
-    [xau, xag, au, ag, rate] = await Promise.all([
-      kline(ctx, '122.XAU', 30), kline(ctx, '122.XAG', 2),
-      kline(ctx, '118.AU9999', 2), kline(ctx, '118.AG9999', 2), fx(ctx)]);
+    xau = await kline(ctx, '122.XAU', 30);
+    xag = await kline(ctx, '122.XAG', 2);
+    au = await kline(ctx, '118.AU9999', 2);
+    ag = await kline(ctx, '118.AG9999', 2);
+    rate = await fx(ctx);
   } catch (e) { return fail('数据获取失败，稍后刷新'); }
   if (!xau.length) return fail('数据获取失败，稍后刷新');
   const OZ = 31.1035;

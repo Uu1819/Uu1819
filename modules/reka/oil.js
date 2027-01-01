@@ -355,7 +355,7 @@ export default async function (ctx) {
   }
   function resolveRegion(input) {
     input = (input || '').trim();
-    if (!input) return 'sichuan';
+    if (!input) return 'fujian/fuzhou';
     if (REGION_MAP[input]) return REGION_MAP[input];
     if (CITY_MAP[input]) return CITY_MAP[input];
     if (PROVINCE_PINYIN[input]) return PROVINCE_PINYIN[input];
@@ -513,7 +513,7 @@ export default async function (ctx) {
   ].filter(r => r.price !== null);
   if (!rows.length) return fail(fetchError ? '数据获取失败，检查地区填写' : '暂无油价数据');
 
-  const titleText = regionName ? `${regionName}实时油价` : '实时油价';
+  const titleText = regionName ? `${regionName}油价` : '油价';
   const forecastColor = forecastDir > 0 ? '#FF3B30' : forecastDir < 0 ? '#30D158' : 'secondary';
   let fillText = '';
   const p95Row = rows.find(r => r.label.includes('95'));
@@ -547,8 +547,8 @@ export default async function (ctx) {
   }
 
   const card = r => ({ type: 'vstack', spacing: 4, align: 'center', padding: { v: 8, h: 4 }, background: 'well', cornerRadius: 12, children: [
-    txt(r.label, 'micro', { weight: 'bold', color: r.color, align: 'center' }),
-    txt(r.price.toFixed(2), 'headline', { weight: 'semibold', monospacedDigits: true, align: 'center' }) ] });
+    txt(r.label, 'caption', { weight: 'bold', color: r.color, align: 'center' }),
+    txt(r.price.toFixed(2), 'title', { weight: 'semibold', monospacedDigits: true, align: 'center' }) ] });
 
   return {
     title: titleText,
@@ -561,17 +561,17 @@ export default async function (ctx) {
     view: { type: 'vstack', spacing: 8, children: [
       { type: 'hstack', spacing: 6, children: [
         { type: 'icon', symbol: 'fuelpump.fill', size: 14, color: '#FF9F0A' },
-        txt(titleText, 'caption', { weight: 'semibold', color: 'secondary' }),
+        txt(titleText, 'body', { weight: 'bold', lines: 1 }),
         { type: 'spacer' },
         txt(timeStr, 'micro', { color: 'secondary' }) ] },
-      { type: 'grid', columns: 4, spacing: 6, children: rows.map(card) },
+      { type: 'grid', columns: 2, spacing: 8, children: rows.map(card) },
       { type: 'hstack', spacing: 6, children: [
         txt('下轮预测', 'micro', { color: 'secondary' }),
-        txt(forecastText, 'micro', { weight: 'bold', color: forecastColor }),
+        txt(forecastText, 'micro', { weight: 'bold', color: forecastColor, lines: 1 }),
         { type: 'spacer' },
-        ...(adjText ? [txt(adjText, 'micro', { color: 'secondary' })] : []) ] },
+        ...(adjText ? [txt(adjText, 'micro', { color: 'secondary', lines: 1 })] : []) ] },
       { type: 'hstack', spacing: 6, children: [
-        txt(fillText, 'micro', { color: 'secondary' }),
+        txt(fillText, 'micro', { color: 'secondary', lines: 1 }),
         { type: 'spacer' },
         txt('元/升', 'micro', { color: 'secondary' }) ] }
     ]}

@@ -51,11 +51,11 @@ export default async function (ctx) {
       .concat(rows.map((r, i) => ({ id: 'c' + i, label: r[0], value: '¥' + r[1].toFixed(2) }))),
     content: '国际黄金 ¥' + goldCny.toFixed(2) + '/克 ' + pct(goldCny, goldPrev),
     view: { type: 'vstack', spacing: 8, children: [
-      { type: 'hstack', spacing: 6, children: [ txt('国际黄金', 'caption', { color: 'secondary' }), { type: 'spacer' }, txt(last(xau).date + ' ' + timeStr, 'micro', { color: 'secondary' }) ] },
+      { type: 'hstack', spacing: 6, children: [ txt('国际黄金', 'caption', { color: 'secondary' }), { type: 'spacer' }, txt(last(xau).date, 'micro', { color: 'secondary' }) ] },
       { type: 'hstack', spacing: 6, align: 'bottom', children: [
-        txt('¥' + goldCny.toFixed(2), 'hero', { weight: 'bold', monospacedDigits: true }),
-        txt('/克', 'caption', { color: 'secondary' }),
-        txt(pct(goldCny, goldPrev), 'body', { weight: 'semibold', color: chgColor(goldCny - goldPrev), monospacedDigits: true }) ] },
+        txt('¥' + goldCny.toFixed(2), 'title', { weight: 'bold', monospacedDigits: true, lines: 1 }),
+        txt('/克', 'caption', { color: 'secondary', lines: 1 }),
+        txt(pct(goldCny, goldPrev), 'body', { weight: 'semibold', color: chgColor(goldCny - goldPrev), monospacedDigits: true, lines: 1 }) ] },
       txt(`近30日均价 ¥${avg30.toFixed(2)}/克 · 汇率 ${rate.toFixed(4)}`, 'micro', { color: 'secondary' }),
       { type: 'divider' },
       ...rows.map(row)
