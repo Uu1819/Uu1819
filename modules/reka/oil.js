@@ -506,10 +506,10 @@ export default async function (ctx) {
   } catch (_) {}
 
   const rows = [
-    { label: '92 号', price: prices.p92, color: '#FF9F0A' },
-    { label: '95 号', price: prices.p95, color: '#FF6B35' },
-    { label: '98 号', price: prices.p98, color: '#FF3B30' },
-    { label: '柴油', price: prices.diesel, color: '#30D158' }
+    { label: '92 号', price: prices.p92, color: '#F59E0B', pill: '#FEF3C7' },
+    { label: '95 号', price: prices.p95, color: '#FF6B35', pill: '#FFE4D6' },
+    { label: '98 号', price: prices.p98, color: '#FF3B30', pill: '#FFE0E0' },
+    { label: '柴油', price: prices.diesel, color: '#22C55E', pill: '#DCFCE7' }
   ].filter(r => r.price !== null);
   if (!rows.length) return fail(fetchError ? '数据获取失败，检查地区填写' : '暂无油价数据');
 
@@ -546,9 +546,9 @@ export default async function (ctx) {
     adjText = `下轮调价 ${adjDate.getMonth() + 1}月${adjDate.getDate()}日${countText}`;
   }
 
-  const card = r => ({ type: 'vstack', spacing: 4, align: 'center', padding: { v: 8, h: 4 }, background: 'well', cornerRadius: 12, children: [
-    txt(r.label, 'caption', { weight: 'bold', color: r.color, align: 'center' }),
-    txt(r.price.toFixed(2), 'title', { weight: 'semibold', monospacedDigits: true, align: 'center' }) ] });
+  const card = r => ({ type: 'vstack', spacing: 8, align: 'center', padding: { v: 12, h: 6 }, background: 'well', border: true, cornerRadius: 16, frame: { maxWidth: 'infinity', minHeight: 76 }, children: [
+    txt(r.label, 'caption', { weight: 'bold', color: r.color, align: 'center', lines: 1, background: r.pill, padding: { v: 3, h: 12 }, cornerRadius: 14 }),
+    txt(r.price.toFixed(2), 'title', { weight: 'bold', monospacedDigits: true, align: 'center', lines: 1 }) ] });
 
   return {
     title: titleText,
@@ -558,22 +558,13 @@ export default async function (ctx) {
     layout: 'grid',
     cards: rows.map((r, i) => ({ id: 'c' + i, label: r.label, value: r.price.toFixed(2) })),
     content: rows.map(r => r.label + ' ' + r.price.toFixed(2)).join(' · ') + ' 元/升',
-    view: { type: 'vstack', spacing: 8, children: [
-      { type: 'hstack', spacing: 6, children: [
-        { type: 'icon', symbol: 'fuelpump.fill', size: 14, color: '#FF9F0A' },
-        txt(titleText, 'body', { weight: 'bold', lines: 1 }),
+    view: { type: 'vstack', spacing: 12, padding: { v: 12, h: 14 }, children: [
+      { type: 'hstack', spacing: 6, align: 'center', children: [
+        { type: 'icon', symbol: 'fuelpump.fill', size: 22, color: '#FF9F0A' },
+        txt(titleText, 'headline', { weight: 'bold', lines: 1 }),
         { type: 'spacer' },
-        txt(timeStr, 'micro', { color: 'secondary' }) ] },
-      { type: 'grid', columns: 2, spacing: 8, children: rows.map(card) },
-      { type: 'hstack', spacing: 6, children: [
-        txt('下轮预测', 'micro', { color: 'secondary' }),
-        txt(forecastText, 'micro', { weight: 'bold', color: forecastColor, lines: 1 }),
-        { type: 'spacer' },
-        ...(adjText ? [txt(adjText, 'micro', { color: 'secondary', lines: 1 })] : []) ] },
-      { type: 'hstack', spacing: 6, children: [
-        txt(fillText, 'micro', { color: 'secondary', lines: 1 }),
-        { type: 'spacer' },
-        txt('元/升', 'micro', { color: 'secondary' }) ] }
+        txt('↻ ' + timeStr, 'body', { color: 'secondary', lines: 1, padding: { trailing: 28 } }) ] },
+      { type: 'grid', columns: 2, spacing: 10, children: rows.map(card) }
     ]}
   };
 }
