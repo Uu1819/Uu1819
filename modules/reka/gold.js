@@ -35,10 +35,17 @@ export default async function (ctx) {
   if (xag.length) rows.push(['国际白银', last(xag).close * rate / OZ, (last(xag).close - prev(xag).close) / prev(xag).close * 100]);
   if (au.length) rows.push(['上海黄金', last(au).close, (last(au).close - prev(au).close) / prev(au).close * 100]);
   if (ag.length) rows.push(['上海白银', last(ag).close / 1000, (last(ag).close - prev(ag).close) / prev(ag).close * 100]);
-  const row = r => ({ type: 'hstack', spacing: 6, children: [
+  // GUESS TEST (undocumented): Egern-style ctx.widgetFamily; default large=first version if absent
+  const _fam = String((ctx && (ctx.widgetFamily || ctx.family || ctx.size || (ctx.args && (ctx.args.widgetFamily || ctx.args.family || ctx.args.size || ctx.args.layout)))) || '');
+  const large = !/small/i.test(_fam);
+  const rowLarge = r => ({ type: 'hstack', spacing: 6, children: [
     txt(r[0], 'caption', { color: 'secondary' }), { type: 'spacer' },
     txt('¥' + r[1].toFixed(2), 'body', { weight: 'semibold', monospacedDigits: true }),
     txt((r[2] >= 0 ? '+' : '') + r[2].toFixed(2) + '%', 'caption', { color: chgColor(r[2]), monospacedDigits: true }) ] });
+  const row = r => ({ type: 'hstack', spacing: 6, children: [
+    txt(r[0], 'caption', { lines: 1 }), { type: 'spacer' },
+    txt('¥' + r[1].toFixed(2), 'caption', { weight: 'semibold', monospacedDigits: true, lines: 1 }),
+    txt((r[2] >= 0 ? '+' : '') + r[2].toFixed(2) + '%', 'micro', { color: chgColor(r[2]), monospacedDigits: true, lines: 1 }) ] });
   const now = new Date();
   const timeStr = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
   return {
@@ -50,7 +57,7 @@ export default async function (ctx) {
     cards: [{ id: 'xau', label: '国际黄金', value: '¥' + goldCny.toFixed(2) + '/克' }]
       .concat(rows.map((r, i) => ({ id: 'c' + i, label: r[0], value: '¥' + r[1].toFixed(2) }))),
     content: '国际黄金 ¥' + goldCny.toFixed(2) + '/克 ' + pct(goldCny, goldPrev),
-    view: { type: 'vstack', spacing: 8, children: [
+    view: large ? { type: 'vstack', spacing: 8, children: [
       { type: 'hstack', spacing: 6, children: [ txt('国际黄金', 'caption', { color: 'secondary' }), { type: 'spacer' }, txt(last(xau).date + ' ' + timeStr, 'micro', { color: 'secondary' }) ] },
       { type: 'hstack', spacing: 6, align: 'bottom', children: [
         txt('¥' + goldCny.toFixed(2), 'hero', { weight: 'bold', monospacedDigits: true }),
@@ -58,6 +65,14 @@ export default async function (ctx) {
         txt(pct(goldCny, goldPrev), 'body', { weight: 'semibold', color: chgColor(goldCny - goldPrev), monospacedDigits: true }) ] },
       txt(`近30日均价 ¥${avg30.toFixed(2)}/克 · 汇率 ${rate.toFixed(4)}`, 'micro', { color: 'secondary' }),
       { type: 'divider' },
+      ...rows.map(rowLarge)
+    ]} : { type: 'vstack', spacing: 7, padding: { v: 6, h: 6 }, children: [
+      { type: 'hstack', spacing: 4, children: [ txt('国际黄金', 'micro', { color: 'secondary', lines: 1 }), { type: 'spacer' }, txt(last(xau).date, 'micro', { color: 'secondary', lines: 1, padding: { trailing: 24 } }) ] },
+      { type: 'hstack', spacing: 6, align: 'center', children: [
+        txt('¥' + goldCny.toFixed(2), 'headline', { weight: 'bold', monospacedDigits: true, lines: 1 }),
+        txt('/克', 'micro', { color: 'secondary', lines: 1 }),
+        txt(pct(goldCny, goldPrev), 'caption', { weight: 'semibold', color: chgColor(goldCny - goldPrev), monospacedDigits: true, lines: 1 }) ] },
+      txt(`近30日均价 ¥${avg30.toFixed(2)}/克 · 汇率 ${rate.toFixed(4)}`, 'micro', { color: 'secondary', lines: 2 }),
       ...rows.map(row)
     ]}
   };
