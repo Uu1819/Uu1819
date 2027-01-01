@@ -70,7 +70,7 @@ export default async function (ctx) {
         txt('¥' + goldCny.toFixed(2), 'headline', { weight: 'bold', monospacedDigits: true, lines: 1 }),
         txt('/克', 'micro', { color: 'secondary', lines: 1 }),
         txt(pct(goldCny, goldPrev), 'caption', { weight: 'semibold', color: chgColor(goldCny - goldPrev), monospacedDigits: true, lines: 1 }) ] },
-      txt(`30日均价 ¥${avg30.toFixed(2)}/克`, 'micro', { color: 'secondary', lines: 1 }),
+      txt(`30日均¥${avg30.toFixed(2)}·汇率${rate.toFixed(2)}`, 'micro', { color: 'secondary', lines: 1 }),
       ...rows.map(row)
     ]}
   };
