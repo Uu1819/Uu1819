@@ -1,0 +1,15 @@
+#!name=B站签到
+#!desc=B站每日签到与任务；未登录时通过通知跳转网页扫码（仅存本机登录态）。
+#!category=签到
+#!arguments=开启自动签到:true,自动分享视频:true,自动投币数量:0,签到执行时间:0 8 * * *,开启失败通知:true,自动弹出二维码:false,手动填写Cookie:-
+#!arguments-desc=开启自动签到: 每日定时执行任务与分享（true/false，默认 true）\n自动分享视频: 未完成时自动分享 1 次热门视频（true/false，默认 true）\n自动投币数量: 消耗硬币投币数（0/1/2，默认 0）\n签到执行时间: 五段 Cron，如 0 8 * * *（默认 0 8 * * *）\n开启失败通知: 未登录、失效或报错时发通知（true/false，默认 true）\n自动弹出二维码: 打开 B站 时是否自动发扫码通知（true/false，默认 false）\n手动填写Cookie: 含 SESSDATA 与 bili_jct 的单行 Cookie；填 - 使用本机扫码态
+
+[Rule]
+AND,((OR,((DOMAIN-SUFFIX,bilibili.com),(DOMAIN-SUFFIX,biliapi.net))),(SCRIPT,bili-open)),DIRECT
+
+[Script]
+B站自动签到 = type=cron,cronexp="{{{签到执行时间}}}",wake-system=true,script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/bili.js,script-update-interval=86400,timeout=120,argument="auto|{{{开启自动签到}}}|{{{自动分享视频}}}|{{{自动投币数量}}}|{{{签到执行时间}}}|{{{开启失败通知}}}|{{{自动弹出二维码}}}|{{{手动填写Cookie}}}"
+B站立即签到 = type=generic,script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/bili.js,script-update-interval=86400,timeout=120,argument="manual|{{{开启自动签到}}}|{{{自动分享视频}}}|{{{自动投币数量}}}|{{{签到执行时间}}}|{{{开启失败通知}}}|{{{自动弹出二维码}}}|{{{手动填写Cookie}}}"
+B站扫码登录 = type=generic,script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/bili.js,script-update-interval=86400,timeout=30,argument="scan|{{{开启自动签到}}}|{{{自动分享视频}}}|{{{自动投币数量}}}|{{{签到执行时间}}}|{{{开启失败通知}}}|{{{自动弹出二维码}}}|{{{手动填写Cookie}}}"
+B站签到状态 = type=generic,script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/bili.js,script-update-interval=86400,timeout=30,argument="status|{{{开启自动签到}}}|{{{自动分享视频}}}|{{{自动投币数量}}}|{{{签到执行时间}}}|{{{开启失败通知}}}|{{{自动弹出二维码}}}|{{{手动填写Cookie}}}"
+bili-open = type=rule,engine=jsc,script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/bili.js,script-update-interval=86400,timeout=10,argument="trigger|{{{开启自动签到}}}|{{{自动分享视频}}}|{{{自动投币数量}}}|{{{签到执行时间}}}|{{{开启失败通知}}}|{{{自动弹出二维码}}}|{{{手动填写Cookie}}}"

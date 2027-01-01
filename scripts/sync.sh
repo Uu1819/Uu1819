@@ -268,5 +268,13 @@ else
   fail=1
 fi
 
+# B站签到脚本: 每小时随上游更新
+if python3 scripts/sync_bili.py; then
+  echo "synced: bili"
+else
+  echo "FAILED (kept local copy): bili" >&2
+  fail=1
+fi
+
 exit $fail
 
