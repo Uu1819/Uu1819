@@ -1,0 +1,11 @@
+#!name = 无忧行签到与每日任务
+#!desc = 每天 07:37 自动签到、浏览/点赞/评论任务与待领奖励领取，支持自动重登与保活。打开无忧行 App「我的」或任务中心一次完成凭证捕获。原脚本 ZenmoFeiShi/Qx wuyouxing.js, 与 Surge 版共用脚本。
+#!homepage = https://github.com/Uu1819/Uu1819
+
+[Script]
+http-request ^https:\/\/app3\.jegotrip\.com\.cn\/api\/userCenter\/v3\/signIn(\?.*)?$ script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/wuyouxing_checkin.js, requires-body=true, tag=无忧行登录抓取
+http-request ^https:\/\/app3?\.jegotrip\.com\.cn\/.* script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/wuyouxing_checkin.js, tag=无忧行CK抓取
+cron "37 7 * * *" script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/wuyouxing_checkin.js, tag=无忧行签到, timeout=300
+
+[Mitm]
+hostname = app.jegotrip.com.cn, app3.jegotrip.com.cn
