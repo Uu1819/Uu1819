@@ -276,13 +276,6 @@ else
   fail=1
 fi
 
-# TestFlight 监控脚本: 每小时随上游更新
-if python3 scripts/sync_testflight.py; then
-  echo "synced: testflight"
-else
-  echo "FAILED (kept local copy): testflight" >&2
-  fail=1
-fi
 
 exit $fail
 
