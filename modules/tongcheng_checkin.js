@@ -70,22 +70,17 @@ if (typeof $request !== "undefined" && $request && $request.url) {
       $persistentStore.write(val, KEY_HDR);
       notify("CK 已获取", "请求头已保存，每天 08:35 自动签到");
     }
-  } else if (/sign/i.test(url)) {
+  } else if (/(welfare|sign)/i.test(url) && ($request.method || "GET").toUpperCase() === "POST") {
+    // 放宽抓取: *.17u.cn / *.ly.com 下 welfare/sign 路径的 POST 整包保存
+    // (真实签到请求可能不在 app.17u.cn/welfarecenter)。通知只报 host+path+body 长度。
     var bytes = bodyBytes($request.body);
-    var path = url.replace(/^https?:\/\/[^/]+/, "").split("?")[0];
-    var fields = "";
-    if (bytes && bytes.length) {
-      var txt = "";
-      for (var i = 0; i < bytes.length; i++) txt += String.fromCharCode(bytes[i]);
-      try { fields = "字段[" + Object.keys(JSON.parse(txt)).join(",") + "]"; }
-      catch (e) { fields = "非JSON body(疑加密)"; }
-    }
+    var hostPath = url.replace(/^https?:\/\//, "").split("?")[0];
     $persistentStore.write(JSON.stringify({
       url: url, method: $request.method || "POST", capturedAt: Date.now(),
       headers: cleanHeaders($request.headers),
       bodyB64: bytes && bytes.length ? bytesToB64(bytes) : ""
     }), KEY_SUBMIT);
-    notify("签到请求已保存", path + " " + (bytes ? bytes.length : 0) + "字节 " + fields);
+    notify("签到请求已保存", hostPath + " body " + (bytes ? bytes.length : 0) + "字节");
   }
   $done({});
 } else {
