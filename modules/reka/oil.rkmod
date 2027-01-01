@@ -9,7 +9,7 @@ meta:
   homepage: https://github.com/Uu1819/Uu1819
   icon: fuelpump.fill
   category: 面板
-  version: 1.0.3
+  version: 1.0.4
   platforms: [ios, macos]
 
 permissions:
@@ -39,7 +39,7 @@ rules:
 
 script-sources:
   oil:
-    url: https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/reka/oil.js?v=4
+    url: https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/reka/oil.js?v=5
     interval: 86400
 
 scripts:

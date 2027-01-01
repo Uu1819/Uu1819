@@ -548,7 +548,7 @@ export default async function (ctx) {
   }
 
   const card = r => ({ type: 'vstack', spacing: 8, align: 'center', padding: { v: 12, h: 6 }, background: 'well', border: true, cornerRadius: 16, frame: { maxWidth: 'infinity', minHeight: 76 }, children: [
-    txt(r.label, 'caption', { weight: 'bold', color: r.color, align: 'center', lines: 1, background: r.pill, padding: { v: 3, h: 12 }, cornerRadius: 14 }),
+    txt(r.label, 'body', { weight: 'bold', color: r.color, align: 'center', lines: 1, background: r.pill, padding: { v: 2, h: 10 }, cornerRadius: 14 }),
     txt(r.price.toFixed(2), 'title', { weight: 'bold', monospacedDigits: true, align: 'center', lines: 1 }) ] });
 
   return {
@@ -577,7 +577,7 @@ export default async function (ctx) {
         txt(fillText, 'micro', { color: 'secondary' }),
         { type: 'spacer' },
         txt('元/升', 'micro', { color: 'secondary' }) ] }
-    ]} : { type: 'vstack', spacing: 12, padding: { v: 12, h: 14 }, children: [
+    ]} : { type: 'vstack', spacing: 10, padding: { v: 8, h: 8 }, children: [
       { type: 'hstack', spacing: 6, align: 'center', children: [
         { type: 'icon', symbol: 'fuelpump.fill', size: 22, color: '#FF9F0A' },
         txt(titleText, 'headline', { weight: 'bold', lines: 1 }),
