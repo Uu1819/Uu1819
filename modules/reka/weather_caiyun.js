@@ -5,7 +5,7 @@ export default async function (ctx) {
   if (!city || city === '自动') city = '福州';
   const token = args.token || '';
   let lat = '', lon = '';
-  const fail = msg => ({ title: city + ' 天气', icon: 'cloud.sun.fill', content: msg, tone: 'warn', layout: 'list', cards: [{ id: 'status', label: city + ' 天气', value: msg, icon: 'exclamationmark.triangle.fill', tone: 'warn' }] });
+  const fail = msg => ({ type: 'widget', content: msg, cards: [{ id: 'status', label: city + ' 天气', value: msg, icon: 'exclamationmark.triangle.fill', tone: 'warn' }], children: [{ type: 'text', text: city + ' 天气', style: 'headline', weight: 'semibold' }, { type: 'text', text: msg, style: 'body', color: 'secondary' }] });
   if (!token) return fail('请在模块参数填彩云 Token');
   const skyText = s => ({CLEAR_DAY:'晴',CLEAR_NIGHT:'晴',PARTLY_CLOUDY_DAY:'多云',PARTLY_CLOUDY_NIGHT:'多云',CLOUDY:'阴',LIGHT_HAZE:'轻雾霾',MODERATE_HAZE:'中雾霾',HEAVY_HAZE:'重雾霾',LIGHT_RAIN:'小雨',MODERATE_RAIN:'中雨',HEAVY_RAIN:'大雨',STORM_RAIN:'暴雨',FOG:'雾',LIGHT_SNOW:'小雪',MODERATE_SNOW:'中雪',HEAVY_SNOW:'大雪',STORM_SNOW:'暴雪',DUST:'浮尘',SAND:'沙尘',WIND:'大风'}[s] || s);
   const skyIcon = s => s.startsWith('CLEAR') ? (s.endsWith('NIGHT')?'moon.stars.fill':'sun.max.fill') : s.startsWith('PARTLY') ? (s.endsWith('NIGHT')?'cloud.moon.fill':'cloud.sun.fill') : s==='CLOUDY'?'cloud.fill' : s.includes('SNOW')?'cloud.snow.fill' : s.includes('RAIN')?'cloud.rain.fill' : s==='FOG'||s.includes('HAZE')?'cloud.fog.fill' : 'cloud.fill';
@@ -48,11 +48,7 @@ export default async function (ctx) {
     ]});
   }
   return {
-    title: '➤ ' + city,
-    icon: skyIcon(rt.skycon),
-    tone: 'accent',
-    chrome: 'minimal',
-    layout: 'hero-grid',
+    type: 'widget',
     cards: [
       { id: 'temp', label: city + ' ' + skyText(rt.skycon), value: Math.round(rt.temperature) + '°', subtitle: `高 ${Math.round(dt[0].max)}° 低 ${Math.round(dt[0].min)}°`, icon: skyIcon(rt.skycon), tone: 'accent' },
       { id: 'feel', label: '体感', value: Math.round(rt.apparent_temperature) + '°', icon: 'thermometer.medium' },
@@ -61,7 +57,7 @@ export default async function (ctx) {
       { id: 'wind', label: '风', value: windDir(rt.wind.direction) + ' ' + windLevel(rt.wind.speed) + '级', icon: 'wind' }
     ],
     content: `${Math.round(rt.temperature)}° ${skyText(rt.skycon)} 高 ${Math.round(dt[0].max)}° 低 ${Math.round(dt[0].min)}° ${aqiText}`,
-    view: { type: 'vstack', spacing: 8, children: [
+    children: [
       { type: 'hstack', spacing: 6, children: [ txt('➤ ' + city, 'headline', { color: 'tide', weight: 'semibold' }), { type: 'spacer' }, txt(timeStr, 'caption', { color: 'secondary' }) ] },
       { type: 'hstack', spacing: 8, children: [
         txt(Math.round(rt.temperature) + '°', 'hero', { weight: 'bold', monospacedDigits: true }),
@@ -90,6 +86,6 @@ export default async function (ctx) {
       ]},
       { type: 'divider' },
       { type: 'hstack', spacing: 6, children: days.flatMap((d,i) => i ? [{ type: 'spacer' }, d] : [d]) }
-    ]}
+    ]
   };
 }

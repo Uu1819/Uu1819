@@ -9,7 +9,7 @@ meta:
   homepage: https://github.com/Uu1819/Uu1819
   icon: yensign.circle.fill
   category: 面板
-  version: 1.0.1
+  version: 1.0.2
   platforms: [ios, macos]
 
 permissions:
