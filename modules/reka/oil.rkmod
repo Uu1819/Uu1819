@@ -9,7 +9,7 @@ meta:
   homepage: https://github.com/Uu1819/Uu1819
   icon: fuelpump.fill
   category: 面板
-  version: 1.0.8
+  version: 1.0.9
   platforms: [ios, macos]
 
 permissions:
@@ -39,24 +39,43 @@ rules:
 
 script-sources:
   oil:
-    url: https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/reka/oil.js?v=10
+    url: https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/reka/oil.js?v=12
     interval: 86400
 
 scripts:
-  - id: oil
-    name: 全国油价
+  - id: oil-small
+    name: 全国油价（小组件）
     on: panel
     api: reka/1
     enabled: true
     timeout: 30
     source: oil
+    args:
+      layout: small
+  - id: oil-large
+    name: 全国油价（中/大组件）
+    on: panel
+    api: reka/1
+    enabled: true
+    timeout: 30
+    source: oil
+    args:
+      layout: large
 
 panels:
-  - id: oil
-    title: 全国油价
+  - id: oil-small
+    title: 全国油价（小组件）
     content: 点击刷新
     icon: fuelpump.fill
     tone: accent
-    script: oil
+    script: oil-small
+    interval: 21600
+    enabled: true
+  - id: oil-large
+    title: 全国油价（中/大组件）
+    content: 点击刷新
+    icon: fuelpump.fill
+    tone: accent
+    script: oil-large
     interval: 21600
     enabled: true

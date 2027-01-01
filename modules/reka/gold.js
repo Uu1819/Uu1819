@@ -35,6 +35,11 @@ export default async function (ctx) {
   if (xag.length) rows.push(['国际白银', last(xag).close * rate / OZ, (last(xag).close - prev(xag).close) / prev(xag).close * 100]);
   if (au.length) rows.push(['上海黄金', last(au).close, (last(au).close - prev(au).close) / prev(au).close * 100]);
   if (ag.length) rows.push(['上海白银', last(ag).close / 1000, (last(ag).close - prev(ag).close) / prev(ag).close * 100]);
+  const large = ctx && ctx.args && ctx.args.layout === 'large';
+  const rowLarge = r => ({ type: 'hstack', spacing: 6, children: [
+    txt(r[0], 'caption', { color: 'secondary' }), { type: 'spacer' },
+    txt('¥' + r[1].toFixed(2), 'body', { weight: 'semibold', monospacedDigits: true }),
+    txt((r[2] >= 0 ? '+' : '') + r[2].toFixed(2) + '%', 'caption', { color: chgColor(r[2]), monospacedDigits: true }) ] });
   const row = r => ({ type: 'hstack', spacing: 6, children: [
     txt(r[0], 'caption', { lines: 1 }), { type: 'spacer' },
     txt('¥' + r[1].toFixed(2), 'caption', { weight: 'semibold', monospacedDigits: true, lines: 1 }),
@@ -50,7 +55,16 @@ export default async function (ctx) {
     cards: [{ id: 'xau', label: '国际黄金', value: '¥' + goldCny.toFixed(2) + '/克' }]
       .concat(rows.map((r, i) => ({ id: 'c' + i, label: r[0], value: '¥' + r[1].toFixed(2) }))),
     content: '国际黄金 ¥' + goldCny.toFixed(2) + '/克 ' + pct(goldCny, goldPrev),
-    view: { type: 'vstack', spacing: 9, padding: { v: 8, h: 8 }, children: [
+    view: large ? { type: 'vstack', spacing: 8, children: [
+      { type: 'hstack', spacing: 6, children: [ txt('国际黄金', 'caption', { color: 'secondary' }), { type: 'spacer' }, txt(last(xau).date + ' ' + timeStr, 'micro', { color: 'secondary' }) ] },
+      { type: 'hstack', spacing: 6, align: 'bottom', children: [
+        txt('¥' + goldCny.toFixed(2), 'hero', { weight: 'bold', monospacedDigits: true }),
+        txt('/克', 'caption', { color: 'secondary' }),
+        txt(pct(goldCny, goldPrev), 'body', { weight: 'semibold', color: chgColor(goldCny - goldPrev), monospacedDigits: true }) ] },
+      txt(`近30日均价 ¥${avg30.toFixed(2)}/克 · 汇率 ${rate.toFixed(4)}`, 'micro', { color: 'secondary' }),
+      { type: 'divider' },
+      ...rows.map(rowLarge)
+    ]} : { type: 'vstack', spacing: 9, padding: { v: 8, h: 8 }, children: [
       { type: 'hstack', spacing: 4, children: [ txt('国际黄金', 'caption', { color: 'secondary', lines: 1 }), { type: 'spacer' }, txt(last(xau).date.slice(5), 'micro', { color: 'secondary', lines: 1, padding: { trailing: 26 } }) ] },
       { type: 'hstack', spacing: 6, align: 'center', children: [
         txt('¥' + goldCny.toFixed(2), 'headline', { weight: 'bold', monospacedDigits: true, lines: 1 }),
