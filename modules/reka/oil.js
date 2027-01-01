@@ -574,19 +574,19 @@ export default async function (ctx) {
   }
 
   const titleText = regionName ? `${regionName}油价` : '油价';
-  const card = r => ({ type: 'vstack', spacing: 6, align: 'center', padding: { v: 10, h: 4 }, background: 'well', border: true, cornerRadius: 16, frame: { maxWidth: 'infinity', minHeight: 70 }, children: [
-    txt(r.label, 'caption', { weight: 'bold', color: r.color, align: 'center', lines: 1, background: r.pill, padding: { v: 3, h: 12 }, cornerRadius: 14 }),
+  const card = r => ({ type: 'vstack', spacing: 6, align: 'center', padding: { v: 8, h: 4 }, background: 'card', border: true, cornerRadius: 16, frame: { maxWidth: 'infinity', minHeight: 68 }, children: [
+    txt(r.label, 'body', { weight: 'bold', color: r.color, align: 'center', lines: 1, background: r.pill, padding: { v: 3, h: 12 }, cornerRadius: 14 }),
     txt(r.price.toFixed(2), 'title', { weight: 'bold', monospacedDigits: true, align: 'center', lines: 1 }) ] });
   return {
     title: titleText, icon: 'fuelpump.fill', tone: 'accent', chrome: 'minimal', layout: 'grid',
     cards: rows.map((r, i) => ({ id: 'c' + i, label: r.label, value: r.price.toFixed(2) })),
     content: rows.map(r => r.label + ' ' + r.price.toFixed(2)).join(' · ') + ' 元/升 · 下轮预测 ' + forecastText,
-    view: { type: 'vstack', spacing: 10, padding: { v: 8, h: 8 }, children: [
-      { type: 'hstack', spacing: 4, align: 'center', children: [
-        { type: 'icon', symbol: 'fuelpump.fill', size: 18, color: '#FF9F0A' },
+    view: { type: 'vstack', spacing: 8, padding: { v: 6, h: 6 }, children: [
+      { type: 'hstack', spacing: 3, align: 'center', children: [
+        { type: 'icon', symbol: 'fuelpump.fill', size: 16, color: '#FF9F0A' },
         txt(titleText, 'body', { weight: 'bold', lines: 1 }),
         { type: 'spacer' },
-        txt('↻ ' + timeStr, 'micro', { color: 'secondary', lines: 1, padding: { trailing: 26 } }) ] },
+        txt('↻ ' + timeStr, 'micro', { color: 'secondary', lines: 1, padding: { trailing: 24 } }) ] },
       { type: 'grid', columns: 2, spacing: 8, children: rows.map(card) }
     ]}
   };
