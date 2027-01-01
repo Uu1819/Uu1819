@@ -41,8 +41,8 @@ export default async function (ctx) {
   for (let i = 1; i < Math.min(6, dt.length); i++) {
     const d = new Date(dt[i].date);
     days.push({ type: 'vstack', spacing: 1, align: 'center', children: [
-      txt(i===1?'明天':dayNames[d.getDay()], 'caption', i===1?{weight:'semibold',color:'tide'}:{color:'secondary'}),
-      { type: 'icon', symbol: skyIcon(ds[i].value), size: 12, color: '#f59e0b' },
+      txt(i===1?'明天':dayNames[d.getDay()], 'micro', i===1?{weight:'semibold',color:'tide'}:{color:'secondary'}),
+      { type: 'icon', symbol: skyIcon(ds[i].value), size: 10, color: '#f59e0b' },
       txt(`${skyText(ds[i].value)} ${Math.round(dt[i].max)}°/${Math.round(dt[i].min)}°`, 'micro', { color: 'secondary', monospacedDigits: true })
     ]});
   }
@@ -60,17 +60,17 @@ export default async function (ctx) {
       { id: 'wind', label: '风', value: windDir(rt.wind.direction) + ' ' + windLevel(rt.wind.speed) + '级', icon: 'wind' }
     ],
     content: `${Math.round(rt.temperature)}° ${skyText(rt.skycon)} 高 ${Math.round(dt[0].max)}° 低 ${Math.round(dt[0].min)}° ${aqiText}`,
-    view: { type: 'vstack', spacing: 2, children: [
+    view: { type: 'vstack', spacing: 1, children: [
       { type: 'hstack', spacing: 8, children: [
-        txt(Math.round(rt.temperature) + '°', 'headline', { weight: 'bold', monospacedDigits: true }),
-        { type: 'icon', symbol: skyIcon(rt.skycon), size: 22, color: '#8b9cf9' },
+        txt(Math.round(rt.temperature) + '°', 'body', { weight: 'bold', monospacedDigits: true }),
+        { type: 'icon', symbol: skyIcon(rt.skycon), size: 16, color: '#8b9cf9' },
         { type: 'spacer' },
         { type: 'vstack', spacing: 1, align: 'leading', children: [
           txt(`➤${city} ${now.getMonth()+1}月${now.getDate()}日·${dayNames[now.getDay()]} ${timeStr}`, 'micro', { color: 'secondary' }),
           txt('农历' + lunar, 'micro', { color: '#e11d48' }) ] },
         { type: 'spacer' },
         { type: 'vstack', spacing: 1, align: 'trailing', children: [
-          txt(skyText(rt.skycon), 'body', { weight: 'semibold' }),
+          txt(skyText(rt.skycon), 'caption', { weight: 'semibold' }),
           txt(`高 ${Math.round(dt[0].max)}°  低 ${Math.round(dt[0].min)}°`, 'micro', { color: 'secondary' }) ] }
       ]},
       { type: 'hstack', spacing: 6, children: [
