@@ -89,7 +89,6 @@ export default async function (ctx) {
     ],
     content: `${Math.round(rt.temperature)}° ${skyText(rt.skycon)} 高 ${Math.round(dt[0].max)}° 低 ${Math.round(dt[0].min)}° ${aqiText}`,
     view: { type: 'vstack', spacing: 7, children: [
-      { type: 'spacer' },
       { type: 'hstack', spacing: 6, children: [
         txt('➤ ' + city, 'micro', { weight: 'semibold', color: '#2563eb' }),
         { type: 'spacer' },
