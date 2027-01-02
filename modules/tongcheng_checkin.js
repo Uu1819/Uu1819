@@ -17,11 +17,18 @@ function today() {
   var m = d.getMonth() + 1, day = d.getDate();
   return d.getFullYear() + "-" + (m < 10 ? "0" : "") + m + "-" + (day < 10 ? "0" : "") + day;
 }
+var DROP_HEADERS = {
+  "content-length": 1, "host": 1, "content-type": 1,
+  // 同程每请求现算的加密/签名头: signIndex 抓到的值提交 sign 时对不上,
+  // 会导致 code=5000; zpiz/tclx 口径必须丢弃, 只留 apptoken/sec-token/device/cookie 等
+  "aenc": 1, "denc": 1, "dp": 1, "reqdata": 1, "secsign": 1, "apmat": 1,
+  "traceparent": 1, "accept-encoding": 1, "connection": 1
+};
 function cleanHeaders(src) {
   var h = {};
   Object.keys(src || {}).forEach(function (k) {
     var lk = k.toLowerCase();
-    if (k[0] !== ":" && lk !== "content-length" && lk !== "host" && lk !== "content-type") h[k] = src[k];
+    if (k[0] !== ":" && !DROP_HEADERS[lk]) h[k] = src[k];
   });
   return h;
 }
@@ -88,12 +95,12 @@ if (typeof $request !== "undefined" && $request && $request.url) {
   if (!rawHdr) { notify("签到失败", "还没存请求头，先打开同程 App 领福利页一次"); $done(); }
   else {
     var headers = {};
-    try { headers = JSON.parse(rawHdr) || {}; } catch (e) {}
+    try { headers = cleanHeaders(JSON.parse(rawHdr) || {}); } catch (e) {}
     var post = function (path, obj, cb) {
       var hh = {};
       Object.keys(headers).forEach(function (k) { hh[k] = headers[k]; });
       hh["content-type"] = "application/json";
-      $httpClient.post({ url: BASE + path, headers: hh, body: JSON.stringify(obj || {}), timeout: 15000 },
+      $httpClient.post({ url: BASE + path + "?version=11.3.8", headers: hh, body: JSON.stringify(obj || {}), timeout: 15000 },
         function (err, resp, data) {
           var j = null;
           try { j = JSON.parse(data); } catch (e) {}
@@ -127,7 +134,7 @@ if (typeof $request !== "undefined" && $request && $request.url) {
         return;
       }
       var rbody = r.bodyB64 ? b64ToBytes(r.bodyB64) : new Uint8Array(0);
-      var rheaders = r.headers || {};
+      var rheaders = cleanHeaders(r.headers || {});
       try {
         var rtxt = "";
         for (var i2 = 0; i2 < rbody.length; i2++) rtxt += String.fromCharCode(rbody[i2]);
