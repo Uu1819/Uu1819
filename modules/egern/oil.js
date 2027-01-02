@@ -528,6 +528,18 @@ export default async function (ctx) {
   const forecastRow = { type: 'stack', direction: 'row', alignItems: 'center', gap: 5, children: [
     txt('下轮预测', 11, SUB), txt(forecastText, 11, fcColor, 'bold'),
     { type: 'spacer' }, txt(adjText, 11, SUB) ] };
+  // 小组件底部防截断: 短标签 + 紧凑预测 + M/D 日期
+  let adjShort = '';
+  if (adjD) {
+    const today0 = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+    const days = Math.round((adjD.getTime() - today0) / 86400000);
+    adjShort = (adjD.getMonth() + 1) + '/' + adjD.getDate() +
+      (days > 1 ? '·' + days + '天' : days === 1 ? '·明天' : days === 0 ? '·今晚' : '');
+  }
+  const forecastCompact = forecastText.replace(' ', '');
+  const forecastRowSmall = { type: 'stack', direction: 'row', alignItems: 'center', gap: 4, children: [
+    txt('预测', 10, SUB), txt(forecastCompact, 10, fcColor, 'bold'),
+    { type: 'spacer' }, txt(adjShort, 10, SUB) ] };
   const refreshAfter = new Date(Date.now() + 6 * 3600 * 1000).toISOString();
 
   if (family === 'accessoryInline' || family === 'accessoryCircular') {
@@ -544,7 +556,7 @@ export default async function (ctx) {
     // 小组件: 2x2 药丸卡
     const pair = i => ({ type: 'stack', direction: 'row', gap: 8, children: rows.slice(i, i + 2).map(r => card(r, 20)) });
     return { type: 'widget', backgroundColor: BG, padding: [12, 14], gap: 8, refreshAfter,
-      children: [header, pair(0), pair(2), forecastRow] };
+      children: [header, pair(0), pair(2), forecastRowSmall] };
   }
   // 中/大组件: 四列药丸卡 + 预测 + 加满
   return { type: 'widget', backgroundColor: BG, padding: [12, 14], gap: 9, refreshAfter, children: [
