@@ -1,5 +1,5 @@
 // 全国油价小组件 (Egern, 自写版; 数据 m.qiyoujiage.com + 东方财富/金联创预测)
-// env: OIL_REGION 地区(默认 福建-福州), OIL_NOTIFY 调价通知 true/false
+// env: OIL_REGION 地区(必填, 无默认), OIL_NOTIFY 调价通知 true/false
 const REGION_MAP = {
     '北京': 'beijing',
     '上海': 'shanghai',
@@ -347,13 +347,14 @@ for (const [k, v] of Object.entries(REGION_MAP)) {
 }
 function resolveRegion(input) {
   input = (input || '').trim();
-  if (!input) return 'fujian/fuzhou';
+  if (!input) return '';
   return REGION_MAP[input] || CITY_MAP[input] || PROVINCE_PINYIN[input] || input;
 }
 
 export default async function (ctx) {
   const env = ctx.env || {};
-  const regionParam = resolveRegion(env.OIL_REGION || '福建-福州');
+  const regionInput = String(env.OIL_REGION || '').trim();
+  const regionParam = resolveRegion(regionInput);
   const notifyEnabled = String(env.OIL_NOTIFY == null ? 'true' : env.OIL_NOTIFY).toLowerCase() !== 'false';
   const family = ctx.widgetFamily || 'systemSmall';
   const now = new Date();
@@ -366,6 +367,7 @@ export default async function (ctx) {
   const fail = msg => ({ type: 'widget', backgroundColor: BG, padding: 14, gap: 6,
     refreshAfter: new Date(Date.now() + 30 * 60000).toISOString(),
     children: [txt('⛽ 油价', 15, C, 'semibold'), txt(msg, 12, SUB)] });
+  if (!regionParam) return fail('请填写地区参数，例如 福建-福州');
 
   const CACHE_KEY = 'oil_widget_' + regionParam;
   let prices = { p92: null, p95: null, p98: null, diesel: null };
@@ -495,7 +497,7 @@ export default async function (ctx) {
   ].filter(r => r.price != null);
   if (!rows.length) return fail('暂无油价数据，检查地区填写');
 
-  const title = (regionName || '福州') + '油价';
+  const title = (regionName || regionInput) + '油价';
   const fcColor = forecastDir > 0 ? '#FF3B30' : forecastDir < 0 ? '#16a34a' : SUB;
   let adjText = '';
   if (adjD) {
