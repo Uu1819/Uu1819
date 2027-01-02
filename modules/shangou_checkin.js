@@ -1,11 +1,13 @@
 // 淘宝闪购/饿了么签到 (Surge/Loon)
 // 2026-12-30 移植自 yang7758258/ohhh_QL-Script shangou_daily.js v1.7
 // (2026-12-22 更新, 明文纯 HTTP) + shangou_qx_ck.js 抓取思路。
-// 功能: 闪购抽免单 (签到领机会+抽免单卡+任务) + 幸运星 (签到+任务领奖),
+// 功能: 闪购抽免单 (签到领机会+抽免单卡+任务) + 幸运星 (签到+任务领奖+夺宝抽奖),
 // H5 mtop 网关 waimai-guide.ele.me, sign=md5(token&t&appKey&data),
 // token=_m_h5_tk 下划线前半段, 纯 JS MD5 现算; 默认微信小程序环境伪装
 // (上游实测: 桌面/App UA 会被判 405 行为受限并弹 TMD 滑块)。
-// 不移植: 作者助力 P2P、住宅代理、平板 Frida 桥接、夺宝 (上游默认关)。
+// 参数(argument): lottery=1 夺宝(默认开,0关) tasks=1 任务 drawMax=6 免单抽卡上限
+//   lat/lng/cityId 位置 x5sec 手填滑块票据。
+// 不移植: 作者助力 P2P(给作者助力非本人收益)、住宅代理/平板 Frida 桥接(服务端形态)。
 // 凭证: 打开饿了么 App 或微信「饿了么/淘宝闪购」小程序的免单/幸运星活动页,
 // 本模块累积抓取 Cookie (需 SID+cookie2+unb) 与 x-umt 等真机令牌存本机;
 // _m_h5_tk 由脚本用业务接口握手自动申领/续期。
@@ -17,7 +19,18 @@ const GATEWAY = "https://waimai-guide.ele.me";
 const APP_KEY = "12574478";
 const JSV = "2.7.5";
 const MP_APPID = "wxece3a9a4c82f58c9";
-const LAT = 39.90923, LNG = 116.397428, CITY_ID = 126;
+const ARGS = (() => { const o = {}; try { for (const kv of String(typeof $argument !== "undefined" ? $argument : "").split("&")) { const i = kv.indexOf("="); if (i > 0) o[kv.slice(0, i).trim()] = decodeURIComponent(kv.slice(i + 1)); } } catch (e) {} return o; })();
+const flagOn = (v, d) => v === undefined || v === "" ? d : !/^(0|off|false|no)$/i.test(String(v).trim());
+const CFG = {
+  lottery: flagOn(ARGS.lottery, true),
+  tasks: flagOn(ARGS.tasks, true),
+  drawMax: Math.max(1, Math.min(20, Number(ARGS.drawMax) || 6)),
+  lat: Number(ARGS.lat) || 39.90923,
+  lng: Number(ARGS.lng) || 116.397428,
+  cityId: Number(ARGS.cityId) || 126,
+  x5sec: String(ARGS.x5sec || "").trim().replace(/^x5sec=/, ""),
+};
+const LAT = CFG.lat, LNG = CFG.lng, CITY_ID = CFG.cityId;
 const ETMD = {
   bizScene: "ETMD", version: "1.10.29", collectionId: "2602",
   signQuery: ["mtop.koubei.interactioncenter.sign.component.querysigninfo", "1.0", "alscTE55RJS59KBpKaL4kk"],
@@ -31,6 +44,7 @@ const LUCKY = {
   signInReceive: "mtop.alsc.interact.playapp.signin.component.signinandreceive",
   signInOnly: "mtop.alsc.interact.playapp.signin.component.recordsignin",
   signQuery: "mtop.alsc.interact.playapp.signin.component.querysignin",
+  lotteryDraw: "mtop.alsc.interact.playapp.reward.lottery.draw",
 };
 const TASK = {
   query: "mtop.ele.biz.growth.task.core.querytask",
@@ -41,6 +55,7 @@ const TASK = {
 const ASAC = {
   SIGNIN: "alsc3Lhy681SA5TT4iLHgL3", PRIZE: "alscadOjfleDPawx9zVoT0",
   PAGEVIEW: "alscFS8BNTO6jivYS7XOAM", TRIGGER: "2A21607NIIT1ND5C4YXJ6C",
+  LOTTERY: "alscdZLQXT9DEAlXvQQOLO",
 };
 const CPN_CODES = ["PLAY_NOTICE_CPN", "INTERACT_RESOURCE_CPN", "MORE_MENU_CPN",
   "STAR_MSG_CONTENT_CPN", "PLAY_RESOURCE_CPN", "INTERACT_CENTER_SKIN_COMPONENT",
@@ -184,6 +199,7 @@ function capture() {
 class Mtop {
   constructor(st) {
     this.list = parseCookie(st.cookie || "");
+    if (CFG.x5sec) cookieSet(this.list, "x5sec", CFG.x5sec);
     this.device = st.device || {};
     this.uid = cookieGet(this.list, "unb") || cookieGet(this.list, "UTUSER") || "";
     const h = md5(serialize(this.list) + "|mp");
@@ -478,7 +494,7 @@ async function main() {
   let draws = 0;
   const won = [];
   let drawNote = mainPage.mainCardTips || "";
-  for (let i = 0; i < Math.max(chances, 1) && i < 6; i++) {
+  for (let i = 0; i < Math.max(chances, 1) && i < CFG.drawMax; i++) {
     const r = await c.call(ETMD.draw[0], ETMD.draw[1], {
       bizScene: ETMD.bizScene, version: ETMD.version, latitude: LAT, longitude: LNG,
       cityId: CITY_ID, districtId: 0, provinceId: 0, token: "",
@@ -548,6 +564,7 @@ async function main() {
   lines.push(luckySign);
 
   // 任务: 幸运星 + 免单
+  if (CFG.tasks) {
   const cid = (((lh.resource || {}).data || {}).INTERACT_RESOURCE_CPN || [])[0];
   const luckyCollection = (cid && cid.missionCollectionId) || LUCKY.fallbackCollectionId;
   const r1 = await runTaskScene(c, LUCKY.bizScene, luckyCollection);
@@ -562,6 +579,21 @@ async function main() {
   else lines.push("免单任务完成 " + r2.done + " 项，领奖 " + r2.claimed + " 项" +
     (r2.reward ? " 获免单卡 ×" + r2.reward : "") + (r2.note ? "（" + r2.note + "）" : ""));
   if (c.limit405) lines.push("部分打点被 405 限流，下轮继续");
+  } else lines.push("任务已关（tasks=0）");
+
+  // 幸运星夺宝抽奖 (默认开, lottery=0 关; 可能消耗幸运星)
+  if (CFG.lottery) {
+    const lot = (((lh.resource || {}).data || {}).INTERACT_CENTER_LOTTERY || [])[0] || {};
+    if (lot.actId) {
+      const r = await c.call(LUCKY.lotteryDraw, "1.0", {
+        bizScene: LUCKY.bizScene, actId: lot.actId, latitude: LAT, longitude: LNG,
+      }, { asac: ASAC.LOTTERY });
+      const d = r.data || {};
+      const prize = d.prizeName || d.rewardName || (d.prize && d.prize.name) || "";
+      lines.push(r.ok ? "夺宝抽奖已抽" + (prize ? "：" + prize : "")
+        : "夺宝抽奖未成 " + String(d.errorMsg || r.ret).slice(0, 40));
+    } else lines.push("夺宝抽奖：今日无活动入口");
+  }
 
   const starAfter = await c.call(LUCKY.home, "1.0", {
     bizScene: LUCKY.bizScene, version: LUCKY.pageVersion,
@@ -569,7 +601,7 @@ async function main() {
   });
   const lh2 = starAfter.data || {};
   const starEnd = Number((((lh2.property || {}).data || {}).STAR || {}).amount || star0) || star0;
-  lines.push("幸运星余额 " + starEnd + (starEnd > star0 ? "（+" + (starEnd - star0) + "）" : ""));
+  lines.push("幸运星余额 " + starEnd + (starEnd !== star0 ? "（" + (starEnd > star0 ? "+" : "") + (starEnd - star0) + "）" : ""));
   c.persist();
   notify("运行完成", lines.join("\n"));
 }
