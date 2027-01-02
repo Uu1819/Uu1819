@@ -29,6 +29,11 @@ const CFG = {
   lng: Number(ARGS.lng) || 116.397428,
   cityId: Number(ARGS.cityId) || 126,
   x5sec: String(ARGS.x5sec || "").trim().replace(/^x5sec=/, ""),
+  // 设备指纹: 本机抓取自动保存(最安全); 参数手填自己的可覆盖, 无写死/合成指纹
+  umt: String(ARGS.umt || "").trim(),
+  utdid: String(ARGS.utdid || "").trim(),
+  eleua: String(ARGS.eleua || "").trim(),
+  ua: String(ARGS.ua || "").trim(),
 };
 const LAT = CFG.lat, LNG = CFG.lng, CITY_ID = CFG.cityId;
 const ETMD = {
@@ -176,7 +181,7 @@ function capture() {
     }
   }
   const device = Object.assign({}, st.device || {});
-  for (const h of ["x-umt", "x-utdid", "x-ele-ua"]) {
+  for (const h of ["x-umt", "x-utdid", "x-ele-ua", "user-agent", "alipayminimark", "mini-janus", "x-mini-wua", "bx-umidtoken", "x-bx-umidtoken"]) {
     const v = hdr($request.headers, h);
     if (v && device[h] !== String(v)) { device[h] = String(v); changed = true; }
   }
@@ -186,7 +191,13 @@ function capture() {
   const wasReady = !!st.ready;
   save(Object.assign({}, st, { cookie, device, ready, capturedAt: Date.now() }));
   if (ready && !wasReady) {
-    notify("CK 已获取", "含 SID/cookie2/unb" + (device["x-umt"] ? " + x-umt" : "，缺 x-umt 领奖可能被风控") +
+    const fp = [];
+    if (CFG.umt || device["x-umt"]) fp.push("umt");
+    if (CFG.utdid || device["x-utdid"]) fp.push("utdid");
+    if (CFG.eleua || device["x-ele-ua"]) fp.push("ele-ua");
+    if (CFG.ua || device["user-agent"]) fp.push("ua");
+    notify("CK 已获取", "含 SID/cookie2/unb，本机指纹 " +
+      (fp.length ? fp.join("/") : "未抓到(逛活动页补，缺指纹领奖可能被风控)") +
       (cookieGet(list, "x5sec") ? " + x5sec" : ""));
   } else if (!ready && Date.now() - (st.diagAt || 0) > 600000) {
     const missing = ["SID", "cookie2", "unb"].filter((n) => !cookieGet(list, n));
@@ -202,20 +213,16 @@ class Mtop {
     if (CFG.x5sec) cookieSet(this.list, "x5sec", CFG.x5sec);
     this.device = st.device || {};
     this.uid = cookieGet(this.list, "unb") || cookieGet(this.list, "UTUSER") || "";
-    const h = md5(serialize(this.list) + "|mp");
-    const models = ["22081212C", "PHB110", "V2134A", "SM-S9080", "PJZ110", "LIO-AN00", "M2011K2C", "PGT-AN10"];
-    const vers = ["13", "12", "14", "11"];
-    const model = models[parseInt(h.slice(0, 2), 16) % models.length];
-    const aver = vers[parseInt(h.slice(2, 4), 16) % vers.length];
-    this.ua = "Mozilla/5.0 (Linux; Android " + aver + "; " + model +
-      " Build/TKQ1.220829.002; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 " +
-      "Chrome/107.0.0.0 Mobile Safari/537.36 XWEB/1160 MMWEBSDK/20230805 " +
-      "MicroMessenger/8.0.58 WeChat/arm64 Weixin NetType/WIFI Language/zh_CN ABI/arm64 MiniProgramEnv/android";
-    this.utdid = (h + h).slice(0, 24);
-    this.eleUa = "RenderWay/miniProgram MiniAppId/" + MP_APPID + " MiniAppVersion/12.8.8 DeviceId/" +
-      this.uid + " AppName/Wechat Xiaomi/" + model + "/Android " + aver +
-      " Wechat/8.0.58 channel/wechat_app subChannel/wechat_app.default Longitude/" +
-      LNG.toFixed(4) + " Latitude/" + LAT.toFixed(4);
+    // 指纹只用本机抓取或参数手填自己的, 不合成机型/utdid; 无抓取时 UA 用通用 iOS 微信形态(无设备标识)
+    this.ua = CFG.ua || this.device["user-agent"] ||
+      "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) " +
+      "Mobile/15E148 MicroMessenger/8.0.58 NetType/WIFI Language/zh_CN MiniProgramEnv/ios";
+    this.umt = CFG.umt || this.device["x-umt"] || "";
+    this.utdid = CFG.utdid || this.device["x-utdid"] || "";
+    this.eleUa = CFG.eleua || this.device["x-ele-ua"] ||
+      (this.utdid ? "RenderWay/miniProgram MiniAppId/" + MP_APPID +
+        " DeviceId/" + this.utdid + " AppName/Wechat channel/wechat_app Longitude/" +
+        LNG.toFixed(4) + " Latitude/" + LAT.toFixed(4) : "");
     this.dead = false;
     this.riskSign = false;
     this.limit405 = false;
@@ -242,9 +249,13 @@ class Mtop {
       Referer: "https://servicewechat.com/" + MP_APPID + "/831/page-frame.html",
       Origin: "https://servicewechat.com",
       "x-tap": "wx",
-      "x-utdid": this.utdid,
-      "x-ele-ua": this.eleUa,
     };
+    if (this.umt) hd["x-umt"] = this.umt;
+    if (this.utdid) hd["x-utdid"] = this.utdid;
+    if (this.eleUa) hd["x-ele-ua"] = this.eleUa;
+    for (const h of ["alipayminimark", "mini-janus", "x-mini-wua", "bx-umidtoken", "x-bx-umidtoken"]) {
+      if (this.device[h]) hd[h] = this.device[h];
+    }
     if (this.uid) hd["x-uid"] = this.uid;
     return Object.assign(hd, extra || {});
   }

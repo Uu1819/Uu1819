@@ -20,17 +20,16 @@ var CONF = {
   LAT: (LS_ARGS.lat?Number(LS_ARGS.lat):27.836336),
   LNG: (LS_ARGS.lng?Number(LS_ARGS.lng):113.119202),
   CITY: (LS_ARGS.cityId?Number(LS_ARGS.cityId):126),
-  UA: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.1 Safari/605.1.15",
-  DEFAULT_UMT: "NOVL0CpLOhW6DjUAAFU4Ml5YAAB6tqn5",
-  DEFAULT_UTDID: "aAGrBIPOeUADAH7ipwVHp0Dw",
-  DEFAULT_ELEUA: "RenderWay/miniProgram MiniAppId/2021005151656223 MiniAppVersion/12.1.54 DeviceId/aAGrBIPOeUADAH7ipwVHp0Dw AppName/ap Apple/iPhone15,3 iOS/16.1.1 AlipayClient/12.12.62.6000 AliApp(AP/12.12.62.6000) userMode/normal channel/mini_app subChannel/miniapp.alipay subSubChannel/miniapp.alipay.et",
+  UA: "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1",
+  /* 设备指纹: 本机抓取自动保存(最安全); 参数 umt/utdid/eleua/ua 手填自己的可覆盖, 无写死指纹 */
+  PARAM_UMT: String(LS_ARGS.umt || "").trim(),
+  PARAM_UTDID: String(LS_ARGS.utdid || "").trim(),
+  PARAM_ELEUA: String(LS_ARGS.eleua || "").trim(),
+  PARAM_UA: String(LS_ARGS.ua || "").trim(),
   MINI_TTID: "2021005151656223@alipay_iphone_10.13.0",
   MINI_MPHOST: "waimai-guide.ele.me",
   MINI_SUB: "2.0/",
   MINI_HEADERS: {
-    "alipayminimark": "1jnGH1+0TxsjF+5+vL8Y5D4bL5wLfL6uDxapA1tA+Nj9BZX2nxoqk+c/XUL8P+XfdSpSHPdirV/AGnARZ6XkWO+CALuAXA7lB5k6PbCDgSo=",
-    "mini-janus": "12%40Gb7wjfFnOBHRjzljG1mYcNxyYn1TPsCN41clxVEhyDqkcbAkrx5xF6svTYSVfLWP0jXgucQmTnyMfLW8bh9PUGK6UTSVfLqS6R02UiS6UTbTcP6E0G9PUiS6UTS3fYvPATkPUiR4UTS4MLWzZj9b5bW5VQ4W7LWP0G9PUiS67CyzoC2P0G9Phvi6HXaR4eGwvlO",
-    "x-mini-wua": "i2AQuU5/4Nb71w+0NHlGKCHCEaKTEYW/rSP0mEdFQYmgafFx+v1QXlQ6/vgiknHa5YyEcg8KtK2GKL04iMcyYUIGxWO1S5ZnEyGqUwhnq/QN5wPWvpp+TMLDUUy5pVYwJVEMigTCQMpcisk8xr9Wtz3Re0y+BoIISLRITtfIL/8O1LyhZH70RsE7k",
     "x-tap": "ap",
     "x-secext-city": "102",
     "x-decode-ua": "false",
@@ -256,7 +255,7 @@ function hasLogin(cookie) {
 function defaultAccount(uid) {
   return {
     uid: uid, alias: uid, cookie: "", umt: "", utdid: "", eleua: "", ua: "",
-    tb_umt: "", tb_utdid: "", tb_uid: "", jars: {}, updated: 0
+    tb_umt: "", tb_utdid: "", tb_uid: "", mini_fp: {}, jars: {}, updated: 0
   };
 }
 
@@ -290,22 +289,33 @@ function captureMode() {
     var mhost = String($request.url || "").match(/^https?:\/\/([^\/?#]+)/);
     var host = mhost ? mhost[1] : "?";
     var cookie = get("cookie");
-    if (!cookie || cookie.length < 30) {
-      hitLog(host, "命中但请求里没有 Cookie 头，跳过");
+    var fpProbe = get("x-umt") || get("x-utdid") || get("x-ele-ua") ||
+      get("alipayminimark") || get("mini-janus") || get("x-mini-wua");
+    if ((!cookie || cookie.length < 30) && !fpProbe) {
+      hitLog(host, "命中但请求里没有 Cookie/设备指纹头，跳过");
       $done({}); return;
     }
     var uid = uidOfCookie(cookie);
-    if (!uid) uid = "default";
+    if (!uid) { var _st0 = loadStore(); uid = _st0.main || "default"; }
     var st = loadStore();
     var prev = st.accounts[uid] || null;
     var acc = prev || defaultAccount(uid);
     var old_updated = prev ? prev.updated : 0;
     var oldCookie = acc.cookie || "";
     var oldUmt = acc.umt || "";
+    var oldFp = JSON.stringify([acc.umt, acc.utdid, acc.eleua, acc.ua, acc.tb_umt, acc.tb_utdid, acc.mini_fp || {}]);
     if (acc.alias === uid && uid.length > 6) acc.alias = uid.slice(0, 3) + "****" + uid.slice(-2);
     if (cookie.length >= 120 && hasLogin(cookie)) acc.cookie = mergeCookie(acc.cookie || "", cookie);
     var umt = get("x-umt"); if (umt) acc.umt = umt;
     var utd = get("x-utdid"); if (utd) acc.utdid = utd;
+    if (host === "tb.ele.me" || host === "h5api.m.taobao.com") {
+      if (umt) acc.tb_umt = umt;
+      if (utd) acc.tb_utdid = utd;
+    }
+    if (!acc.mini_fp) acc.mini_fp = {};
+    ["alipayminimark", "mini-janus", "x-mini-wua", "bx-umidtoken", "x-bx-umidtoken"].forEach(function (hn) {
+      var hv = get(hn); if (hv) acc.mini_fp[hn] = hv;
+    });
     var eua = get("x-ele-ua");
     if (eua) {
       acc.eleua = eua;
@@ -316,7 +326,8 @@ function captureMode() {
     var tb = get("tb_uid") || get("x-uid");
     if (tb) acc.tb_uid = tb;
     acc.updated = Date.now();
-    var changed = (oldCookie !== acc.cookie) || (oldUmt !== acc.umt);
+    var newFp = JSON.stringify([acc.umt, acc.utdid, acc.eleua, acc.ua, acc.tb_umt, acc.tb_utdid, acc.mini_fp || {}]);
+    var changed = (oldCookie !== acc.cookie) || (oldUmt !== acc.umt) || (oldFp !== newFp);
     st.accounts[uid] = acc;
     if (!st.main) st.main = uid;
     if (changed || !old_updated || Date.now() - old_updated > 600000) {
@@ -325,7 +336,15 @@ function captureMode() {
     } else {
       saveStore(st);
     }
-    if (changed && cookie.length >= 120 && hasLogin(cookie)) notify("幸运星助手", "Cookie 已保存", "账号 " + acc.alias + "，0:07/10:07/16:07/21:07 自动跑");
+    if (changed && cookie.length >= 120 && hasLogin(cookie)) {
+      var fpNames = [];
+      if (CONF.PARAM_UMT || acc.umt) fpNames.push("umt");
+      if (CONF.PARAM_UTDID || acc.utdid) fpNames.push("utdid");
+      if (CONF.PARAM_ELEUA || acc.eleua) fpNames.push("ele-ua");
+      if (acc.mini_fp && Object.keys(acc.mini_fp).length) fpNames.push("小程序指纹");
+      notify("幸运星助手", "Cookie 已保存", "账号 " + acc.alias + "，本机指纹 " +
+        (fpNames.length ? fpNames.join("/") : "未抓到(逛活动页补)") + "，0:07/10:07/16:07/21:07 自动跑");
+    }
     hitLog(host, "cookie " + cookie.length + " 字 uid=" + uid +
       " 登录态=" + (hasLogin(cookie) ? "有" : "无") +
       " 存下=" + (cookie.length >= 120 && hasLogin(cookie) ? "是" : "否"));
@@ -448,30 +467,32 @@ function aladdinQuery(acc, profile) {
 function buildHeaders(acc, profile, asac) {
   var h = {
     "cookie": (acc.cookie || ""),
-    "user-agent": acc.ua || CONF.UA,
+    "user-agent": CONF.PARAM_UA || acc.ua || CONF.UA,
     "accept": "application/json"
   };
   if (profile !== "browser") {
     if (profile === "tb") {
-      var tumt = acc.tb_umt || acc.umt || CONF.DEFAULT_UMT;
-      var tutd = acc.tb_utdid || acc.utdid || CONF.DEFAULT_UTDID;
+      var tumt = CONF.PARAM_UMT || acc.tb_umt || acc.umt || "";
+      var tutd = CONF.PARAM_UTDID || acc.tb_utdid || acc.utdid || "";
       if (tumt) h["x-umt"] = tumt;
       if (tutd) h["x-utdid"] = tutd;
-      var teua = acc.eleua || CONF.DEFAULT_ELEUA;
+      var teua = CONF.PARAM_ELEUA || acc.eleua || "";
       if (teua) h["x-ele-ua"] = teua + " XFeedsVer/2.3.0";
       var tuid = acc.tb_uid || acc.uid || "";
       if (tuid) h["tb_uid"] = tuid;
       for (var k1 in CONF.TB_HEADERS) h[k1] = CONF.TB_HEADERS[k1];
     } else {
-      var umt = acc.umt || CONF.DEFAULT_UMT;
-      var utd = acc.utdid || CONF.DEFAULT_UTDID;
-      var eua = acc.eleua || CONF.DEFAULT_ELEUA;
+      var umt = CONF.PARAM_UMT || acc.umt || "";
+      var utd = CONF.PARAM_UTDID || acc.utdid || "";
+      var eua = CONF.PARAM_ELEUA || acc.eleua || "";
       if (umt) h["x-umt"] = umt;
       if (utd) h["x-utdid"] = utd;
       if (eua) h["x-ele-ua"] = eua;
     }
     if (profile === "mini") {
       for (var k2 in CONF.MINI_HEADERS) h[k2] = CONF.MINI_HEADERS[k2];
+      var mfp = acc.mini_fp || {};
+      for (var k3 in mfp) if (mfp[k3]) h[k3] = mfp[k3]; // 本机抓到的小程序指纹, 无写死值
     }
   }
   if (asac) h["asac"] = asac;
@@ -508,7 +529,7 @@ function doPrime(acc, host, api, sub, data, attempt) {
     encodeURIComponent("android@eleme_android_12.8.8");
   var url = "https://" + host + "/h5/" + api + "/1.0/" + sub + "?" + q;
   return httpGet(url, {
-    "cookie": jarCookieStr(jar), "user-agent": acc.ua || CONF.UA, "accept": "application/json"
+    "cookie": jarCookieStr(jar), "user-agent": CONF.PARAM_UA || acc.ua || CONF.UA, "accept": "application/json"
   }).then(function (r) {
     eatCookie(r, jar);
     if (jar.tk) return true;
@@ -972,6 +993,10 @@ async function taskMode() {
     if (Date.now() - t0 > MAX_RUN_MS) { log("到时间保护，提前收尾"); break; }
     acc.dead = false;
     log("--- 账号", (acc.alias || uid), "开始 ---");
+    log("设备指纹来源 umt:", CONF.PARAM_UMT ? "参数" : (acc.umt ? "本机抓取" : "无"),
+      "utdid:", CONF.PARAM_UTDID ? "参数" : (acc.utdid ? "本机抓取" : "无"),
+      "ele-ua:", CONF.PARAM_ELEUA ? "参数" : (acc.eleua ? "本机抓取" : "无"),
+      "小程序指纹:", (acc.mini_fp && Object.keys(acc.mini_fp).length) ? "本机抓取" : "无");
     try {
       var arr = await runAccount(acc, st, stat);
       summary.push((acc.alias || uid) + "：" + arr.join("｜"));
