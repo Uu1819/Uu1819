@@ -303,6 +303,7 @@ $third-party,xmlhttprequest,domain=opensubtitles.org
 .getblueshift.com/q/
 .getsendmail.com/p/$image
 .gif?Log=
+.gif?bk=*&fvch=
 .gif?mpe=*&mpn=
 .gif?puid=
 .gif?stat=open
@@ -13645,6 +13646,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||api.litres.ru/tracker/
 ||api.lrt.lt/pagd/sirens
 ||api.mambasms.com/monitorEvent/
+||api.mattrz-cx.com/service_api/v1/page_views
 ||api.meetup.com/pico/v4/web-events
 ||api.mercari.jp/client_events/
 ||api.modrinth.com/analytics/
@@ -14923,6 +14925,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||assets.eafit.edu.co^
 ||assets.engoo-static.com/tracking.js
 ||assets.estudioseconomicos.co^
+||assets.experticity.com^
 ||assets.fyers.in/Lib/analytics/Analytics.js$1p,important
 ||assets.garron.blog^
 ||assets.garron.me^
@@ -15426,6 +15429,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||azwucq.locservice.fr^
 ||azwxpp.nequittezpas.jp^
 ||azxhnt.uniformadvantage.com^
+||b-0.hexagon-cdn.com^
 ||b.aecf.org^
 ||b.allsecur.nl^
 ||b.arenum.games^
@@ -17349,6 +17353,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||cdn.zeroclick.io/scripts/badge.js
 ||cdn.zg-api.com/a/z/js/v1/analytics.js
 ||cdn1.skrill.com^
+||cdn2.pantheon.io^
 ||cdn7.baunetz.de^
 ||cdnaffs.com^$third-party
 ||cdnhst.xyz^
@@ -18007,6 +18012,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||clubcollector.com^$third-party
 ||clubic.com/tview
 ||clumsycar.com^
+||clustershy.com^
 ||clustrmaps.com/counter/$third-party
 ||clustrmaps.com^$3p
 ||clustrmaps.com^$image,redirect=32x32.png,domain=motls.blogspot.com
@@ -18950,6 +18956,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||cosmosjackson.com^
 ||cosplaygalaxy.com^
 ||cost1action.com^$third-party
+||costatips.com^
 ||costumeoffers.com^
 ||costwinner.com^
 ||cotemaison.np6.com^
@@ -19202,6 +19209,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||crossengage.io^
 ||crosset.onward.co.jp/ajax/getExternalServiceWebTrackingTags
 ||crosspixel.net^$third-party
+||crossplus.jp/Scripts/tracker.js
 ||crossseasent.com^
 ||crosswalkmail.com^$third-party
 ||crowdedmass.com^
@@ -19690,6 +19698,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||d2oh4tlt9mrke9.cloudfront.net^
 ||d2pozfvrp52dk4.cloudfront.net^
 ||d2pt12ct4kmq21.cloudfront.net^
+||d2q7q67367cbre.cloudfront.net^
 ||d2r1yp2w7bby2u.cloudfront.net/js/localforage.min.js$script,redirect=noopjs,domain=sonyliv.com
 ||d2r1yp2w7bby2u.cloudfront.net^
 ||d2r1yp2w7bby2u.cloudfront.net^$script,redirect=noopjs,domain=lionsgateplay.com
@@ -22253,6 +22262,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||elements.video/tr/
 ||elements.video^
 ||elevenlabs.io/hog/e/
+||elfbean.com^
 ||elgas.actonservice.com^
 ||elgreco.openapp.link^
 ||elia.thermofisher.com^
@@ -23742,6 +23752,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||fahmta.theaa.com^
 ||fahorro.com/static/*/new-relic.min.js$1p,redirect=noopjs
 ||faibl.org^$third-party
+||faileveryday.com^
 ||fairanalytics.de^$third-party
 ||fairdatacenter.de^
 ||fairfax.com.au/js/track/
@@ -24113,6 +24124,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||flashtexting.com^
 ||flaticon.com/_ga?
 ||flatpebble.com^
+||flauntsocial.com^
 ||flavors.firmenich.com^
 ||flcounter.com^$third-party
 ||fldoai.municipal.com^
@@ -24967,6 +24979,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||gea-exchange-03.net.jumia.ug^
 ||gear.echovisuals.com^
 ||gearbubbles.com^
+||gearhero.net^
 ||gecfnc.foresight.jp^
 ||gecko.space/count.js
 ||geckofoot.com/gfcounterimg.aspx?
@@ -26359,6 +26372,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||guq9.vente-unique.it^
 ||gurgle.pcmag.com^
 ||gurgle.spiceworks.com^
+||guruinsiders.com^
 ||gus.host^$third-party
 ||gustocooking.com^
 ||gustygrandmother.com^
@@ -26958,6 +26972,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||house27.ch/counter/
 ||houseahoy.com^
 ||housecrm.com.br/track/
+||houseinto.com^
 ||housewheels.com^
 ||houston-content.cresa.com^
 ||houston.advgo.net^
@@ -30829,6 +30844,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||libero.it/search/abin/ajaxtrace?
 ||libero.it^*/counter.php?
 ||liberty.schip.io/liberty-metrics/
+||libertycity.net/js/2fa/fp.min.js
 ||libertyhomeequity.actonservice.com^
 ||libhunt.com/api/ahoy/event
 ||library.acspubs.org^
@@ -32740,6 +32756,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||mangaraw.to/api/v1/view/
 ||mango-office.ru/calltracking/
 ||mango-office.ru/track/
+||mangopinion.com^
 ||manilazoo.com^
 ||manomano.*/api/v1/sp-tracking/
 ||manscaped.com/rud-dataplane/
@@ -39257,6 +39274,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||pbecrm.aquanet.ru^
 ||pbgrd.com^$third-party
 ||pbjs-stream.bydata.com^
+||pbjs.mobkoi.com/pixeliframe?
 ||pbm-email.rightwayhealthcare.com^
 ||pbox.no.photobox.com^
 ||pbox.photobox.at^
@@ -39343,6 +39361,8 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||peatfarming.com^
 ||pedaldudes.com^
 ||pedropanther.com^
+||peeplayer.com/api/view/
+||peeplayer.com^$ping,1p
 ||peeringhost.net^
 ||peerius.com^$third-party
 ||pega.com/logserver
@@ -40022,6 +40042,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||poisedfuel.com^
 ||poisedpig.com^
 ||poisonoussnakes.com^
+||poketrials.com^
 ||poki.com/observer/
 ||poki.com/rmt/
 ||pol3.cheque-domicile.fr^
@@ -40302,6 +40323,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||prod.ew.srp.navigacloud.com^
 ||prod.fennec.atp.fox^
 ||prod.nitrosniffer.ottogroup.io^
+||prod.pyxis.atp.fox^
 ||prod.tahoe-analytics.publishers.advertising.a2z.com^
 ||prod.tracking.refinitiv.com^
 ||proditor.sparda.de^
@@ -40668,6 +40690,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||pyramidarts.net^
 ||pyrexar.actonservice.com^
 ||pyrkxp.novafotograf.com^
+||pythonedge.com^
 ||pytxsn.najlacnejsisport.sk^
 ||pywiia.lfmall.co.kr^
 ||pyxjkx.springjapan.com^
@@ -41289,6 +41312,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||recipefy.net/analytics.js
 ||recipepile.net^
 ||recipepin.com^
+||recklesscoffee.com^
 ||reco.target2sell.com^
 ||recobell.io/rest/logs?
 ||recogerconsentimiento.com/consent/
@@ -42245,6 +42269,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||s.metrics.skyandtelescope.com^
 ||s.metroland.com^
 ||s.mississauga.com^
+||s.mozzartbet.com^
 ||s.musicradio.com^
 ||s.muskokaregion.com^
 ||s.mygl.in^
@@ -42968,6 +42993,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||sb.mynewplace.com^
 ||sbbanalytics.com^$third-party
 ||sbc-app-links.specialized.com^
+||sbc.digitalocean.com^
 ||sbcomniture.focus.de^
 ||sbdhdq.zeeman.com^
 ||sbeacon.sina.com.cn^
@@ -44776,6 +44802,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||smartworksforme.actonservice.com^
 ||smartytouch.co^
 ||smartzonessva.com^$third-party
+||smashingants.com^
 ||smashquartz.com^
 ||smashshoe.com^
 ||smashsurprise.com^
@@ -49017,6 +49044,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||sst.colemanfurniture.com^
 ||sst.cooperativa.cl^
 ||sst.fdiintelligence.com^
+||sst.gocar.be^
 ||sst.koelewijn.nl^
 ||sst.leroymerlin.pl^
 ||sst.merchology.com^
@@ -50671,6 +50699,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||stockerator.com^
 ||stockingsleet.com^
 ||stockingsneeze.com^
+||stockspairs.com^
 ||stocktheme.com^
 ||stockx.com/16uD0kOF/init.js
 ||stol.it/pcookie?
@@ -50765,6 +50794,7 @@ zillow.com##+js(set, DD_RUM.addError, noopFunc)
 ||strcloud.in/stat/
 ||stream-log.dditscdn.com^
 ||stream.corporatefinanceinstitute.com^
+||stream.sociofyme.com^
 ||streamadblocker.cc/stat/
 ||streamadblocker.com/stat/
 ||streamadblocker.store/stat/

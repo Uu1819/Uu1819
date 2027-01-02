@@ -2596,7 +2596,6 @@ $websocket,domain=wap.yushuwu.cloud
 @@/fingerprintjs2.min.js$domain=imooc.com
 @@/fuckadblock.$domain=datehub.co|golangnote.com|joyk.com|liumingye.cn|lnk2.cc|poedb.tw|share1223.com
 @@/ggjs/*$domain=tingfm.com
-@@/googleads.g.doubleclick.net/[a-z0-9]*$/$xmlhttprequest,domain=sovetromantica.com
 @@/gtm.js$domain=amd.com
 @@/guanggao/*$domain=icbc.com.cn|igame.qq.com
 @@/hitCount.$script,domain=on.cc
@@ -7276,7 +7275,9 @@ kaoyan1v1.com###showAD
 kdnet.net##.c_spread
 kdnet.net##a[href*=".tmall.com/?spm="] > img
 kdocs.cn##.business-list-wrap
+kdslife.com##.game-zone-ad
 kdslife.com##.header-swiper
+kdslife.com##.sb-header-banner
 kehuan.net.cn##.bread_728x90
 kekenet.com##.h_news_c
 kekenet.com##.lp_r_bar:first-child
@@ -8419,8 +8420,8 @@ pincong.rocks##.aw-mod > a[target="_blank"]
 pincong.rocks#%#//scriptlet("prevent-setInterval", "Ad Block")
 pindao.hao123.com##.cmsad_wrapper
 ping.chinaz.com##.sth > .col-red
-ping0.cc###adjright
-ping0.cc##.xeeles
+ping0.cc###adkright
+ping0.cc##.xfeles
 ping0.cc##a[rel="noopener nofollow"][target="_blank"]:has(> [class^="close"])
 pinggu.org##.hdbanner
 pinggu.org##.index-somelinks
@@ -9215,7 +9216,7 @@ suning.com##.c2c-recommend
 sunnylife.tw##.post-entry > div[style="min-width: 300px; min-height:300px;"]
 sunofbeach.net##div[id$="-ad"]
 suopao.org##.tr3.t_one[onmouseout]
-supercloudsms.com##.container > a > img
+supercloudsms.com##.container > img
 supercloudsms.com##a[href^="/redirect?"]
 superlife.ca##.sidebar-ad-zone
 supermoto8.com###myModal
@@ -9605,14 +9606,14 @@ vidhub.me,vidhub.tv##.promonk
 vidhub2.top,vidhub3.top,vidhub4.cc,vidhub.me,vidhub.tv##.player-info div[class]:has(> div[class][style] > img[onclick^="window.open"]:first-child + span[style]:last-child)
 vidhub2.top,vidhub3.top,vidhub4.cc,vidhub.me,vidhub.tv##div[class][style*="position:"] > img[onclick^="window.open"]
 vidhub3.top,vidhub4.cc##div[style^="position:"]:has(> img[onclick^="window.open"])
-vikacg.cc,vikacg.com##a.w-full[data-ad-index]
 vikacg.com##.arco-carousel
 vikacg.com##.contents:has(> a[class="w-full"][href^="http"][target="_blank"] > img[src*="/assets/moonlight/"])
-vikacg.com##a[href^="http"] > img[src*="/assets/moonlight/"]
 vikacg.com##a[href^="https://acg01.com/]"]
-vikacg.com##div[role="link"] > img[src*="/assets/moonlight/"]
 vikacg.com#%#//scriptlet('json-prune', 'data.item data.ads')
 vikacg.com#%#//scriptlet('prevent-window-open', '!/external')
+vikacg.work,vikacg.com##a.w-full[data-ad-index]
+vikacg.work,vikacg.com##a[href^="http"] > img[src*="/assets/moonlight/"]
+vikacg.work,vikacg.com##div[role="link"] > img[src*="/assets/moonlight/"]
 vip.diaoyu18.com##.container > a[target="_blank"]
 vip.diaoyu18.com##.huadong > div[style="text-align: center;margin-bottom: 10px;"]
 vipthz.com###fwin_content_imc_attachad [style="WIDTH: 100%; padding-left:10px;"] > div > a[href][target="_blank"] > img
@@ -9708,6 +9709,7 @@ weather.com.cn##.tong
 weather.com.cn##div[class^="adpos"]
 weather.com.cn##div[id^="adpos"]
 webhd.top##.justify-content-center.pt-2
+webkaka.com###adMatrixContainer
 webkaka.com##.pNavigateAd
 webkaka.com##.pTopTextAd
 webkaka.com##a[href*=".simcentric."]
@@ -10530,6 +10532,7 @@ zzzyk.com###Tinfo
 ||169v9l59i.com^
 ||16m.cc^$third-party
 ||16mzw9gff.com^
+||16semiaoym.com^
 ||16sucai.com/ads/
 ||16sucai.com/images/*0
 ||16xxq8lb4g.com^
@@ -11037,6 +11040,7 @@ zzzyk.com###Tinfo
 ||49o4m4a5eo.com^
 ||4ad9bqnjb.com^
 ||4ae8xsq18s.com^
+||4bok1v7uyl.com^
 ||4br824ktty.com^
 ||4c0wa2ml2f.com^
 ||4cxup4kp3c.com^
@@ -11187,6 +11191,7 @@ zzzyk.com###Tinfo
 ||5588.tv/js/piaofuImg.js
 ||55kp.app/aini.
 ||55nw8b63i.com^
+||55rkctdqnl.com^
 ||55sky.com/js/diecuo/
 ||56ads.com/js/main.js
 ||56gwxudcy1.com^
@@ -15034,6 +15039,7 @@ zzzyk.com###Tinfo
 ||hboav.com/guga/
 ||hboav.com/guga/*.php$domain=5278.cc
 ||hboav.com/guga/images/$xmlhttprequest,redirect=nooptext
+||hbx1hkoqfd.com^
 ||hbzjht.com^$third-party
 ||hc360.com/images/14826/289x90.jpg
 ||hc360.com/js/*hezuo.js
@@ -15449,6 +15455,7 @@ zzzyk.com###Tinfo
 ||iiilab.com/sponsor
 ||iis7.com/ys/css2018/ggw.js
 ||ijinshan.com/images/gk/game
+||ik01duhp02.com^
 ||ik123.com/js/dd.js
 ||ikafan.com/js/novel.js
 ||ikafan.com/upload/image/iqiyi_
@@ -16260,6 +16267,7 @@ zzzyk.com###Tinfo
 ||l1y267efmn.com^
 ||l2qdfaq62o.com^
 ||l3j3glzp6g.com^
+||l4h6qk1xku.com^
 ||l4otxc.com^
 ||l5pv793tm.com^
 ||l6906qxga.com^
@@ -18189,6 +18197,7 @@ zzzyk.com###Tinfo
 ||rxdvrdd7t.com^
 ||rxglmys.icu^
 ||rxi8jcy0aq.com^
+||rxlgipcdhx.com^
 ||rxys.cn^
 ||rxzfhfmoegfvts.com^
 ||ry6wy3dr62usd0fnicfk.com^
@@ -18244,6 +18253,7 @@ zzzyk.com###Tinfo
 ||s4fqior1wk.com^
 ||s6cfki4v4.com^
 ||s6ctxsmoaj.com^
+||s6jjsr6ou4.com^
 ||s6ujh3ynv.com^
 ||s7jkxkm72.com^
 ||s7tu.com/images/*.gif
@@ -19089,6 +19099,7 @@ zzzyk.com###Tinfo
 ||u16d4beu5.com^
 ||u1aczgx9so.com^
 ||u1g98fo6b.com^
+||u1s5lj1fj2.com^
 ||u1x6vx7psj.com^
 ||u22011.com^
 ||u22066.com^
@@ -19332,6 +19343,7 @@ zzzyk.com###Tinfo
 ||ve9gs6j44.com^
 ||vegetation67.com^
 ||vegmiedd.com^
+||vehhceqruj.icu^
 ||veldpj.icu^
 ||velocity30.com^
 ||velocity83.com^
@@ -19430,6 +19442,7 @@ zzzyk.com###Tinfo
 ||voc.com.cn/static/web/js/creattwo11.js
 ||vohhkihneg.icu^
 ||volcano93.top^
+||volleyball23.com^
 ||volleyball32.com^
 ||vophiptv.com^
 ||vovvrpueuffrjw.com^
@@ -19756,6 +19769,7 @@ zzzyk.com###Tinfo
 ||wx6hczwhh.com^
 ||wxc.cc/scripts/gg.
 ||wxfdmri.xyz^
+||wxgjplyvmj.com^
 ||wxikfd89f.com^
 ||wxy9b202h.com^
 ||wxylxfmqd.com^
@@ -20510,6 +20524,7 @@ zzzyk.com###Tinfo
 ||zrjr81na94.com^
 ||zrkeirapi.com^
 ||zrosq6dsha.com^
+||zrvdweb.com^
 ||zrz0c0sh7e.com^
 ||zs68h9vow.com^
 ||zsdrjjcqutdnja.com^
@@ -20548,6 +20563,7 @@ zzzyk.com###Tinfo
 ||zzad.com^$third-party
 ||zzfxfz.com^
 ||zzhizbzowrzlvy.com^
+||zzs0m102e2.com^
 ||zzsky.com/images/a_d_
 ||zztongyun.com/static/js/sh.
 ||zztongyun.com/static/js/sh.min.js
