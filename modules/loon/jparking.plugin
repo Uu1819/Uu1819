@@ -1,10 +1,11 @@
 #!name = 捷停车签到
-#!desc = 捷停车停车币签到 (leesincool6 更全版): 启用后用微信打开「捷停车」小程序自动保存登录态 (约 30 天), 每天 08:30 自动签到 (T00) + 浏览找优惠 (T01) + 浏览车位优选 (T47)。看视频 (T02) 默认关闭。脚本与 Surge 版共用。
+#!desc = 捷停车停车币签到 (leesincool6 更全版): 双抓取合并版: 打开捷停车 App 或微信小程序任一即可保存登录态, 同一账号去重, 旧版已存登录态自动迁移, 每天 08:30 自动签到 (T00) + 浏览找优惠 (T01) + 浏览车位优选 (T47)。看视频 (T02) 默认关闭。脚本与 Surge 版共用。
 #!homepage = https://github.com/Uu1819/Uu1819
 
 [Script]
 http-response ^https?:\/\/www\.jslife\.com\.cn\/wxhttp\/ script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/jparking_sign.js, requires-body=true, timeout=20, tag=捷停车抓token
+http-request ^https?:\/\/sytgate\.jslife\.com\.cn\/core-gateway\/order\/carno\/pay\/info script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/jparking_sign.js, requires-body=true, timeout=20, tag=捷停车App抓token
 cron "30 8 * * *" script-path=https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/jparking_sign.js, tag=捷停车签到, timeout=120
 
 [Mitm]
-hostname = www.jslife.com.cn
+hostname = www.jslife.com.cn, sytgate.jslife.com.cn
