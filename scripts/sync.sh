@@ -277,5 +277,13 @@ else
 fi
 
 
+# 捷停车签到脚本: 每小时随上游更新
+if python3 scripts/sync_jparking.py; then
+  echo "synced: jparking"
+else
+  echo "FAILED (kept local copy): jparking" >&2
+  fail=1
+fi
+
 exit $fail
 
