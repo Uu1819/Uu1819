@@ -1,0 +1,39 @@
+name: 全国油价
+description: 92/95/98/柴油油价小组件，下轮调价预测与提醒（默认福建-福州）
+author: Uu1819
+icon: fuelpump.fill
+compat_arguments:
+  oilRegion: '福建-福州'
+  oilNotify: 'true'
+compat_arguments_schema:
+  oilRegion:
+    name: 地区
+    description: 例如 福建-福州、四川-成都、北京；也可只填城市名
+    default_value: '福建-福州'
+  oilNotify:
+    name: 调价通知
+    description: 距调价3天内通知一次，填 true 开 / false 关
+    default_value: 'true'
+dns: {}
+# 油价/预测接口直连，不走代理
+rules:
+  - domain_suffix:
+      match: "qiyoujiage.com"
+      policy: DIRECT
+  - domain_suffix:
+      match: "eastmoney.com"
+      policy: DIRECT
+  - domain_suffix:
+      match: "315i.com"
+      policy: DIRECT
+scriptings:
+  - generic:
+      name: oil-widget
+      script_url: https://raw.githubusercontent.com/Uu1819/Uu1819/main/modules/egern/oil.js?v=1
+      timeout: 30
+      env:
+        OIL_REGION: '{{{oilRegion}}}'
+        OIL_NOTIFY: '{{{oilNotify}}}'
+widgets:
+  - name: 全国油价
+    script_name: oil-widget
